@@ -220,10 +220,10 @@ function FloodlightTower({ position, lookTarget, color, goalEventId }) {
     if (!beamRef.current) return;
     if (strobeTimer.current > 0) {
       strobeTimer.current = Math.max(0, strobeTimer.current - delta);
-      const pulse = 0.09 + Math.abs(Math.sin(clock.getElapsedTime() * 14)) * 0.12;
+      const pulse = 0.045 + Math.abs(Math.sin(clock.getElapsedTime() * 14)) * 0.075;
       beamRef.current.material.opacity = pulse;
     } else {
-      beamRef.current.material.opacity = 0.065;
+      beamRef.current.material.opacity = 0.036;
     }
   });
 
@@ -247,14 +247,14 @@ function FloodlightTower({ position, lookTarget, color, goalEventId }) {
         </mesh>
         {/* Volumetric Cone */}
         <mesh ref={beamRef} position={[0, -16, 0]}>
-          <coneGeometry args={[12, 32, 20, 1, true]} />
+          <coneGeometry args={[12, 32, 28, 1, true]} />
           <meshBasicMaterial
             color={color}
             transparent
-            opacity={0.065}
+            opacity={0.036}
             depthWrite={false}
             blending={THREE.AdditiveBlending}
-            side={THREE.DoubleSide}
+            side={THREE.FrontSide}
           />
         </mesh>
       </group>

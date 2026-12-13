@@ -13,4 +13,5 @@ dist
 .gradle/
 .npm/
 .profile
+SnakeDoc34/
 upload/
