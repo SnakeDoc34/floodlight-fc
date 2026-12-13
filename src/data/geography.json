@@ -1,0 +1,290 @@
+[
+  {
+    "id": "geo-01",
+    "subject": "Geography",
+    "topic": "Seven Continents",
+    "prompt": "Which list orders all seven continents from LARGEST to SMALLEST?",
+    "choices": [
+      "Asia, Africa, North America, South America, Antarctica, Europe, Australia",
+      "Africa, Asia, North America, Europe, South America, Australia, Antarctica",
+      "Asia, North America, Africa, Europe, South America, Antarctica, Australia",
+      "Asia, Africa, South America, North America, Europe, Antarctica, Australia"
+    ],
+    "answerIndex": 0,
+    "hint": "Start with the two giant Old World continents (Asia then Africa), then the two Americas, then the icy continent before Europe and Australia.",
+    "explanation": "From largest to smallest, the seven continents are Asia, Africa, North America, South America, Antarctica, Europe, and Australia.",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-02",
+    "subject": "Geography",
+    "topic": "Seven Continents",
+    "prompt": "Which continent is larger than Europe and Australia, yet smaller than South America?",
+    "choices": [
+      "Antarctica",
+      "Africa",
+      "North America",
+      "Asia"
+    ],
+    "answerIndex": 0,
+    "hint": "It sits at the South Pole and ranks 5th in size.",
+    "explanation": "Antarctica is the fifth-largest continent—smaller than South America and larger than both Europe and Australia.",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-03",
+    "subject": "Geography",
+    "topic": "Continents vs. Oceans",
+    "prompt": "Why is Antarctica classified as a continent while the Arctic is classified as an ocean?",
+    "choices": [
+      "Antarctica is solid land covered in ice, whereas the Arctic is a frozen sea",
+      "Antarctica has warm beaches, whereas the Arctic has tall mountains",
+      "Antarctica is located near the Equator, whereas the Arctic is at the South Pole",
+      "Antarctica is smaller than Australia, whereas the Arctic is larger than Asia"
+    ],
+    "answerIndex": 0,
+    "hint": "Think about what sits underneath the ice at the South Pole compared to the North Pole.",
+    "explanation": "Antarctica is a continent because it is land covered in ice, whereas the Arctic is an ocean of frozen sea.",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-04",
+    "subject": "Geography",
+    "topic": "Five Oceans",
+    "prompt": "Which list correctly names all five oceans of the world?",
+    "choices": [
+      "Pacific, Atlantic, Indian, Southern, Arctic",
+      "Pacific, Atlantic, Mediterranean, Antarctic, Indian",
+      "Atlantic, Indian, Caribbean, Arctic, Pacific",
+      "Pacific, Baltic, Southern, Indian, Atlantic"
+    ],
+    "answerIndex": 0,
+    "hint": "Besides the Pacific, Atlantic, and Indian, include the icy ocean around Antarctica and the icy ocean at the North Pole.",
+    "explanation": "The five oceans are the Pacific, Atlantic, Indian, Southern, and Arctic Oceans.",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-05",
+    "subject": "Geography",
+    "topic": "Old World vs. New World",
+    "prompt": "In history and geography, which continents make up the 'Old World' and the 'New World'?",
+    "choices": [
+      "Old World = Europe, Asia, Africa; New World = the Americas",
+      "Old World = North America and Australia; New World = Europe and Asia",
+      "Old World = Antarctica and Africa; New World = Europe and India",
+      "Old World = Europe only; New World = Asia, Africa, and Australia"
+    ],
+    "answerIndex": 0,
+    "hint": "Think from the viewpoint of 15th-century Europeans: which three linked continents did they already map, and which continents across the Atlantic felt 'new' to them?",
+    "explanation": "The 'Old World' refers to Europe, Asia, and Africa, while the 'New World' refers to the Americas.",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-06",
+    "subject": "Geography",
+    "topic": "Old World vs. New World",
+    "prompt": "Why is the term 'New World' useful in history, yet limited or incomplete?",
+    "choices": [
+      "It helps explain European exploration, but it is limited because indigenous peoples already lived in the Americas",
+      "It is limited because the Americas formed millions of years after Europe",
+      "It is limited because Magellan proved there were no people anywhere in the Americas",
+      "It is useful for astronomy, but it cannot be placed on a world map"
+    ],
+    "answerIndex": 0,
+    "hint": "Ask yourself: was the land truly 'new' to the Native peoples who already called it home?",
+    "explanation": "The label 'New World' helps describe European exploration, yet it is limited because indigenous peoples had already been living in the Americas.",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-07",
+    "subject": "Geography",
+    "topic": "Latitude & Longitude",
+    "prompt": "Which direction do lines of latitude run, and what distance do they measure?",
+    "choices": [
+      "They run east-west and measure distance North or South of the Equator",
+      "They run north-south and measure distance East or West of the Equator",
+      "They run east-west and measure distance East or West of the Prime Meridian",
+      "They run diagonally and measure height above sea level"
+    ],
+    "answerIndex": 0,
+    "hint": "Think 'Lat is flat'—rungs of a ladder run sideways (east-west) so you climb North or South.",
+    "explanation": "Lines of latitude run east-west and measure distance North or South of the Equator.",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-08",
+    "subject": "Geography",
+    "topic": "Latitude & Longitude",
+    "prompt": "Which direction do lines of longitude run, and which reference line do they measure from?",
+    "choices": [
+      "They run north-south and measure distance East or West of the Prime Meridian",
+      "They run east-west and measure distance North or South of the Prime Meridian",
+      "They run north-south and measure distance North or South of the Equator",
+      "They run in circles around Antarctica only"
+    ],
+    "answerIndex": 0,
+    "hint": "Long lines stretch from the North Pole to the South Pole, separating East and West.",
+    "explanation": "Lines of longitude run north-south and measure distance East or West of the Prime Meridian.",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-09",
+    "subject": "Geography",
+    "topic": "Coordinates Order",
+    "prompt": "When writing geographic coordinates like 32° N, 84° W, which measurement is ALWAYS written first?",
+    "choices": [
+      "Latitude (North/South of the Equator)",
+      "Longitude (East/West of the Prime Meridian)",
+      "Whichever number is larger",
+      "Elevation above the ocean"
+    ],
+    "answerIndex": 0,
+    "hint": "Remember alphabetical order: 'La'titude comes before 'Lo'ngitude.",
+    "explanation": "Latitude (North/South) is always written first, followed by longitude (East/West).",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-10",
+    "subject": "Geography",
+    "topic": "Reading Coordinates",
+    "prompt": "A ship reports its location at 32° N, 84° W. Which two hemispheres is the ship in?",
+    "choices": [
+      "Northern Hemisphere and Western Hemisphere",
+      "Southern Hemisphere and Eastern Hemisphere",
+      "Northern Hemisphere and Eastern Hemisphere",
+      "Southern Hemisphere and Western Hemisphere"
+    ],
+    "answerIndex": 0,
+    "hint": "'N' tells you North of the Equator, and 'W' tells you West of the Prime Meridian.",
+    "explanation": "32° N, 84° W means 32° North latitude and 84° West longitude, placing the ship in the Northern and Western Hemispheres.",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-11",
+    "subject": "Geography",
+    "topic": "Reading Coordinates",
+    "prompt": "If a city is located at 15° S, 48° W, how do you interpret those coordinates?",
+    "choices": [
+      "15° South of the Equator and 48° West of the Prime Meridian",
+      "15° West of the Prime Meridian and 48° South of the Equator",
+      "15° North of the Equator and 48° East of the Prime Meridian",
+      "48° South of the Equator and 15° East of the Prime Meridian"
+    ],
+    "answerIndex": 0,
+    "hint": "The first number is always latitude (N/S of Equator), and the second number is longitude (E/W of Prime Meridian).",
+    "explanation": "15° S, 48° W locates a place 15° South of the Equator and 48° West of the Prime Meridian.",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-12",
+    "subject": "Geography",
+    "topic": "Continents & Ranking",
+    "prompt": "Which continent is the smallest of all seven continents?",
+    "choices": [
+      "Australia",
+      "Europe",
+      "Antarctica",
+      "South America"
+    ],
+    "answerIndex": 0,
+    "hint": "It ranks 7th in land area, just below Europe.",
+    "explanation": "Australia is the seventh and smallest of the world's continents.",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-13",
+    "subject": "Geography",
+    "topic": "Continents & Ranking",
+    "prompt": "Which continent ranks second largest in the world, right after Asia?",
+    "choices": [
+      "Africa",
+      "North America",
+      "Europe",
+      "South America"
+    ],
+    "answerIndex": 0,
+    "hint": "Bartolomeu Dias sailed around the southern tip of this huge continent.",
+    "explanation": "Africa is the second-largest continent in the world, behind only Asia.",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-14",
+    "subject": "Geography",
+    "topic": "Oceans & Exploration",
+    "prompt": "Which ocean surrounds Antarctica and is the southernmost of the five oceans?",
+    "choices": [
+      "The Southern Ocean",
+      "The Arctic Ocean",
+      "The Indian Ocean",
+      "The Atlantic Ocean"
+    ],
+    "answerIndex": 0,
+    "hint": "Its name tells you the exact compass direction toward Antarctica.",
+    "explanation": "The Southern Ocean surrounds Antarctica at the bottom of the globe.",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-15",
+    "subject": "Geography",
+    "topic": "Latitude & Longitude",
+    "prompt": "Which imaginary line sits at 0° latitude and divides the Northern and Southern Hemispheres?",
+    "choices": [
+      "The Equator",
+      "The Prime Meridian",
+      "The Arctic Circle",
+      "The Silk Road"
+    ],
+    "answerIndex": 0,
+    "hint": "Notice the word 'equal' inside its name—it divides the globe equally into North and South.",
+    "explanation": "The Equator sits at 0° latitude and divides the Earth into Northern and Southern Hemispheres.",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-16",
+    "subject": "Geography",
+    "topic": "Latitude & Longitude",
+    "prompt": "Which reference line sits at 0° longitude and divides the Eastern and Western Hemispheres?",
+    "choices": [
+      "The Prime Meridian",
+      "The Equator",
+      "The Tropic of Cancer",
+      "The Southern Ocean"
+    ],
+    "answerIndex": 0,
+    "hint": "Lines of longitude run north-south and measure East or West from this 'prime' starting line.",
+    "explanation": "The Prime Meridian sits at 0° longitude, and longitude measures distance East or West from it.",
+    "difficulty": 2
+  },
+  {
+    "id": "geo-17",
+    "subject": "Geography",
+    "topic": "Continents & Hemispheres",
+    "prompt": "Which pair of continents lies entirely in the 'New World' as Europeans called it during the Age of Exploration?",
+    "choices": [
+      "North America and South America",
+      "Europe and Asia",
+      "Africa and Australia",
+      "Asia and Antarctica"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of the two continents across the Atlantic Ocean from Europe.",
+    "explanation": "North America and South America make up the Americas, which Europeans called the 'New World.'",
+    "difficulty": 1
+  },
+  {
+    "id": "geo-18",
+    "subject": "Geography",
+    "topic": "Global Navigation",
+    "prompt": "If an explorer sails due east across 0° longitude into 20° E, 10° N, which hemispheres has the explorer entered?",
+    "choices": [
+      "Eastern and Northern Hemispheres",
+      "Western and Southern Hemispheres",
+      "Eastern and Southern Hemispheres",
+      "Western and Northern Hemispheres"
+    ],
+    "answerIndex": 0,
+    "hint": "20° E is East of the Prime Meridian, and 10° N is North of the Equator.",
+    "explanation": "Coordinates of 10° N, 20° E place the explorer in the Northern and Eastern Hemispheres.",
+    "difficulty": 2
+  }
+]

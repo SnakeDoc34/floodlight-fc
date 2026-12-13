@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --accent-cyan: #22d3ee;
+  --accent-gold: #fbbf24;
+  --surface-hud: rgba(8, 16, 34, 0.78);
+  --border-hud: rgba(148, 163, 184, 0.22);
+  scrollbar-color: #334155 #081022;
+}
+
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: #081022;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 9999px;
+  }
+}
+
+html,
+body,
+#root {
+  inline-size: 100%;
+  block-size: 100dvb;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #040812;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* High-contrast accessible focus ring */
+:where(a:any-link, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+/* Minimum touch target on coarse pointers (iPad / tablets) */
+@media (pointer: coarse) {
+  button,
+  [role="button"] {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+/* Broadcast HUD glass panels */
+.hud-panel {
+  background: linear-gradient(145deg, rgba(10, 20, 44, 0.86), rgba(5, 10, 24, 0.9));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hud-panel-cyan {
+  background: linear-gradient(145deg, rgba(10, 24, 52, 0.88), rgba(6, 14, 30, 0.92));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  box-shadow: 0 0 32px -10px rgba(34, 211, 238, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.font-broadcast {
+  font-family: 'Chakra Petch', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+/* Speed-line overlay during whip-pan / power shot */
+.speed-lines {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(34, 211, 238, 0.12) 0deg 1.5deg,
+    transparent 1.5deg 8deg
+  );
+  mask-image: radial-gradient(circle at center, transparent 36%, black 85%);
+  -webkit-mask-image: radial-gradient(circle at center, transparent 36%, black 85%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-pulse-glow {
+    animation: pulseGlow 2.2s ease-in-out infinite;
+  }
+  .animate-float-slow {
+    animation: floatSlow 3.4s ease-in-out infinite;
+  }
+  .animate-card-shine {
+    animation: cardShine 2.6s linear infinite;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(34, 211, 238, 0.72);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes cardShine {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+/* Native dialog styling */
+dialog::backdrop {
+  background: rgba(2, 6, 16, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.custom-scroll {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}

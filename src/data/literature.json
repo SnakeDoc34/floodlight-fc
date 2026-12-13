@@ -1,0 +1,306 @@
+[
+  {
+    "id": "lit-01",
+    "subject": "Literature",
+    "topic": "The Shakespeare Stealer",
+    "prompt": "Which key virtues does Widge demonstrate in 'The Shakespeare Stealer'?",
+    "choices": [
+      "Loyalty, honesty, and courage—choosing his friends and theater company over Falconer's scheme",
+      "Greed and secrecy—selling the stolen play to the highest bidder",
+      "Laziness and pride—refusing to practice his lines with the company",
+      "Jealousy—framing his fellow actors to win the lead role"
+    ],
+    "answerIndex": 0,
+    "hint": "Remember what Widge decides when Falconer pressures him to betray the actors who welcomed him.",
+    "explanation": "Widge displays loyalty, honesty, and courage by choosing his friends and the theater company over Falconer's scheme.",
+    "difficulty": 1
+  },
+  {
+    "id": "lit-02",
+    "subject": "Literature",
+    "topic": "Spy for the Night Riders",
+    "prompt": "What virtues does Karl learn and show in 'Spy for the Night Riders'?",
+    "choices": [
+      "Discernment, trustworthiness, and courage—learning whom to trust and facing the real consequences of his choices",
+      "Boastfulness and recklessness—ignoring every warning from his family",
+      "Dishonesty—lying to everyone so he never has to take responsibility",
+      "Timidity—hiding away from every difficult choice"
+    ],
+    "answerIndex": 0,
+    "hint": "Think about how Karl had to judge carefully who was truly on the right side and stand firm despite danger.",
+    "explanation": "In 'Spy for the Night Riders,' Karl shows discernment, trustworthiness, and courage as he learns whom to trust and faces the consequences of his choices.",
+    "difficulty": 2
+  },
+  {
+    "id": "lit-03",
+    "subject": "Literature",
+    "topic": "The Voyage of the Dawn Treader",
+    "prompt": "In 'The Voyage of the Dawn Treader,' what virtues does Eustace Scrubb eventually learn through his transformation?",
+    "choices": [
+      "Repentance and humility",
+      "Suspicion and pride",
+      "Revenge and anger",
+      "Self-pity and stubbornness"
+    ],
+    "answerIndex": 0,
+    "hint": "His biased diary showed his selfishness at first, until Aslan undragoned him and gave him a new heart.",
+    "explanation": "Eustace learns repentance and humility after his biased diary exposes his selfishness and Aslan undragons him.",
+    "difficulty": 1
+  },
+  {
+    "id": "lit-04",
+    "subject": "Literature",
+    "topic": "The Voyage of the Dawn Treader",
+    "prompt": "How does King Caspian grow in wisdom near the end of 'The Voyage of the Dawn Treader'?",
+    "choices": [
+      "He learns that a king's duty to his people comes before personal adventure",
+      "He abandons Narnia forever to hunt sea serpents alone",
+      "He trades the Dawn Treader for a dragon's treasure cave",
+      "He leaves Reepicheep behind as punishment for speaking out"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of the choice Caspian faces when he wants to sail on to Aslan's Country instead of returning home to rule Narnia.",
+    "explanation": "Caspian learns that a king's duty to his people must come before his desire for personal adventure.",
+    "difficulty": 2
+  },
+  {
+    "id": "lit-05",
+    "subject": "Literature",
+    "topic": "The Voyage of the Dawn Treader",
+    "prompt": "Which pair of virtues best describes Reepicheep in 'The Voyage of the Dawn Treader'?",
+    "choices": [
+      "Chivalrous courage and steadfast devotion to Aslan",
+      "Quiet fearfulness and love of comfort",
+      "Selfish ambition and secret scheming",
+      "Forgetfulness and impatience with friends"
+    ],
+    "answerIndex": 0,
+    "hint": "Remember the gallant Talking Mouse who sails all the way to the Utter East in his coracle.",
+    "explanation": "Reepicheep exemplifies chivalrous courage and steadfast devotion to Aslan.",
+    "difficulty": 1
+  },
+  {
+    "id": "lit-06",
+    "subject": "Literature",
+    "topic": "The Silver Chair",
+    "prompt": "In 'The Silver Chair,' how does Puddleglum demonstrate faithfulness and steadfastness against the Lady of the Green Kirtle?",
+    "choices": [
+      "He stamps out the enchanted fire and refuses to deny Aslan and Narnia even under her spell",
+      "He surrenders Prince Rilian in exchange for warm marsh-wiggle tea",
+      "He tricks Jill and Eustace into forgetting Aslan's signs",
+      "He builds a ship to sail back to England without searching the ruined city"
+    ],
+    "answerIndex": 0,
+    "hint": "Even if Narnia were a dream, this Marsh-wiggle insists he will live like a Narnian on Aslan's side.",
+    "explanation": "Puddleglum shows obedience, faithfulness, and steadfastness by stamping out the witch's fire and standing loyal to Aslan and Narnia.",
+    "difficulty": 2
+  },
+  {
+    "id": "lit-07",
+    "subject": "Literature",
+    "topic": "Aslan's Four Signs",
+    "prompt": "According to Aslan's FIRST sign in 'The Silver Chair,' what must Eustace do the moment he sets foot in Narnia?",
+    "choices": [
+      "Greet an old and dear friend at once",
+      "Follow a white stag into the western woods",
+      "Climb a mountain to find a stone inscription",
+      "Speak the password 'UNDER ME' to a giant"
+    ],
+    "answerIndex": 0,
+    "hint": "Eustace later realizes the aged King Caspian boarding the ship was that friend—whom he missed!",
+    "explanation": "Aslan's first sign is that as soon as Eustace sets foot in Narnia he will meet an old and dear friend and must greet him at once.",
+    "difficulty": 1
+  },
+  {
+    "id": "lit-08",
+    "subject": "Literature",
+    "topic": "Aslan's Four Signs",
+    "prompt": "What are Aslan's SECOND and THIRD signs given to Jill in 'The Silver Chair'?",
+    "choices": [
+      "Journey north out of Narnia to the ruined city of the ancient giants, and do what the writing on a stone ('UNDER ME') tells you",
+      "Sail east to the Lone Islands, and ask the Sea Emperor for a silver sword",
+      "Travel south to Archenland, and wait for a talking owl at midnight",
+      "Enter Cair Paravel, and search the royal treasury for a golden ring"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of the compass direction out of Narnia, the giant city in ruins, and the carved letters seen from above.",
+    "explanation": "Aslan's second sign sends them north to the ruined city of the ancient giants, and the third commands them to obey the writing on a stone ('UNDER ME').",
+    "difficulty": 2
+  },
+  {
+    "id": "lit-09",
+    "subject": "Literature",
+    "topic": "Aslan's Four Signs",
+    "prompt": "According to Aslan's FOURTH sign, how will Jill and Eustace recognize the lost prince?",
+    "choices": [
+      "He will be the first person they meet who asks them to do something in Aslan's name",
+      "He will be wearing a silver crown with four rubies",
+      "He will carry a map drawn by King Caspian",
+      "He will challenge them to a duel with wooden swords"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of the exact sacred phrase the prince speaks while bound to the silver chair.",
+    "explanation": "Aslan's fourth sign is that the lost prince will be the first person they meet in their travels who asks them to do something in Aslan's name.",
+    "difficulty": 2
+  },
+  {
+    "id": "lit-10",
+    "subject": "Literature",
+    "topic": "Carry On, Mr. Bowditch",
+    "prompt": "What key virtues define Nathaniel ('Nat') Bowditch in 'Carry On, Mr. Bowditch'?",
+    "choices": [
+      "Perseverance, diligence, and generosity—teaching himself navigation and patiently teaching his shipmates",
+      "Impatience and secrecy—keeping his navigation charts locked away from the crew",
+      "Carelessness—leaving his ship without checking the compass or stars",
+      "Pride—mocking sailors who could not read"
+    ],
+    "answerIndex": 0,
+    "hint": "Even when indentured as a boy, Nat kept studying on his own and generously taught every sailor aboard ship.",
+    "explanation": "Nat Bowditch demonstrates perseverance, diligence, and generosity by teaching himself navigation and patiently teaching his crew.",
+    "difficulty": 1
+  },
+  {
+    "id": "lit-11",
+    "subject": "Literature",
+    "topic": "Much Ado About Nothing",
+    "prompt": "In Shakespeare's 'Much Ado About Nothing,' how does Don John deceive Claudio and harm Hero, and what lesson does it teach?",
+    "choices": [
+      "Don John uses a false report and staged appearance, warning us of the danger of acting on appearances without testing a claim",
+      "Don John steals Claudio's armor before battle, teaching soldiers to guard their weapons",
+      "Don John writes a false love poem to Beatrice, teaching poets to use regular meter",
+      "Don John sails away with Prince Caspian, teaching sailors to obey the king"
+    ],
+    "answerIndex": 0,
+    "hint": "Claudio believed what looked true at Hero's window without checking whether Don John's accusation was honest.",
+    "explanation": "Don John's false report deceives Claudio and harms Hero, illustrating the danger of acting on appearances without testing a claim.",
+    "difficulty": 2
+  },
+  {
+    "id": "lit-12",
+    "subject": "Literature",
+    "topic": "Poetry Terms",
+    "prompt": "How is a stanza in poetry similar to a paragraph in prose?",
+    "choices": [
+      "A stanza groups related lines of a poem together, just as a paragraph groups related sentences in prose",
+      "A stanza always contains exactly one word, just like a title",
+      "A stanza removes all rhythm and line breaks from a poem",
+      "A stanza is used only at the end of plays by Shakespeare"
+    ],
+    "answerIndex": 0,
+    "hint": "Look for white space separating blocks of lines in a poem.",
+    "explanation": "A stanza is a grouped set of lines in a poem that organizes ideas much like a paragraph organizes sentences in prose.",
+    "difficulty": 1
+  },
+  {
+    "id": "lit-13",
+    "subject": "Literature",
+    "topic": "Poetry Terms",
+    "prompt": "What is the difference between meter, rhyme, and rhyme scheme in poetry?",
+    "choices": [
+      "Meter is the beat of stressed and unstressed syllables; rhyme is matching end sounds; rhyme scheme is the pattern like AABB or ABAB",
+      "Meter is the number of chapters; rhyme is the plot; rhyme scheme is the cover illustration",
+      "Meter is the five senses; rhyme is prose dialogue; rhyme scheme is spatial order",
+      "Meter and rhyme mean the exact same thing, while rhyme scheme means no lines rhyme"
+    ],
+    "answerIndex": 0,
+    "hint": "Tap out the rhythm with your hand for one term, listen to matching ending sounds for the second, and label letters A and B for the third.",
+    "explanation": "Meter is the rhythmic beat of stressed and unstressed syllables, rhyme is matching end sounds, and rhyme scheme is the letter pattern (such as AABB or ABAB).",
+    "difficulty": 2
+  },
+  {
+    "id": "lit-14",
+    "subject": "Literature",
+    "topic": "Poetry Terms",
+    "prompt": "What do you call a stanza made up of four lines?",
+    "choices": [
+      "A quatrain",
+      "A prose block",
+      "A bolus",
+      "A spatial order"
+    ],
+    "answerIndex": 0,
+    "hint": "Notice the root 'quat-' meaning four (like quarter).",
+    "explanation": "A quatrain is a four-line stanza in poetry.",
+    "difficulty": 1
+  },
+  {
+    "id": "lit-15",
+    "subject": "Literature",
+    "topic": "Longfellow's Poetry",
+    "prompt": "Which three poems by Henry Wadsworth Longfellow were studied this semester?",
+    "choices": [
+      "'A Psalm of Life,' 'The Tide Rises, the Tide Falls,' and 'Daybreak'",
+      "'The Silver Chair,' 'Much Ado About Nothing,' and 'Psalm 23'",
+      "'O Captain! My Captain!,' 'The Raven,' and 'Jabberwocky'",
+      "'Carry On, Mr. Bowditch,' 'The Dawn Treader,' and 'The School of Athens'"
+    ],
+    "answerIndex": 0,
+    "hint": "One speaks of footprints on the sands of time, one watches ocean waves wash footprints away, and one greets the morning wind.",
+    "explanation": "The three Longfellow poems studied are 'A Psalm of Life,' 'The Tide Rises, the Tide Falls,' and 'Daybreak.'",
+    "difficulty": 2
+  },
+  {
+    "id": "lit-16",
+    "subject": "Literature",
+    "topic": "Poetry vs. Prose",
+    "prompt": "What distinguishes poetry from prose?",
+    "choices": [
+      "Poetry uses verse with deliberate rhythm and line breaks, while prose uses ordinary sentences and paragraphs",
+      "Poetry must always tell a true science lab story, while prose is only for fairy tales",
+      "Poetry never uses imagery, while prose never uses punctuation",
+      "Poetry is always longer than prose and has no stanzas"
+    ],
+    "answerIndex": 0,
+    "hint": "Think about how a Longfellow poem looks and sounds on the page compared to a chapter in a novel.",
+    "explanation": "Poetry is written in verse with intentional rhythm and line breaks, whereas prose uses ordinary sentences and paragraphs.",
+    "difficulty": 1
+  },
+  {
+    "id": "lit-17",
+    "subject": "Literature",
+    "topic": "Descriptive Writing",
+    "prompt": "How does a writer create strong 'imagery' in descriptive writing?",
+    "choices": [
+      "By appealing to the five senses—sight, sound, smell, taste, and touch—to build a vivid mood",
+      "By listing only bare dates and dictionary definitions",
+      "By avoiding adjectives and verbs completely",
+      "By drawing pictures in the margins instead of using words"
+    ],
+    "answerIndex": 0,
+    "hint": "Great descriptions help the reader see, hear, smell, taste, and feel the scene.",
+    "explanation": "Imagery uses sensory details across the five senses (sight, sound, smell, taste, and touch) to create a specific mood.",
+    "difficulty": 1
+  },
+  {
+    "id": "lit-18",
+    "subject": "Literature",
+    "topic": "Descriptive Writing",
+    "prompt": "What is 'spatial order' in descriptive writing?",
+    "choices": [
+      "Organizing details logically by location (such as floor-to-ceiling or end-to-end) so the reader builds a mental map",
+      "Listing events strictly in alphabetical order by the first letter of each sentence",
+      "Repeating the exact same rhyme scheme in every paragraph",
+      "Jumping randomly between five different cities without transitions"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of the word 'space'—guiding your reader's eyes smoothly across a room or landscape.",
+    "explanation": "Spatial order organizes a description logically by physical space (like floor-to-ceiling or left-to-right) so the reader forms a clear mental map.",
+    "difficulty": 2
+  },
+  {
+    "id": "lit-19",
+    "subject": "Literature",
+    "topic": "Writing Process",
+    "prompt": "How does REVISING differ from EDITING when polishing a piece of writing?",
+    "choices": [
+      "Revising improves ideas, organization, and word choice; editing fixes spelling, grammar, and punctuation",
+      "Revising fixes commas and spelling; editing changes the font color only",
+      "Revising happens only after publishing; editing happens before brainstorming",
+      "Revising and editing are identical words for erasing a draft"
+    ],
+    "answerIndex": 0,
+    "hint": "Think big-picture craft (making the story clearer and stronger) versus mechanics (fixing typos and punctuation).",
+    "explanation": "Revising improves big-picture ideas, organization, and word choice, while editing corrects mechanics like spelling, grammar, and punctuation.",
+    "difficulty": 1
+  }
+]

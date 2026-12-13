@@ -1,0 +1,183 @@
+export const TOURNAMENTS = [
+  {
+    id: 'local_derby',
+    name: 'Local Derby',
+    opponent: 'Harbor Rovers',
+    requiredOvr: 70,
+    coinMultiplier: 1.0,
+    questionsPerHalf: 6,
+    isCupFinal: false,
+    description: 'Floodlit neighborhood clash. Build streaks across Backline, Midfield, and Final Third.',
+    badgeColor: '#38bdf8',
+  },
+  {
+    id: 'regional_cup',
+    name: 'Regional Cup',
+    opponent: 'Ironclad United',
+    requiredOvr: 76,
+    coinMultiplier: 1.35,
+    questionsPerHalf: 7,
+    isCupFinal: false,
+    description: 'High-tempo cup quarterfinal under the stadium mist with bigger coin payouts.',
+    badgeColor: '#34d399',
+  },
+  {
+    id: 'continental_finals',
+    name: 'Continental Finals',
+    opponent: 'Real Solaris',
+    requiredOvr: 83,
+    coinMultiplier: 1.65,
+    questionsPerHalf: 8,
+    isCupFinal: false,
+    description: 'Elite European-style floodlight showdown testing mastery across every zone.',
+    badgeColor: '#fbbf24',
+  },
+  {
+    id: 'world_championship',
+    name: 'World Championship Cup Final',
+    opponent: 'Titan Galacticos',
+    requiredOvr: 90,
+    coinMultiplier: 2.0,
+    questionsPerHalf: 9,
+    isCupFinal: true,
+    description: 'Boss Match! Cumulative non-math exam across all 7 subjects with 2x Match Coin payout.',
+    badgeColor: '#f43f5e',
+  },
+];
+
+export const STADIUM_THEMES = [
+  {
+    id: 'champions_night',
+    name: 'Champions Night',
+    description: 'Electric navy sky, crisp emerald stripes, and blazing white floodlights.',
+    skyColor: '#040812',
+    fogColor: '#071226',
+    turfA: '#0d4a2a',
+    turfB: '#115c34',
+    floodlightColor: '#dff4ff',
+    accentColor: '#22d3ee',
+    particleType: 'haze',
+    unlockedByDefault: true,
+  },
+  {
+    id: 'snowstorm_match',
+    name: 'Snowstorm Match',
+    description: 'Arctic floodlights cutting through swirling winter snowfall on frost-kissed turf.',
+    skyColor: '#0a1426',
+    fogColor: '#132542',
+    turfA: '#134c3a',
+    turfB: '#1b5f49',
+    floodlightColor: '#e0f2fe',
+    accentColor: '#bae6fd',
+    particleType: 'snow',
+    unlockedByDefault: false,
+  },
+  {
+    id: 'neon_cyber',
+    name: 'Neon Cyber Pitch',
+    description: 'Holographic magenta and cyan stadium gates with glowing laser touchlines.',
+    skyColor: '#090318',
+    fogColor: '#150734',
+    turfA: '#0b2239',
+    turfB: '#102e4c',
+    floodlightColor: '#e879f9',
+    accentColor: '#22d3ee',
+    particleType: 'cyber',
+    unlockedByDefault: false,
+  },
+  {
+    id: 'sunset_arena',
+    name: 'Sunset Arena',
+    description: 'Amber-violet twilight bowl glowing with warm golden stadium beacons.',
+    skyColor: '#1a0c1e',
+    fogColor: '#2c1328',
+    turfA: '#154d2b',
+    turfB: '#1c6036',
+    floodlightColor: '#fde68a',
+    accentColor: '#fb923c',
+    particleType: 'embers',
+    unlockedByDefault: false,
+  },
+];
+
+export const JERSEY_COLORS = [
+  { id: 'cyan_strike', name: 'Floodlight Cyan', primary: '#06b6d4', trim: '#f8fafc', unlockedByDefault: true },
+  { id: 'royal_gold', name: 'Royal Gold', primary: '#f59e0b', trim: '#0f172a', unlockedByDefault: false },
+  { id: 'crimson_flare', name: 'Crimson Flare', primary: '#e11d48', trim: '#fef2f2', unlockedByDefault: false },
+  { id: 'emerald_volt', name: 'Emerald Volt', primary: '#10b981', trim: '#ecfdf5', unlockedByDefault: false },
+  { id: 'obsidian_platinum', name: 'Obsidian Platinum', primary: '#334155', trim: '#38bdf8', unlockedByDefault: false },
+];
+
+export const BALL_TRAILS = [
+  { id: 'classic_white', name: 'Classic Comet', color: '#e2e8f0', glow: '#38bdf8', unlockedByDefault: true },
+  { id: 'solar_flame', name: 'Solar Flame', color: '#fb923c', glow: '#facc15', unlockedByDefault: false },
+  { id: 'cyber_lightning', name: 'Cyber Lightning', color: '#22d3ee', glow: '#e879f9', unlockedByDefault: false },
+  { id: 'champions_gold', name: 'Champions Gold', color: '#fde047', glow: '#f59e0b', unlockedByDefault: false },
+];
+
+export const GOAL_EXPLOSIONS = [
+  { id: 'confetti', name: 'Stadium Confetti', colorA: '#22d3ee', colorB: '#fbbf24', unlockedByDefault: true },
+  { id: 'pyro', name: 'Pyro Fireworks', colorA: '#f43f5e', colorB: '#fb923c', unlockedByDefault: false },
+  { id: 'cyber_wave', name: 'Cyber Shockwave', colorA: '#a855f7', colorB: '#22d3ee', unlockedByDefault: false },
+  { id: 'golden_crown', name: 'Golden Crown Burst', colorA: '#fde047', colorB: '#ffffff', unlockedByDefault: false },
+];
+
+export const SQUAD_CARDS = [
+  { id: 'sq_ryder_10', name: 'Ryder #10', role: 'CAPTAIN CAM', ovrBoost: 0, rarity: 'Starter', accent: '#22d3ee', quote: 'Reads the pitch two passes ahead.' },
+  { id: 'sq_vesalius', name: 'Dr. Vesalius', role: 'ANATOMY CB', ovrBoost: 2, rarity: 'Silver', accent: '#38bdf8', quote: 'Direct observation shuts down every attack.' },
+  { id: 'sq_galileo', name: 'Galileo IX', role: 'STARGAZER CM', ovrBoost: 3, rarity: 'Gold', accent: '#fbbf24', quote: 'Spots open runs from light-years away.' },
+  { id: 'sq_puddleglum', name: 'Puddleglum GK', role: 'STEADFAST GK', ovrBoost: 3, rarity: 'Gold', accent: '#10b981', quote: 'Unshaken under pressure on the goal line.' },
+  { id: 'sq_reepicheep', name: 'Sir Reepicheep', role: 'CHIVALROUS RW', ovrBoost: 2, rarity: 'Silver', accent: '#f43f5e', quote: 'Fearless on the wing, eyes on the East.' },
+  { id: 'sq_magellan', name: 'Magellan', role: 'GLOBAL WB', ovrBoost: 2, rarity: 'Silver', accent: '#38bdf8', quote: 'Covers every continent and touchline.' },
+  { id: 'sq_bowditch', name: 'Nat Bowditch', role: 'NAVIGATOR CDM', ovrBoost: 3, rarity: 'Gold', accent: '#fbbf24', quote: 'Steers the midfield with tireless discipline.' },
+  { id: 'sq_da_vinci', name: 'Da Vinci', role: 'RENAISSANCE CF', ovrBoost: 4, rarity: 'Champions', accent: '#e879f9', quote: 'Invents impossible top-bins curlers.' },
+  { id: 'sq_luther', name: 'Wittenberg 95', role: 'ANCHOR CDM', ovrBoost: 3, rarity: 'Gold', accent: '#fbbf24', quote: 'Stands unmovable in front of the back four.' },
+  { id: 'sq_tyndale', name: 'Tyndale', role: 'PLAYMAKER LW', ovrBoost: 3, rarity: 'Champions', accent: '#22d3ee', quote: 'Delivers crystal-clear passes to every teammate.' },
+  { id: 'sq_las_casas', name: 'Las Casas', role: 'DEFENDER LB', ovrBoost: 2, rarity: 'Silver', accent: '#34d399', quote: 'Defends with courage and conviction.' },
+];
+
+export const BOOT_TIERS = [
+  { level: 0, name: 'Academy Cleats', ovrBoost: 0, color: '#94a3b8' },
+  { level: 1, name: 'Aero Carbon Boots', ovrBoost: 2, color: '#38bdf8' },
+  { level: 2, name: 'Solar Strike Boots', ovrBoost: 4, color: '#fbbf24' },
+  { level: 3, name: 'Hyperion Gold Boots', ovrBoost: 6, color: '#e879f9' },
+];
+
+export const PACK_TIERS = [
+  {
+    id: 'bronze',
+    name: 'Bronze Academy Pack',
+    cost: 100,
+    color: '#d97706',
+    glow: '#f59e0b',
+    description: 'Perks, coin rebate, or a chance at Silver gear & squad cards.',
+    weights: { perk: 0.45, visual: 0.25, squad: 0.2, boot: 0.1 },
+  },
+  {
+    id: 'silver',
+    name: 'Silver Matchday Pack',
+    cost: 250,
+    color: '#cbd5e1',
+    glow: '#38bdf8',
+    description: 'Strong odds for new Squad Cards, Stadium Themes, and Tactical Perks.',
+    weights: { squad: 0.4, visual: 0.3, perk: 0.2, boot: 0.1 },
+  },
+  {
+    id: 'gold',
+    name: 'Gold Elite Pack',
+    cost: 450,
+    color: '#fbbf24',
+    glow: '#fde047',
+    description: 'Guaranteed rare Squad Card, Boot Upgrade, or Stadium Visual.',
+    weights: { squad: 0.48, visual: 0.3, boot: 0.15, perk: 0.07 },
+  },
+  {
+    id: 'champions',
+    name: 'Champions Floodlight Pack',
+    cost: 800,
+    color: '#22d3ee',
+    glow: '#e879f9',
+    description: 'Top-tier holographic walkout! High Champions Squad & Neon Cyber drop rate.',
+    weights: { squad: 0.52, visual: 0.28, boot: 0.2, perk: 0 },
+  },
+];

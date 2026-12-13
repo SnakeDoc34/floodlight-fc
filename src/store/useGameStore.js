@@ -1,0 +1,870 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import {
+  ALL_QUESTIONS,
+  SUBJECTS,
+  ZONE_CONFIG,
+  pickNextQuestion,
+} from '../data/questionBank';
+import {
+  BALL_TRAILS,
+  BOOT_TIERS,
+  GOAL_EXPLOSIONS,
+  JERSEY_COLORS,
+  PACK_TIERS,
+  SQUAD_CARDS,
+  STADIUM_THEMES,
+  TOURNAMENTS,
+} from '../data/catalog';
+import { soundManager } from '../engine/SoundManager';
+
+const INITIAL_MATCH = {
+  active: false,
+  tournamentId: 'local_derby',
+  focusSubject: null,
+  half: 1,
+  turn: 0,
+  questionsPerHalf: 6,
+  homeScore: 0,
+  awayScore: 0,
+  momentum: 25,
+  streak: 0,
+  zoneId: 'backline',
+  phase: 'question', // 'question' | 'feedback' | 'recovery' | 'power_shot_prompt' | 'halftime_minigame' | 'fulltime'
+  currentQuestion: null,
+  selectedChoice: null,
+  lastWasCorrect: null,
+  eliminatedChoices: [],
+  askedThisMatch: [],
+  doubleCoinsActive: false,
+  coinsEarned: 0,
+  halftimeMinigameId: 'free_kick',
+  powerShotMinigame: false,
+  correctCount: 0,
+  attemptCount: 0,
+};
+
+function getSystemReducedMotion() {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+export function computeSubjectMastery(questionStats) {
+  const bySubject = {};
+  SUBJECTS.forEach((subj) => {
+    const subjQuestions = ALL_QUESTIONS.filter((q) => q.subject === subj);
+    let attempts = 0;
+    let correct = 0;
+    let mastered = 0;
+    subjQuestions.forEach((q) => {
+      const s = questionStats[q.id];
+      if (s) {
+        attempts += s.attempts;
+        correct += s.correct;
+        if (s.correctStreak >= 2) mastered += 1;
+      }
+    });
+    const accuracy = attempts > 0 ? Math.round((correct / attempts) * 100) : 0;
+    const coverage = subjQuestions.length > 0 ? mastered / subjQuestions.length : 0;
+    // Stars 1-5 based on accuracy + coverage
+    let stars = 0;
+    if (attempts > 0) {
+      if (accuracy >= 90 && coverage >= 0.65) stars = 5;
+      else if (accuracy >= 80 && coverage >= 0.4) stars = 4;
+      else if (accuracy >= 70 && coverage >= 0.2) stars = 3;
+      else if (accuracy >= 55) stars = 2;
+      else stars = 1;
+    }
+    bySubject[subj] = {
+      subject: subj,
+      totalQuestions: subjQuestions.length,
+      masteredCount: mastered,
+      attempts,
+      correct,
+      accuracy,
+      stars,
+    };
+  });
+  return bySubject;
+}
+
+export function computeClubOvr({ unlockedSquad, bootLevel, questionStats }) {
+  const squadBoost = unlockedSquad.reduce((sum, id) => {
+    const card = SQUAD_CARDS.find((c) => c.id === id);
+    return sum + (card ? card.ovrBoost : 0);
+  }, 0);
+  const bootBoost = BOOT_TIERS[bootLevel]?.ovrBoost || 0;
+  const mastery = computeSubjectMastery(questionStats);
+  const totalStars = Object.values(mastery).reduce((s, m) => s + m.stars, 0); // max 35
+  const starBoost = Math.floor(totalStars / 4); // up to +8
+  const raw = 70 + Math.min(15, Math.round(squadBoost * 0.65)) + bootBoost + starBoost;
+  return Math.min(99, Math.max(70, raw));
+}
+
+export const useGameStore = create(
+  persist(
+    (set, get) => ({
+      // Navigation & Camera
+      screen: 'menu', // 'menu' | 'match' | 'training' | 'packs' | 'clubhouse' | 'report'
+      cameraState: 'orbit', // 'orbit' | 'sideline' | 'whip_pan' | 'bullet_time' | 'tunnel'
+      ballPos: [0, 0.32, 0],
+      ballTarget: [0, 0.32, 0],
+      ballMode: 'idle', // 'idle' | 'pass' | 'power_shot' | 'goal' | 'save'
+      goalEventId: 0,
+      crossbarEventId: 0,
+      activeMinigame: null, // { id, source: 'training' | 'halftime' | 'power_shot' }
+
+      // Persistent Progression
+      coins: 180,
+      bootLevel: 0,
+      unlockedSquad: ['sq_ryder_10'],
+      unlockedThemes: ['champions_night'],
+      unlockedJerseys: ['cyan_strike'],
+      unlockedTrails: ['classic_white'],
+      unlockedExplosions: ['confetti'],
+      equippedTheme: 'champions_night',
+      equippedJersey: 'cyan_strike',
+      equippedTrail: 'classic_white',
+      equippedExplosion: 'confetti',
+      perks: {
+        varReview: 2,
+        superSub: 1,
+        doubleCoins: 1,
+      },
+
+      // Academic Telemetry & Spaced Repetition
+      questionStats: {},
+      missedQueue: [],
+      missedLog: [], // [{ id, subject, topic, prompt, wrongAnswer, correctAnswer, explanation, timestamp }]
+      matchHistory: [],
+
+      // Active Match
+      match: { ...INITIAL_MATCH },
+
+      // Pack Walkout State
+      lastPackReward: null,
+
+      // Settings
+      muted: false,
+      volume: 0.7,
+      reducedMotion: getSystemReducedMotion(),
+      gamepadName: null,
+
+      setGamepadName: (name) => set({ gamepadName: name }),
+
+      setScreen: (screen) => {
+        soundManager.playUiClick();
+        const camMap = {
+          menu: 'orbit',
+          match: 'sideline',
+          training: 'orbit',
+          packs: 'tunnel',
+          clubhouse: 'orbit',
+          report: 'orbit',
+        };
+        set({
+          screen,
+          cameraState: camMap[screen] || 'orbit',
+          activeMinigame: null,
+        });
+      },
+
+      setAudioSettings: ({ muted, volume }) => {
+        if (typeof muted === 'boolean') {
+          soundManager.setMuted(muted);
+          set({ muted });
+        }
+        if (typeof volume === 'number') {
+          soundManager.setVolume(volume);
+          set({ volume });
+        }
+      },
+
+      setReducedMotion: (val) => set({ reducedMotion: val }),
+
+      // Start Match
+      startMatch: (tournamentId = 'local_derby', focusSubject = null) => {
+        const tournament = TOURNAMENTS.find((t) => t.id === tournamentId) || TOURNAMENTS[0];
+        const state = get();
+        const initialZone = tournament.isCupFinal ? 'cup_final' : 'backline';
+        const firstQ = pickNextQuestion({
+          zoneId: initialZone,
+          focusSubject,
+          missedQueue: state.missedQueue,
+          questionStats: state.questionStats,
+          askedThisMatch: [],
+          matchTurn: 0,
+        });
+
+        soundManager.playWhistle(false);
+        soundManager.playCrowdSwell(0.9);
+
+        set({
+          screen: 'match',
+          cameraState: 'sideline',
+          ballPos: [0, 0.32, ZONE_CONFIG[initialZone].pitchZ],
+          ballTarget: [0, 0.32, ZONE_CONFIG[initialZone].pitchZ],
+          ballMode: 'idle',
+          activeMinigame: null,
+          match: {
+            ...INITIAL_MATCH,
+            active: true,
+            tournamentId: tournament.id,
+            focusSubject,
+            questionsPerHalf: tournament.questionsPerHalf,
+            zoneId: initialZone,
+            currentQuestion: firstQ,
+            askedThisMatch: [firstQ.id],
+          },
+        });
+      },
+
+      // Advance zone helper
+      answerCurrentQuestion: (choiceIndex) => {
+        const state = get();
+        const m = state.match;
+        const q = m.currentQuestion;
+        if (!q || (m.phase !== 'question' && m.phase !== 'recovery')) return;
+
+        const isCorrect = choiceIndex === q.answerIndex;
+        const isRecovery = m.phase === 'recovery';
+
+        // Update questionStats & spaced repetition
+        const prevStat = state.questionStats[q.id] || {
+          attempts: 0,
+          correct: 0,
+          correctStreak: 0,
+        };
+        const updatedStat = {
+          attempts: prevStat.attempts + 1,
+          correct: prevStat.correct + (isCorrect ? 1 : 0),
+          correctStreak: isCorrect ? prevStat.correctStreak + 1 : 0,
+          lastWrongAnswer: isCorrect ? prevStat.lastWrongAnswer : q.choices[choiceIndex],
+          lastWrongAt: isCorrect ? prevStat.lastWrongAt : Date.now(),
+        };
+        const nextQuestionStats = { ...state.questionStats, [q.id]: updatedStat };
+
+        let nextMissedQueue = [...state.missedQueue];
+        let nextMissedLog = [...state.missedLog];
+
+        if (isCorrect) {
+          // Progress spaced repetition item toward mastery
+          nextMissedQueue = nextMissedQueue
+            .map((item) =>
+              item.id === q.id
+                ? { ...item, clearedCount: (item.clearedCount || 0) + 1, dueTurn: m.turn + 4 }
+                : item
+            )
+            .filter((item) => (item.clearedCount || 0) < 2);
+        } else {
+          // Add/reset in missedQueue so it resurfaces
+          const existingIdx = nextMissedQueue.findIndex((i) => i.id === q.id);
+          if (existingIdx >= 0) {
+            nextMissedQueue[existingIdx] = {
+              id: q.id,
+              dueTurn: m.turn + 2,
+              clearedCount: 0,
+            };
+          } else {
+            nextMissedQueue.push({ id: q.id, dueTurn: m.turn + 2, clearedCount: 0 });
+          }
+
+          // Record exact miss for Parent Manager's Report
+          nextMissedLog = [
+            {
+              id: q.id,
+              subject: q.subject,
+              topic: q.topic,
+              prompt: q.prompt,
+              wrongAnswer: q.choices[choiceIndex],
+              correctAnswer: q.choices[q.answerIndex],
+              explanation: q.explanation,
+              timestamp: Date.now(),
+            },
+            ...nextMissedLog.filter((entry) => entry.id !== q.id),
+          ].slice(0, 60);
+        }
+
+        const tournament = TOURNAMENTS.find((t) => t.id === m.tournamentId) || TOURNAMENTS[0];
+        const coinMult = tournament.coinMultiplier * (m.doubleCoinsActive ? 2 : 1);
+
+        if (isCorrect) {
+          const newStreak = isRecovery ? 1 : m.streak + 1;
+          const newMomentum = Math.min(100, m.momentum + (isRecovery ? 14 : 25));
+          const earned = Math.round((isRecovery ? 12 : 18 + newStreak * 4) * coinMult);
+
+          // Advance pitch zone on clean correct answer
+          let nextZone = m.zoneId;
+          if (!tournament.isCupFinal && !isRecovery) {
+            if (m.zoneId === 'backline') nextZone = 'midfield';
+            else if (m.zoneId === 'midfield') nextZone = 'final_third';
+          }
+
+          const targetZ = ZONE_CONFIG[nextZone]?.pitchZ ?? 0;
+          const targetX = (Math.random() - 0.5) * 8;
+
+          soundManager.playKick(1.1);
+          soundManager.playStreakChime(newStreak);
+
+          const triggerPowerShot = !isRecovery && newStreak >= 3 && newStreak % 3 === 0;
+
+          if (triggerPowerShot) {
+            soundManager.playCrowdSwell(1.2);
+            set({
+              coins: state.coins + earned,
+              questionStats: nextQuestionStats,
+              missedQueue: nextMissedQueue,
+              missedLog: nextMissedLog,
+              cameraState: 'whip_pan',
+              ballTarget: [0, 0.32, -16],
+              ballMode: 'pass',
+              match: {
+                ...m,
+                phase: 'power_shot_prompt',
+                selectedChoice: choiceIndex,
+                lastWasCorrect: true,
+                streak: newStreak,
+                momentum: newMomentum,
+                zoneId: tournament.isCupFinal ? 'cup_final' : 'final_third',
+                coinsEarned: m.coinsEarned + earned,
+                correctCount: m.correctCount + 1,
+                attemptCount: m.attemptCount + 1,
+              },
+            });
+          } else {
+            set({
+              coins: state.coins + earned,
+              questionStats: nextQuestionStats,
+              missedQueue: nextMissedQueue,
+              missedLog: nextMissedLog,
+              cameraState: 'whip_pan',
+              ballTarget: [targetX, 0.32, targetZ],
+              ballMode: 'pass',
+              match: {
+                ...m,
+                phase: 'feedback',
+                selectedChoice: choiceIndex,
+                lastWasCorrect: true,
+                streak: newStreak,
+                momentum: newMomentum,
+                zoneId: nextZone,
+                coinsEarned: m.coinsEarned + earned,
+                correctCount: m.correctCount + 1,
+                attemptCount: m.attemptCount + 1,
+              },
+            });
+          }
+        } else {
+          // Wrong answer!
+          soundManager.playWrongTackle();
+          if (!isRecovery) {
+            // Smart Recovery: trigger counter-attack + reveal hint + eliminate wrong choice
+            const nextEliminated = [...m.eliminatedChoices, choiceIndex];
+            const counterZ = Math.min(16, (ZONE_CONFIG[m.zoneId]?.pitchZ ?? 0) + 6);
+            set({
+              questionStats: nextQuestionStats,
+              missedQueue: nextMissedQueue,
+              missedLog: nextMissedLog,
+              cameraState: 'sideline',
+              ballTarget: [(Math.random() - 0.5) * 6, 0.32, counterZ],
+              ballMode: 'pass',
+              match: {
+                ...m,
+                phase: 'recovery',
+                selectedChoice: choiceIndex,
+                lastWasCorrect: false,
+                streak: 0,
+                momentum: Math.max(0, m.momentum - 18),
+                eliminatedChoices: nextEliminated,
+                attemptCount: m.attemptCount + 1,
+              },
+            });
+          } else {
+            // Missed recovery tackle -> opponent scores a counter goal or wins possession, still teaches explanation!
+            const opponentScored = m.momentum <= 20;
+            if (opponentScored) soundManager.playWhistle(false);
+            set({
+              questionStats: nextQuestionStats,
+              missedQueue: nextMissedQueue,
+              missedLog: nextMissedLog,
+              cameraState: 'sideline',
+              match: {
+                ...m,
+                phase: 'feedback',
+                selectedChoice: choiceIndex,
+                lastWasCorrect: false,
+                streak: 0,
+                awayScore: m.awayScore + (opponentScored ? 1 : 0),
+                zoneId: tournament.isCupFinal ? 'cup_final' : 'backline',
+                attemptCount: m.attemptCount + 1,
+              },
+            });
+          }
+        }
+      },
+
+      // Execute Bullet-Time Auto Power Shot OR Launch Free Kick Minigame
+      triggerBulletTimeGoal: (scored = true, bonusCoins = 45) => {
+        const state = get();
+        const m = state.match;
+        const tournament = TOURNAMENTS.find((t) => t.id === m.tournamentId) || TOURNAMENTS[0];
+        const coinMult = tournament.coinMultiplier * (m.doubleCoinsActive ? 2 : 1);
+        const finalBonus = Math.round(bonusCoins * coinMult);
+
+        if (scored) {
+          soundManager.playKick(1.3);
+          setTimeout(() => soundManager.playGoalFanfare(), 450);
+          set({
+            coins: state.coins + finalBonus,
+            cameraState: 'bullet_time',
+            ballPos: [0, 0.32, -13],
+            ballTarget: [2.2, 1.9, -24.8],
+            ballMode: 'power_shot',
+            goalEventId: state.goalEventId + 1,
+            activeMinigame: null,
+            match: {
+              ...m,
+              phase: 'feedback',
+              homeScore: m.homeScore + 1,
+              momentum: 60,
+              zoneId: tournament.isCupFinal ? 'cup_final' : 'midfield',
+              coinsEarned: m.coinsEarned + finalBonus,
+            },
+          });
+        } else {
+          soundManager.playCrossbarClang();
+          set({
+            cameraState: 'sideline',
+            crossbarEventId: state.crossbarEventId + 1,
+            activeMinigame: null,
+            match: {
+              ...m,
+              phase: 'feedback',
+              momentum: 40,
+            },
+          });
+        }
+      },
+
+      launchPowerShotFreeKick: () => {
+        soundManager.playWhistle(false);
+        set({
+          activeMinigame: { id: 'free_kick', source: 'power_shot' },
+        });
+      },
+
+      // Advance to next question, halftime arcade break, or full time
+      advanceMatchStep: () => {
+        const state = get();
+        const m = state.match;
+        const tournament = TOURNAMENTS.find((t) => t.id === m.tournamentId) || TOURNAMENTS[0];
+        const nextTurn = m.turn + 1;
+
+        // Check Half 1 -> Halftime Arcade Break
+        if (m.half === 1 && nextTurn >= m.questionsPerHalf) {
+          const games = ['free_kick', 'penalty_keeper', 'crossbar_rhythm', 'counter_blitz'];
+          const chosen = games[Math.floor(Math.random() * games.length)];
+          soundManager.playWhistle(true);
+          set({
+            cameraState: 'orbit',
+            ballPos: [0, 0.32, 0],
+            ballTarget: [0, 0.32, 0],
+            ballMode: 'idle',
+            activeMinigame: { id: chosen, source: 'halftime' },
+            match: {
+              ...m,
+              turn: nextTurn,
+              phase: 'halftime_minigame',
+              halftimeMinigameId: chosen,
+            },
+          });
+          return;
+        }
+
+        // Check Half 2 -> Full Time
+        if (m.half === 2 && nextTurn >= m.questionsPerHalf * 2) {
+          soundManager.playWhistle(true);
+          soundManager.playCrowdSwell(1.4);
+          const winBonus = m.homeScore > m.awayScore ? Math.round(75 * tournament.coinMultiplier) : Math.round(30 * tournament.coinMultiplier);
+          const historyEntry = {
+            id: `match_${Date.now()}`,
+            tournamentName: tournament.name,
+            homeScore: m.homeScore,
+            awayScore: m.awayScore,
+            accuracy: m.attemptCount > 0 ? Math.round((m.correctCount / m.attemptCount) * 100) : 100,
+            coinsEarned: m.coinsEarned + winBonus,
+            timestamp: Date.now(),
+          };
+          set({
+            coins: state.coins + winBonus,
+            cameraState: 'orbit',
+            ballMode: 'idle',
+            matchHistory: [historyEntry, ...state.matchHistory].slice(0, 20),
+            match: {
+              ...m,
+              turn: nextTurn,
+              phase: 'fulltime',
+              coinsEarned: m.coinsEarned + winBonus,
+            },
+          });
+          return;
+        }
+
+        // Otherwise load next question
+        const nextQ = pickNextQuestion({
+          zoneId: m.zoneId,
+          focusSubject: m.focusSubject,
+          missedQueue: state.missedQueue,
+          questionStats: state.questionStats,
+          askedThisMatch: m.askedThisMatch,
+          matchTurn: nextTurn,
+        });
+
+        set({
+          cameraState: 'sideline',
+          ballPos: state.ballTarget,
+          ballMode: 'idle',
+          match: {
+            ...m,
+            turn: nextTurn,
+            phase: 'question',
+            currentQuestion: nextQ,
+            selectedChoice: null,
+            lastWasCorrect: null,
+            eliminatedChoices: [],
+            askedThisMatch: [...m.askedThisMatch, nextQ.id],
+          },
+        });
+      },
+
+      finishHalftimeMinigame: ({ coinsWon = 0, bonusGoal = false }) => {
+        const state = get();
+        const m = state.match;
+        const tournament = TOURNAMENTS.find((t) => t.id === m.tournamentId) || TOURNAMENTS[0];
+        const nextZone = tournament.isCupFinal ? 'cup_final' : 'midfield';
+        const nextQ = pickNextQuestion({
+          zoneId: nextZone,
+          focusSubject: m.focusSubject,
+          missedQueue: state.missedQueue,
+          questionStats: state.questionStats,
+          askedThisMatch: m.askedThisMatch,
+          matchTurn: m.turn,
+        });
+
+        soundManager.playWhistle(false);
+        set({
+          coins: state.coins + coinsWon,
+          activeMinigame: null,
+          cameraState: 'sideline',
+          ballPos: [0, 0.32, ZONE_CONFIG[nextZone].pitchZ],
+          ballTarget: [0, 0.32, ZONE_CONFIG[nextZone].pitchZ],
+          ballMode: 'idle',
+          match: {
+            ...m,
+            half: 2,
+            zoneId: nextZone,
+            phase: 'question',
+            homeScore: m.homeScore + (bonusGoal ? 1 : 0),
+            coinsEarned: m.coinsEarned + coinsWon,
+            currentQuestion: nextQ,
+            selectedChoice: null,
+            lastWasCorrect: null,
+            eliminatedChoices: [],
+            askedThisMatch: [...m.askedThisMatch, nextQ.id],
+          },
+        });
+      },
+
+      // Tactical Perks
+      useVarReview: () => {
+        const state = get();
+        const m = state.match;
+        if (state.perks.varReview <= 0 || !m.currentQuestion || m.phase !== 'question') return;
+        const wrongIndices = [0, 1, 2, 3].filter(
+          (i) => i !== m.currentQuestion.answerIndex && !m.eliminatedChoices.includes(i)
+        );
+        const toRemove = wrongIndices.slice(0, 2);
+        soundManager.playStreakChime(2);
+        set({
+          perks: { ...state.perks, varReview: state.perks.varReview - 1 },
+          match: {
+            ...m,
+            eliminatedChoices: [...m.eliminatedChoices, ...toRemove],
+          },
+        });
+      },
+
+      useSuperSub: () => {
+        const state = get();
+        const m = state.match;
+        if (state.perks.superSub <= 0 || !m.currentQuestion || (m.phase !== 'question' && m.phase !== 'recovery')) return;
+        soundManager.playWhistle(false);
+        set({
+          perks: { ...state.perks, superSub: state.perks.superSub - 1 },
+        });
+        get().answerCurrentQuestion(m.currentQuestion.answerIndex);
+      },
+
+      useDoubleCoins: () => {
+        const state = get();
+        const m = state.match;
+        if (state.perks.doubleCoins <= 0 || m.doubleCoinsActive) return;
+        soundManager.playStreakChime(4);
+        set({
+          perks: { ...state.perks, doubleCoins: state.perks.doubleCoins - 1 },
+          match: {
+            ...m,
+            doubleCoinsActive: true,
+          },
+        });
+      },
+
+      buyPerk: (perkKey, cost) => {
+        const state = get();
+        if (state.coins < cost) return false;
+        soundManager.playUiClick();
+        set({
+          coins: state.coins - cost,
+          perks: {
+            ...state.perks,
+            [perkKey]: (state.perks[perkKey] || 0) + 1,
+          },
+        });
+        return true;
+      },
+
+      // Standalone Training Ground minigames
+      openTrainingMinigame: (minigameId) => {
+        soundManager.playWhistle(false);
+        set({
+          screen: 'training',
+          activeMinigame: { id: minigameId, source: 'training' },
+        });
+      },
+
+      awardTrainingCoins: (amount) => {
+        if (amount <= 0) return;
+        set((s) => ({ coins: s.coins + amount }));
+      },
+
+      // Pack Opening with Tunnel Walkout
+      openPack: (packId) => {
+        const state = get();
+        const pack = PACK_TIERS.find((p) => p.id === packId);
+        if (!pack || state.coins < pack.cost) return null;
+
+        soundManager.playPackBassDrop();
+
+        // Determine reward category cleanly
+        const roll = Math.random();
+        let reward = null;
+
+        const lockedSquad = SQUAD_CARDS.filter((c) => !state.unlockedSquad.includes(c.id));
+        const lockedThemes = STADIUM_THEMES.filter((t) => !state.unlockedThemes.includes(t.id));
+        const lockedJerseys = JERSEY_COLORS.filter((j) => !state.unlockedJerseys.includes(j.id));
+        const lockedTrails = BALL_TRAILS.filter((t) => !state.unlockedTrails.includes(t.id));
+        const lockedExplosions = GOAL_EXPLOSIONS.filter((e) => !state.unlockedExplosions.includes(e.id));
+
+        const nextUpdates = {
+          coins: state.coins - pack.cost,
+          cameraState: 'tunnel',
+        };
+
+        if (roll < pack.weights.squad && lockedSquad.length > 0) {
+          const picked = lockedSquad[Math.floor(Math.random() * lockedSquad.length)];
+          nextUpdates.unlockedSquad = [...state.unlockedSquad, picked.id];
+          reward = {
+            type: 'Squad Card',
+            title: picked.name,
+            subtitle: `${picked.role} • +${picked.ovrBoost} OVR`,
+            rarity: picked.rarity,
+            accent: picked.accent,
+            quote: picked.quote,
+          };
+        } else if (
+          roll < pack.weights.squad + pack.weights.visual &&
+          (lockedThemes.length + lockedJerseys.length + lockedTrails.length + lockedExplosions.length > 0)
+        ) {
+          const visualPool = [
+            ...lockedThemes.map((x) => ({ cat: 'theme', item: x })),
+            ...lockedJerseys.map((x) => ({ cat: 'jersey', item: x })),
+            ...lockedTrails.map((x) => ({ cat: 'trail', item: x })),
+            ...lockedExplosions.map((x) => ({ cat: 'explosion', item: x })),
+          ];
+          const chosen = visualPool[Math.floor(Math.random() * visualPool.length)];
+          if (chosen.cat === 'theme') {
+            nextUpdates.unlockedThemes = [...state.unlockedThemes, chosen.item.id];
+            nextUpdates.equippedTheme = chosen.item.id;
+          } else if (chosen.cat === 'jersey') {
+            nextUpdates.unlockedJerseys = [...state.unlockedJerseys, chosen.item.id];
+            nextUpdates.equippedJersey = chosen.item.id;
+          } else if (chosen.cat === 'trail') {
+            nextUpdates.unlockedTrails = [...state.unlockedTrails, chosen.item.id];
+            nextUpdates.equippedTrail = chosen.item.id;
+          } else {
+            nextUpdates.unlockedExplosions = [...state.unlockedExplosions, chosen.item.id];
+            nextUpdates.equippedExplosion = chosen.item.id;
+          }
+          reward = {
+            type: `Unlocked ${chosen.cat.toUpperCase()}`,
+            title: chosen.item.name,
+            subtitle: 'Auto-equipped in Locker Room',
+            rarity: pack.id === 'champions' ? 'Champions' : 'Gold',
+            accent: pack.glow,
+            quote: chosen.item.description || 'Custom stadium style unlocked!',
+          };
+        } else if (roll < pack.weights.squad + pack.weights.visual + pack.weights.boot && state.bootLevel < BOOT_TIERS.length - 1) {
+          const nextLvl = state.bootLevel + 1;
+          const boot = BOOT_TIERS[nextLvl];
+          nextUpdates.bootLevel = nextLvl;
+          reward = {
+            type: 'Boot Upgrade',
+            title: boot.name,
+            subtitle: `Tier ${nextLvl} • +${boot.ovrBoost} Club OVR`,
+            rarity: 'Gold',
+            accent: boot.color,
+            quote: 'Precision touch and extra curl on Power Shots.',
+          };
+        } else {
+          // Tactical Perks + Bonus Coins Bundle
+          const bonusCoins = Math.round(pack.cost * 0.45);
+          nextUpdates.coins += bonusCoins;
+          nextUpdates.perks = {
+            varReview: state.perks.varReview + 1,
+            superSub: state.perks.superSub + 1,
+            doubleCoins: state.perks.doubleCoins + (pack.id !== 'bronze' ? 1 : 0),
+          };
+          reward = {
+            type: 'Tactical Bundle',
+            title: 'VAR + Super Sub Pack',
+            subtitle: `+${bonusCoins} Bonus Coins & Perks`,
+            rarity: 'Silver',
+            accent: '#38bdf8',
+            quote: 'Ready for the toughest Cup Final questions!',
+          };
+        }
+
+        nextUpdates.lastPackReward = { ...reward, packColor: pack.color, timestamp: Date.now() };
+        set(nextUpdates);
+        return nextUpdates.lastPackReward;
+      },
+
+      equipVisual: (category, id) => {
+        soundManager.playUiClick();
+        if (category === 'theme') set({ equippedTheme: id });
+        if (category === 'jersey') set({ equippedJersey: id });
+        if (category === 'trail') set({ equippedTrail: id });
+        if (category === 'explosion') set({ equippedExplosion: id });
+      },
+
+      clearMissedEntry: (questionId) => {
+        set((s) => ({
+          missedLog: s.missedLog.filter((item) => item.id !== questionId),
+        }));
+      },
+
+      // Save Code Export / Import
+      exportSaveJSON: () => {
+        const s = get();
+        const payload = {
+          version: 1,
+          coins: s.coins,
+          bootLevel: s.bootLevel,
+          unlockedSquad: s.unlockedSquad,
+          unlockedThemes: s.unlockedThemes,
+          unlockedJerseys: s.unlockedJerseys,
+          unlockedTrails: s.unlockedTrails,
+          unlockedExplosions: s.unlockedExplosions,
+          equippedTheme: s.equippedTheme,
+          equippedJersey: s.equippedJersey,
+          equippedTrail: s.equippedTrail,
+          equippedExplosion: s.equippedExplosion,
+          perks: s.perks,
+          questionStats: s.questionStats,
+          missedQueue: s.missedQueue,
+          missedLog: s.missedLog,
+          matchHistory: s.matchHistory,
+        };
+        return JSON.stringify(payload, null, 2);
+      },
+
+      importSaveJSON: (raw) => {
+        try {
+          const data = JSON.parse(raw);
+          if (!data || typeof data.coins !== 'number') {
+            return { ok: false, error: 'Invalid Floodlight FC save format.' };
+          }
+          set({
+            coins: data.coins ?? 180,
+            bootLevel: data.bootLevel ?? 0,
+            unlockedSquad: Array.isArray(data.unlockedSquad) ? data.unlockedSquad : ['sq_ryder_10'],
+            unlockedThemes: Array.isArray(data.unlockedThemes) ? data.unlockedThemes : ['champions_night'],
+            unlockedJerseys: Array.isArray(data.unlockedJerseys) ? data.unlockedJerseys : ['cyan_strike'],
+            unlockedTrails: Array.isArray(data.unlockedTrails) ? data.unlockedTrails : ['classic_white'],
+            unlockedExplosions: Array.isArray(data.unlockedExplosions) ? data.unlockedExplosions : ['confetti'],
+            equippedTheme: data.equippedTheme || 'champions_night',
+            equippedJersey: data.equippedJersey || 'cyan_strike',
+            equippedTrail: data.equippedTrail || 'classic_white',
+            equippedExplosion: data.equippedExplosion || 'confetti',
+            perks: data.perks || { varReview: 2, superSub: 1, doubleCoins: 1 },
+            questionStats: data.questionStats || {},
+            missedQueue: Array.isArray(data.missedQueue) ? data.missedQueue : [],
+            missedLog: Array.isArray(data.missedLog) ? data.missedLog : [],
+            matchHistory: Array.isArray(data.matchHistory) ? data.matchHistory : [],
+          });
+          return { ok: true };
+        } catch (err) {
+          return { ok: false, error: err.message || 'Could not parse JSON.' };
+        }
+      },
+
+      resetProgress: () => {
+        set({
+          coins: 180,
+          bootLevel: 0,
+          unlockedSquad: ['sq_ryder_10'],
+          unlockedThemes: ['champions_night'],
+          unlockedJerseys: ['cyan_strike'],
+          unlockedTrails: ['classic_white'],
+          unlockedExplosions: ['confetti'],
+          equippedTheme: 'champions_night',
+          equippedJersey: 'cyan_strike',
+          equippedTrail: 'classic_white',
+          equippedExplosion: 'confetti',
+          perks: { varReview: 2, superSub: 1, doubleCoins: 1 },
+          questionStats: {},
+          missedQueue: [],
+          missedLog: [],
+          matchHistory: [],
+          match: { ...INITIAL_MATCH },
+          screen: 'menu',
+          cameraState: 'orbit',
+        });
+      },
+    }),
+    {
+      name: 'floodlight-fc-save-v1',
+      partialize: (state) => ({
+        coins: state.coins,
+        bootLevel: state.bootLevel,
+        unlockedSquad: state.unlockedSquad,
+        unlockedThemes: state.unlockedThemes,
+        unlockedJerseys: state.unlockedJerseys,
+        unlockedTrails: state.unlockedTrails,
+        unlockedExplosions: state.unlockedExplosions,
+        equippedTheme: state.equippedTheme,
+        equippedJersey: state.equippedJersey,
+        equippedTrail: state.equippedTrail,
+        equippedExplosion: state.equippedExplosion,
+        perks: state.perks,
+        questionStats: state.questionStats,
+        missedQueue: state.missedQueue,
+        missedLog: state.missedLog,
+        matchHistory: state.matchHistory,
+        muted: state.muted,
+        volume: state.volume,
+        reducedMotion: state.reducedMotion,
+      }),
+    }
+  )
+);

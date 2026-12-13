@@ -1,0 +1,354 @@
+[
+  {
+    "id": "sci-01",
+    "subject": "Science",
+    "topic": "Models of the Solar System",
+    "prompt": "How does the heliocentric model of the solar system differ from the older geocentric model?",
+    "choices": [
+      "Heliocentric places the Sun at the center, while geocentric places Earth at the center",
+      "Heliocentric places Earth at the center, while geocentric places Mars at the center",
+      "Heliocentric says stars orbit Earth, while geocentric says moons orbit comets",
+      "Heliocentric claims the Moon is larger than the Sun, while geocentric says they are equal"
+    ],
+    "answerIndex": 0,
+    "hint": "Remember 'helio-' refers to the Sun, and 'geo-' refers to Earth.",
+    "explanation": "In the heliocentric model Earth and the planets orbit the Sun, whereas the older geocentric model placed Earth at the center.",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-02",
+    "subject": "Science",
+    "topic": "Retrograde Motion",
+    "prompt": "Why does Mars sometimes appear to move backward (retrograde motion) in the night sky?",
+    "choices": [
+      "Earth moves faster in an inner orbit and overtakes Mars",
+      "Mars reverses its orbit around the Sun every two years",
+      "Earth's gravity pulls Mars backward during winter",
+      "Jupiter blocks sunlight and creates an optical mirror on Mars"
+    ],
+    "answerIndex": 0,
+    "hint": "Think about passing a slower runner on an inside track—they seem to drift backward behind you.",
+    "explanation": "Mars appears to move backward because Earth travels faster on an inner orbit and passes Mars.",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-03",
+    "subject": "Science",
+    "topic": "Stellar Parallax",
+    "prompt": "What is stellar parallax, and what does it help astronomers understand?",
+    "choices": [
+      "The apparent shift of a nearby star against distant stars as Earth orbits the Sun, showing Earth moves",
+      "The sudden brightening of a comet's tail as it approaches Jupiter",
+      "The daily rising and setting of the Moon caused by ocean tides",
+      "The twinkling of stars caused by dust storms on Mars"
+    ],
+    "answerIndex": 0,
+    "hint": "Hold your thumb up and blink one eye, then the other—nearby objects shift against the far background when your viewpoint moves.",
+    "explanation": "Stellar parallax is a nearby star's apparent shift against distant background stars as Earth orbits the Sun, helping prove Earth moves and measure star distances.",
+    "difficulty": 3
+  },
+  {
+    "id": "sci-04",
+    "subject": "Science",
+    "topic": "Galileo Galilei",
+    "prompt": "Which telescope discovery by Galileo directly showed that not everything in the heavens orbits Earth?",
+    "choices": [
+      "Moons orbiting Jupiter",
+      "Icebergs floating on Neptune",
+      "Rings around Earth's Moon",
+      "Volcanoes erupting on the Sun"
+    ],
+    "answerIndex": 0,
+    "hint": "Galileo aimed his improved telescope at the largest gas giant planet and spotted four tiny lights circling it.",
+    "explanation": "Galileo's direct observation of moons orbiting Jupiter proved that not all heavenly bodies orbit Earth.",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-05",
+    "subject": "Science",
+    "topic": "Galileo Galilei",
+    "prompt": "Besides Jupiter's moons, what two other telescopic observations did Galileo use to support the heliocentric model?",
+    "choices": [
+      "Craters and mountains on the Moon, and the phases of Venus",
+      "Ocean waves on Mars, and ice comets hitting Saturn",
+      "Solar eclipses on Pluto, and dark spots on the North Star",
+      "Rivers on Venus, and golden rings around Mercury"
+    ],
+    "answerIndex": 0,
+    "hint": "One discovery showed the Moon is rocky rather than a smooth sphere, and the other showed an inner planet goes through full and crescent shapes.",
+    "explanation": "Galileo observed craters and mountains on the Moon and the phases of Venus through his telescope.",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-06",
+    "subject": "Science",
+    "topic": "Galen vs. Vesalius",
+    "prompt": "Why did the ancient physician Galen make errors about human anatomy, and how did Andreas Vesalius correct him?",
+    "choices": [
+      "Galen dissected animals instead of humans; Vesalius used direct observation of human anatomy",
+      "Galen never wrote books; Vesalius invented X-ray photography",
+      "Galen only studied plants; Vesalius only studied bird wings",
+      "Galen relied on telescopes; Vesalius relied on ocean maps"
+    ],
+    "answerIndex": 0,
+    "hint": "Vesalius insisted on looking closely at real human bodies rather than assuming animal bodies matched humans.",
+    "explanation": "Galen made mistakes because he dissected animals rather than humans, while Vesalius corrected those errors through direct observation of human anatomy.",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-07",
+    "subject": "Science",
+    "topic": "Printing & Medical Knowledge",
+    "prompt": "How did accurate printed anatomical drawings help spread reliable medical knowledge across Europe?",
+    "choices": [
+      "Doctors and students everywhere could study the exact same accurate structures",
+      "Printed pictures automatically healed broken bones without surgery",
+      "They kept medical discoveries secret inside a single castle library",
+      "They replaced the need for doctors to observe real patients"
+    ],
+    "answerIndex": 0,
+    "hint": "Before printing, hand-copied books often introduced errors; identical printed pages changed that.",
+    "explanation": "Accurate printed anatomical drawings allowed doctors and students across Europe to examine the exact same structures.",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-08",
+    "subject": "Science",
+    "topic": "Musculoskeletal System",
+    "prompt": "What is the difference between a tendon and a ligament in the arm?",
+    "choices": [
+      "A tendon connects muscle to bone, while a ligament connects bone to bone across a joint",
+      "A tendon connects bone to bone, while a ligament connects skin to blood",
+      "A tendon produces blood cells, while a ligament digests nutrients",
+      "A tendon cushions joints like foam, while a ligament contracts like a muscle"
+    ],
+    "answerIndex": 0,
+    "hint": "Remember: Tendon has 'T' for tugging muscle onto bone; Ligament links bone to bone.",
+    "explanation": "Tendons connect muscle to bone to transfer pulling force, whereas ligaments connect bone to bone to keep joints stable.",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-09",
+    "subject": "Science",
+    "topic": "Musculoskeletal System",
+    "prompt": "Which smooth, flexible tissue cushions joints so bones do not grind directly against each other?",
+    "choices": [
+      "Cartilage",
+      "Testa",
+      "Chyme",
+      "Bolus"
+    ],
+    "answerIndex": 0,
+    "hint": "You can also feel this firm, bendy tissue at the tip of your nose and in your outer ear.",
+    "explanation": "Cartilage is the smooth, flexible tissue that cushions joints so bones glide without grinding.",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-10",
+    "subject": "Science",
+    "topic": "Digestive System",
+    "prompt": "What is the correct order of the digestive tract where food actually passes through?",
+    "choices": [
+      "Mouth -> Esophagus -> Stomach -> Small Intestine -> Large Intestine",
+      "Mouth -> Liver -> Stomach -> Kidneys -> Large Intestine",
+      "Mouth -> Esophagus -> Pancreas -> Gallbladder -> Bladder",
+      "Mouth -> Stomach -> Esophagus -> Large Intestine -> Small Intestine"
+    ],
+    "answerIndex": 0,
+    "hint": "Food travels down a muscular tube to the stomach, then into the long nutrient-absorbing tube before the final wide tube.",
+    "explanation": "Food moves sequentially through the mouth, esophagus, stomach, small intestine (where most nutrients are absorbed), and large intestine.",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-11",
+    "subject": "Science",
+    "topic": "Digestive System",
+    "prompt": "How do a bolus and chyme differ during digestion?",
+    "choices": [
+      "A bolus is chewed food mixed with saliva in the esophagus; chyme is soupy broken-down food in the stomach and small intestine",
+      "A bolus is stored in the gallbladder; chyme is filtered inside the kidneys",
+      "A bolus is stomach acid; chyme is solid waste leaving the large intestine",
+      "A bolus is a bone cushion; chyme is a nerve signal from the brain"
+    ],
+    "answerIndex": 0,
+    "hint": "One happens right after chewing in your mouth; the other is the soupy mix made after stomach churning and juices.",
+    "explanation": "A bolus is a chewed ball of food mixed with saliva moving down the esophagus, while chyme is the soupy mixture formed in the stomach and small intestine.",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-12",
+    "subject": "Science",
+    "topic": "Helper (Accessory) Organs",
+    "prompt": "Which three are the digestive 'helper' (accessory) organs that food does NOT pass through?",
+    "choices": [
+      "Liver, Gallbladder, and Pancreas",
+      "Stomach, Esophagus, and Small Intestine",
+      "Kidneys, Ureter, and Bladder",
+      "Heart, Lungs, and Arteries"
+    ],
+    "answerIndex": 0,
+    "hint": "Two of these work with bile for fats, and the third sends digestive enzymes into the small intestine.",
+    "explanation": "The liver, gallbladder, and pancreas are helper organs that send bile and digestive enzymes into the digestive tract without food passing through them.",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-13",
+    "subject": "Science",
+    "topic": "Helper (Accessory) Organs",
+    "prompt": "What is the specific role of the liver compared to the gallbladder?",
+    "choices": [
+      "The liver produces bile to help break down fats, and the gallbladder stores and releases that bile",
+      "The liver stores urine, and the gallbladder pumps oxygen into the blood",
+      "The liver absorbs all nutrients, and the gallbladder chews food into a bolus",
+      "The liver creates digestive enzymes only, and the gallbladder creates red blood cells"
+    ],
+    "answerIndex": 0,
+    "hint": "One is the factory that makes bile, and the other is the storage pouch that holds and releases it.",
+    "explanation": "The liver produces bile to help break down fats, while the gallbladder stores and releases that bile into the digestive tract.",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-14",
+    "subject": "Science",
+    "topic": "Kidneys & Filtration",
+    "prompt": "What do the kidneys filter, and what is the correct path urine takes out of the kidneys?",
+    "choices": [
+      "Kidneys filter blood; path is Kidney -> Ureter -> Bladder",
+      "Kidneys filter solid food; path is Kidney -> Esophagus -> Stomach",
+      "Kidneys filter air; path is Kidney -> Artery -> Lungs",
+      "Kidneys filter saliva; path is Kidney -> Gallbladder -> Pancreas"
+    ],
+    "answerIndex": 0,
+    "hint": "Kidneys clean liquid circulating through your blood vessels and send waste down tubes to a storage sac.",
+    "explanation": "The kidneys filter waste from the blood to make urine, which travels from the kidney through the ureter to the bladder.",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-15",
+    "subject": "Science",
+    "topic": "Circulatory & Respiratory Systems",
+    "prompt": "Which statement accurately describes arteries, veins, and heart valves?",
+    "choices": [
+      "Arteries carry blood away from the heart, veins carry blood back, and valves act like one-way doors to prevent backflow",
+      "Arteries carry blood back to the heart, veins carry blood away, and valves pump the blood by themselves",
+      "Arteries carry only food, veins carry only air, and valves filter urine",
+      "Arteries and veins both carry blood away from the heart while valves stop all circulation"
+    ],
+    "answerIndex": 0,
+    "hint": "Think 'A' for Away (Arteries), and remember the heart muscle does the pushing—valves just keep traffic one-way.",
+    "explanation": "Arteries carry blood away from the heart, veins return blood to the heart, and heart valves act as one-way doors that prevent backflow while the heart muscle pumps.",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-16",
+    "subject": "Science",
+    "topic": "Pulmonary Circulation",
+    "prompt": "Which path does blood follow through the heart and lungs, and who studied this pulmonary circulation?",
+    "choices": [
+      "Body -> Right heart -> Lungs -> Left heart -> Body; studied by Michael Servetus",
+      "Body -> Left heart -> Kidneys -> Right heart -> Lungs; studied by Conrad Gesner",
+      "Lungs -> Stomach -> Right heart -> Liver -> Body; studied by Galen",
+      "Left heart -> Body -> Lungs -> Right heart -> Brain; studied by Galileo"
+    ],
+    "answerIndex": 0,
+    "hint": "Used blood enters the right side of the heart, visits the lungs to drop off carbon dioxide and pick up oxygen, then returns to the left side.",
+    "explanation": "Blood flows from the body to the right heart, to the lungs for oxygen, to the left heart, and back to the body—a pulmonary loop studied by Michael Servetus.",
+    "difficulty": 3
+  },
+  {
+    "id": "sci-17",
+    "subject": "Science",
+    "topic": "Nervous System",
+    "prompt": "When you accidentally touch a hot pan and pull your hand away, how do sensory and motor nerves work?",
+    "choices": [
+      "Sensory nerves carry the hot message to the spinal cord and brain; motor nerves carry commands back to muscles",
+      "Motor nerves detect heat on the skin; sensory nerves contract the arm bone directly",
+      "Sensory nerves pump blood to the hand; motor nerves digest nutrients for energy",
+      "Both sensory and motor nerves only send messages outward from the muscles to the skin"
+    ],
+    "answerIndex": 0,
+    "hint": "'Sensory' starts with sense detection going inward, and 'Motor' moves the muscles outward.",
+    "explanation": "Sensory nerves carry signals from your senses to the spinal cord and brain, while motor nerves carry commands back to your muscles to pull away.",
+    "difficulty": 1
+  },
+  {
+    "id": "sci-18",
+    "subject": "Science",
+    "topic": "The Naturalists & Seeds",
+    "prompt": "What are the three main parts of a seed, and what job does each part perform?",
+    "choices": [
+      "Testa (protective coat), Cotyledon (stored food supply), and Embryo (tiny new plant)",
+      "Bolus (outer shell), Chyme (inner juice), and Tendon (root fiber)",
+      "Luster (shiny coat), Streak (food tube), and Valve (water gate)",
+      "Cortex (bark), Ligament (stem connector), and Bile (plant sap)"
+    ],
+    "answerIndex": 0,
+    "hint": "One acts like armor around the seed, one packs lunch for the baby plant, and one is the baby plant itself.",
+    "explanation": "A seed has a protective outer testa, a cotyledon storing food for growth, and an embryo that is the tiny new plant.",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-19",
+    "subject": "Science",
+    "topic": "Observation, Naturalists & Lab Oral",
+    "prompt": "In the class lab comparing graphite and charcoal (like Renaissance naturalist Conrad Gesner studied), what makes a lab conclusion trustworthy?",
+    "choices": [
+      "Careful, repeatable direct observations of properties like streak, texture, luster, and hardness",
+      "Guessing before touching or testing either material",
+      "Choosing whichever answer sounds fanciest without testing how they mark paper",
+      "Assuming all dark rocks are identical without recording evidence"
+    ],
+    "answerIndex": 0,
+    "hint": "Think about the difference between a direct observation with your senses and an untested guess.",
+    "explanation": "Conrad Gesner and careful science rely on direct observation of physical properties and repeatable evidence rather than unverified guesses.",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-20",
+    "subject": "Science",
+    "topic": "Lab Oral Prep",
+    "prompt": "In the Muddy-Water Filter (Kidney Model) lab, why is a paper filter only a LIMITED model of a real human kidney?",
+    "choices": [
+      "A paper filter only traps solid dirt from water, whereas real kidneys selectively filter dissolved wastes from blood",
+      "A paper filter turns muddy water into blood cells, whereas real kidneys only filter sand",
+      "A paper filter works only in outer space, whereas real kidneys require sunlight",
+      "Real kidneys use solid charcoal blocks to filter solid food from the stomach"
+    ],
+    "answerIndex": 0,
+    "hint": "Think about what is dissolved in blood versus big clumps of mud floating in water.",
+    "explanation": "A paper filter separates solid particles from water, making it a limited model because real kidneys selectively filter dissolved wastes out of blood.",
+    "difficulty": 3
+  },
+  {
+    "id": "sci-21",
+    "subject": "Science",
+    "topic": "Lab Oral Prep",
+    "prompt": "What did the Bread & Vinegar Digestion Model lab demonstrate?",
+    "choices": [
+      "Both mechanical breakdown (chewing/mashing) and chemical breakdown (acid/vinegar) turn food into a chyme-like mixture",
+      "Vinegar freezes bread into bone and cartilage inside the esophagus",
+      "Bread moves straight into the gallbladder without being chewed or broken down",
+      "Mechanical chewing alone turns bread into urine inside the kidneys"
+    ],
+    "answerIndex": 0,
+    "hint": "Mashing the bag represented teeth/stomach squeezing, and vinegar represented stomach digestive juices.",
+    "explanation": "The bread and vinegar lab modeled how mechanical mashing and chemical acid work together to break food into a chyme-like mixture.",
+    "difficulty": 2
+  },
+  {
+    "id": "sci-22",
+    "subject": "Science",
+    "topic": "Lab Oral Prep",
+    "prompt": "In the Heart & Lungs / Penny & Oxygen investigation, what did the color change on the penny demonstrate?",
+    "choices": [
+      "How oxygen reacts chemically with materials, helping illustrate how blood carries and exchanges oxygen with the lungs",
+      "How copper turns into gold when dipped in stomach chyme",
+      "How heart valves push blood by rubbing against coins",
+      "How stellar parallax changes the color of planets at night"
+    ],
+    "answerIndex": 0,
+    "hint": "Think about what gas in the air reacts with the metal penny and is also picked up in the lungs.",
+    "explanation": "The penny investigation showed how oxygen causes a chemical reaction, connecting to how the heart and lungs work together to oxygenate blood.",
+    "difficulty": 2
+  }
+]

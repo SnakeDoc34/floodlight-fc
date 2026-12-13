@@ -1,0 +1,290 @@
+[
+  {
+    "id": "bib-01",
+    "subject": "Bible",
+    "topic": "Romans 1–3: Universal Guilt",
+    "prompt": "In Romans chapters 1–3, what does the Apostle Paul show about both Gentiles (ch. 1) and religious Jews (ch. 2)?",
+    "choices": [
+      "Both Gentiles and religious Jews are all guilty before God, and God's law reveals sin but cannot save",
+      "Gentiles need grace, while religious Jews earn salvation automatically by keeping the law",
+      "God's law erases sin without needing Jesus Christ",
+      "Neither group is accountable to God for their actions"
+    ],
+    "answerIndex": 0,
+    "hint": "Remember Paul's conclusion in Romans 3: everyone has sinned and falls short—the law acts like a mirror showing sin, not a ladder to climb to heaven.",
+    "explanation": "In Romans 1–3, Paul shows that both Gentiles and religious Jews are guilty before God and that God's law exposes sin but cannot save anyone.",
+    "difficulty": 1
+  },
+  {
+    "id": "bib-02",
+    "subject": "Bible",
+    "topic": "Romans 1–3: Justification",
+    "prompt": "What is 'justification' as taught in the Book of Romans?",
+    "choices": [
+      "God declaring a sinner righteous by grace alone through faith alone in Christ, not by works",
+      "A sinner earning enough good deeds to pay off past sins",
+      "God ignoring sin without any penalty being paid",
+      "A lifelong habit of improving one's own willpower without Christ"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of a courtroom verdict: declared righteous as a free gift through trusting Christ, not earned by works.",
+    "explanation": "Justification is God's one-time legal declaration of a sinner as righteous by grace alone through faith alone in Christ, not by works.",
+    "difficulty": 1
+  },
+  {
+    "id": "bib-03",
+    "subject": "Bible",
+    "topic": "Romans 3:21–4:25: Just & Justifier",
+    "prompt": "How can God remain BOTH 'just' and the 'justifier' of sinners who have faith in Jesus (Romans 3:26)?",
+    "choices": [
+      "Because Christ paid the full penalty for sin, satisfying God's justice while forgiving believers",
+      "Because God lowered His standard of holiness so sin no longer matters",
+      "Because believers pay back half of their penalty through hard work",
+      "Because the law was rewritten to apply only to the Old Testament"
+    ],
+    "answerIndex": 0,
+    "hint": "If a judge simply ignored a crime, the judge wouldn't be just—unless the full penalty was borne by a willing substitute.",
+    "explanation": "Because Jesus Christ paid the penalty for sin on the cross, God remains completely just while justifying those who have faith in Him.",
+    "difficulty": 2
+  },
+  {
+    "id": "bib-04",
+    "subject": "Bible",
+    "topic": "Romans 4: Abraham's Faith",
+    "prompt": "How does Paul use Abraham in Romans 4:4–5 to show how righteousness is received?",
+    "choices": [
+      "Abraham proves righteousness is credited by faith as a gift of grace, not earned like wages",
+      "Abraham earned righteousness by winning battles and offering gold",
+      "Abraham received righteousness only after memorizing all ten divisions of the Bible",
+      "Abraham was already sinless before he believed God's promise"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of the difference between a paycheck you worked for ('wages') and an undeserved 'gift' received by faith.",
+    "explanation": "In Romans 4:4–5, Abraham demonstrates that righteousness is credited through faith as a gift of grace, not earned as wages.",
+    "difficulty": 2
+  },
+  {
+    "id": "bib-05",
+    "subject": "Bible",
+    "topic": "Romans 5–6: Peace & Representative Heads",
+    "prompt": "In Romans 5, what blessing do justified believers have with God, and who are the two 'representative heads' Paul compares?",
+    "choices": [
+      "Believers have peace with God; Paul compares Adam and Christ as representative heads",
+      "Believers still face God's wrath; Paul compares Moses and Noah",
+      "Believers have worldly wealth; Paul compares David and Solomon",
+      "Believers earn peace by fasting; Paul compares Elijah and Elisha"
+    ],
+    "answerIndex": 0,
+    "hint": "One head brought sin and death to all he represented; the Second Head brings righteousness and life.",
+    "explanation": "Through faith in Christ, believers have peace with God, and Paul contrasts Adam and Christ as representative heads.",
+    "difficulty": 2
+  },
+  {
+    "id": "bib-06",
+    "subject": "Bible",
+    "topic": "Romans 6: Union with Christ",
+    "prompt": "In Romans 6, how does Paul answer the idea that God's grace gives permission to keep sinning comfortably?",
+    "choices": [
+      "By no means! Union with Christ means believers died to sin and grace never permits continuing comfortably in sin",
+      "Yes, more sin lets God show even more grace, so obedience does not matter",
+      "Only church leaders must stop sinning, while ordinary believers may sin freely",
+      "Grace only covers sins committed before age ten"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of Paul's strong response: 'How can we who died to sin still live in it?'",
+    "explanation": "Union with Christ means believers are united to His death and resurrection, so grace never gives permission to continue comfortably in sin.",
+    "difficulty": 2
+  },
+  {
+    "id": "bib-07",
+    "subject": "Bible",
+    "topic": "Romans 8:1",
+    "prompt": "What comforting promise does Romans 8:1 declare for those who are in Christ Jesus?",
+    "choices": [
+      "There is now no condemnation for those who are in Christ Jesus",
+      "There will never be any hard work or trials in life",
+      "Everyone will automatically understand Latin and science",
+      "Condemnation is delayed only if you never make a mistake again"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of the courtroom verdict announced after justification: the sentence of guilt is completely gone.",
+    "explanation": "Romans 8:1 promises that there is therefore now no condemnation for those who are in Christ Jesus.",
+    "difficulty": 1
+  },
+  {
+    "id": "bib-08",
+    "subject": "Bible",
+    "topic": "Justification vs. Sanctification",
+    "prompt": "How do 'justification' and 'sanctification' differ?",
+    "choices": [
+      "Justification is our one-time legal standing before God; sanctification is the Holy Spirit's lifelong work making us more like Christ",
+      "Justification is a lifelong process; sanctification happens only before birth",
+      "Justification is earned by good works; sanctification is earned by reciting Proverbs",
+      "Justification and sanctification are two words for the exact same courtroom moment"
+    ],
+    "answerIndex": 0,
+    "hint": "One is a finished legal verdict once for all; the other is lifelong growth led by the Holy Spirit.",
+    "explanation": "Justification is a believer's one-time legal standing declared righteous before God, while sanctification is the Holy Spirit's lifelong work of making believers more like Christ.",
+    "difficulty": 2
+  },
+  {
+    "id": "bib-09",
+    "subject": "Bible",
+    "topic": "Romans 9–11",
+    "prompt": "What central truth about God's character do Romans chapters 9–11 highlight?",
+    "choices": [
+      "God faithfully keeps His promises and shows sovereign mercy",
+      "God forgot His Old Testament promises when Gentiles believed",
+      "God saves only people who live in Rome",
+      "God's mercy depends on which continent a person lives on"
+    ],
+    "answerIndex": 0,
+    "hint": "Paul reminds readers that God's word has never failed—He keeps every promise in mercy.",
+    "explanation": "Romans 9–11 shows that God faithfully keeps His promises and shows mercy according to His sovereign grace.",
+    "difficulty": 2
+  },
+  {
+    "id": "bib-10",
+    "subject": "Bible",
+    "topic": "Proverbs 1:10",
+    "prompt": "In Proverbs 1:10 ('My son, if sinners entice you, do not consent'), what do the words 'entice' and 'consent' mean?",
+    "choices": [
+      "'Entice' means tempt or lure; 'consent' means agree or give in",
+      "'Entice' means rescue; 'consent' means run away quickly",
+      "'Entice' means teach carefully; 'consent' means ask a wise question",
+      "'Entice' means forget; 'consent' means write down"
+    ],
+    "answerIndex": 0,
+    "hint": "Sinners try to bait or pull someone toward wrong ('entice'), and the verse warns not to say yes ('consent').",
+    "explanation": "In Proverbs 1:10, 'entice' means to tempt or lure, and 'consent' means to agree or give in.",
+    "difficulty": 1
+  },
+  {
+    "id": "bib-11",
+    "subject": "Bible",
+    "topic": "Romans 12:2",
+    "prompt": "According to Romans 12:2, how should believers respond instead of being conformed to this world?",
+    "choices": [
+      "Be transformed by the renewal of your mind, discerning what is the good, acceptable, and perfect will of God",
+      "Hide in a cave and never speak to anyone in your community",
+      "Copy whatever the world praises so you fit in easily",
+      "Rely on your own willpower alone without God's Word"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of two contrasting words: 'conformed' (squeezed into the world's mold) vs. 'transformed' (changed inside out in your mind).",
+    "explanation": "Romans 12:2 teaches believers not to be conformed to this world, but to be transformed by the renewal of their minds to discern God's will.",
+    "difficulty": 1
+  },
+  {
+    "id": "bib-12",
+    "subject": "Bible",
+    "topic": "Divisions of the Bible",
+    "prompt": "How many major divisions of the Bible (across Old and New Testaments) are memorized in Bible class?",
+    "choices": [
+      "Ten divisions of the Bible",
+      "Three divisions of the Bible",
+      "Twenty-four divisions of the Bible",
+      "Two divisions only, with no subdivisions"
+    ],
+    "answerIndex": 0,
+    "hint": "Count sections like Law, History, Poetry, Major Prophets, Minor Prophets, Gospels, Acts, Paul's Epistles, General Epistles, and Revelation.",
+    "explanation": "The books of the Old and New Testaments are organized into ten classic divisions of the Bible.",
+    "difficulty": 2
+  },
+  {
+    "id": "bib-13",
+    "subject": "Bible",
+    "topic": "Romans Overview",
+    "prompt": "Why can't keeping God's moral law save a sinner on its own, according to Romans 3?",
+    "choices": [
+      "Because all people have already broken the law, so the law exposes our sin rather than erasing it",
+      "Because the law was written in Latin and nobody could read it",
+      "Because God's law is bad and teaches people to sin",
+      "Because the law only applies to animals and plants"
+    ],
+    "answerIndex": 0,
+    "hint": "A thermometer can show you have a fever, even though a thermometer cannot cure you.",
+    "explanation": "God's law is holy and exposes human sin, yet because everyone has sinned, the law cannot save us—only Christ can.",
+    "difficulty": 2
+  },
+  {
+    "id": "bib-14",
+    "subject": "Bible",
+    "topic": "Romans 5:1",
+    "prompt": "Because we have been justified by faith, what do we have with God according to Romans 5:1?",
+    "choices": [
+      "Peace with God through our Lord Jesus Christ",
+      "An endless argument with our neighbors",
+      "Wages we earned by our own goodness",
+      "Permission to ignore God's Word"
+    ],
+    "answerIndex": 0,
+    "hint": "The war between sinful humanity and a holy God ends when Christ reconciles us.",
+    "explanation": "Romans 5:1 declares that having been justified by faith, believers have peace with God through our Lord Jesus Christ.",
+    "difficulty": 1
+  },
+  {
+    "id": "bib-15",
+    "subject": "Bible",
+    "topic": "Reformation & Romans",
+    "prompt": "Why was Paul's message in Romans—justification by grace alone through faith alone—so central to the Protestant Reformation?",
+    "choices": [
+      "It showed that salvation is a free gift in Christ rather than something bought with indulgences or earned by works",
+      "It taught that Magellan's ships could carry indulgences across the Pacific",
+      "It argued that only painters could read Scripture",
+      "It replaced the Ten Divisions of the Bible with Roman mythology"
+    ],
+    "answerIndex": 0,
+    "hint": "Connect Martin Luther's stand against indulgences in History with Paul's teaching in Romans 3–4!",
+    "explanation": "Romans proved that sinners are justified by grace alone through faith alone in Christ, directly refuting the idea that salvation could be bought or earned.",
+    "difficulty": 2
+  },
+  {
+    "id": "bib-16",
+    "subject": "Bible",
+    "topic": "Romans 4:4–5",
+    "prompt": "In Romans 4:4–5, what does Paul contrast 'faith' with?",
+    "choices": [
+      "Working for earned wages",
+      "Singing Psalm 23 in Latin",
+      "Drawing maps of the Old World",
+      "Studying the bones of the arm"
+    ],
+    "answerIndex": 0,
+    "hint": "When someone works a job, their pay is owed as a debt—not a free gift of grace.",
+    "explanation": "Paul contrasts earning wages through works with trusting God by faith, which receives righteousness as a gift of grace.",
+    "difficulty": 2
+  },
+  {
+    "id": "bib-17",
+    "subject": "Bible",
+    "topic": "Christian Living",
+    "prompt": "How do Romans 8:1 and Romans 12:2 work together in a believer's life?",
+    "choices": [
+      "Freed from condemnation in Christ (8:1), believers joyfully renew their minds to follow God's will (12:2)",
+      "Believers renew their minds first in order to earn freedom from condemnation later",
+      "Romans 8:1 applies only to Abraham, while Romans 12:2 applies only to angels",
+      "Neither verse encourages obedience to God"
+    ],
+    "answerIndex": 0,
+    "hint": "First comes God's grace and 'no condemnation' (gospel promise); out of gratitude flows transformed living!",
+    "explanation": "Secure in Christ with no condemnation (Romans 8:1), believers respond by renewing their minds and living according to God's will (Romans 12:2).",
+    "difficulty": 3
+  },
+  {
+    "id": "bib-18",
+    "subject": "Bible",
+    "topic": "Proverbs 1:10 Application",
+    "prompt": "If a friend pressures you to join a dishonest scheme, which Bible memory verse directly commands you not to go along?",
+    "choices": [
+      "Proverbs 1:10 — 'if sinners entice you, do not consent'",
+      "Romans 4:4 — 'wages are not counted as a gift'",
+      "Genesis 1:1 — 'In the beginning God created'",
+      "Psalm 23:2 — 'beside still waters'"
+    ],
+    "answerIndex": 0,
+    "hint": "It is the verse with the vocabulary words 'entice' and 'consent.'",
+    "explanation": "Proverbs 1:10 warns that when sinners entice (tempt/lure) you, you must not consent (agree/give in).",
+    "difficulty": 1
+  }
+]
