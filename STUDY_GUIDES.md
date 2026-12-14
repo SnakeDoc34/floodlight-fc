@@ -54,13 +54,13 @@
 - **Graphite vs. Charcoal:** Compared by observable properties (streak, texture, luster, hardness, how they mark paper) during class investigation.
 - **Seeds (Three Main Parts):**
   - **Testa:** Protective outer seed coat.
-  - **Cotyledon:** Stored food supply that nourishes the baby plant.
+  - **Cotyledon:** Seed leaf that may store food or transfer nutrients to the growing plant.
   - **Embryo:** The tiny new plant waiting to grow.
 - **Observation vs. Inference:** An observation is what you directly detect with your senses; an inference is a conclusion drawn from observations. A trustworthy lab conclusion is supported by careful, repeatable evidence.
 
 ### Part 4: Galileo
 - **Galileo Galilei (Astronomers' Hall of Fame):** Improved the telescope and used direct observation of the heavens to support the heliocentric model.
-- Key discoveries: moons orbiting Jupiter (showing not everything orbits Earth), craters/mountains on the Moon, and phases of Venus.
+- Key discoveries: moons orbiting Jupiter (showing some bodies orbit Jupiter), phases of Venus (challenging the traditional Earth-centered model), and mountains and craters on the Moon (challenging the idea of a perfectly smooth Moon).
 
 ### Part 5 & Part 6: Lab Chart & Lab Oral Prep
 - **Oral Exam Format:** *"What did we do? What happened? Why did it happen?"*
@@ -97,7 +97,7 @@
 - **Sentence Fixing & Punctuation:** Capitalization of proper nouns, end marks, commas in series/introductory phrases, and quotation marks.
 
 ### Latin: Oral Series, Verbs & Psalm 23:1–3
-- **Forms of "to be":** *sum* (I am), *es* (you are), *est* (he/she/it is).
+- **Optional Lesson 12 review (confirmed in the December 3 class recap, absent from the December 8 finals email outline):** *sum* (I am), *es* (you are), *est* (he/she/it is).
 - **Gouin Series:**
   - **"Going to a Park"** (matching Latin phrases to English meanings).
   - **"Swimming in a Lake"** (recalling the exact action sequence in order).
@@ -137,7 +137,7 @@
   - **Anabaptists (Münster vs. Menno Simons):** Disagreed with Reformed churches over baptism. The violent radicals at Münster used coercion and do *not* fairly represent all Anabaptists; **Menno Simons** preached peaceful Christian discipleship.
   - **Henry VIII, John Calvin & William Tyndale:** Henry VIII broke from Rome for political/dynastic reasons (not the whole story of the English Reformation); **William Tyndale** translated the Bible into English; **John Calvin** systematically taught Reformed theology.
 - **Age of Exploration:**
-  - **Contributing Causes:** The **Fall of Constantinople (1453)** disrupted overland Silk Road trade (a contributing cause, not the sole explanation); **Ferdinand and Isabella** sponsored voyages.
+  - **Contributing Causes:** The **Fall of Constantinople (1453)** is one part of the historical context for European rulers seeking sea routes to Asia; **Ferdinand and Isabella** sponsored voyages.
   - **Key Explorers:** **Bartolomeu Dias** (rounded southern tip of Africa, preparing the way for **Vasco da Gama** to reach India); **Magellan** (expedition circumnavigated the globe); **Ponce de León, Cartier, de Soto, Coronado**.
   - **Bartolomé de Las Casas:** Spoke up with moral courage at the debate of Valladolid to defend the native peoples of the Americas.
 
@@ -172,8 +172,16 @@
   - **Poetry vs. Prose** (verse with rhythm/line breaks vs. ordinary sentences/paragraphs).
   - **Meter** (rhythm/beat of stressed and unstressed syllables) vs. **Rhyme** (matching end sounds) and **Rhyme Scheme** (pattern like AABB or ABAB).
   - **Quatrain:** A four-line stanza.
-  - **Poems Studied:** Longfellow's *"A Psalm of Life," "The Tide Rises, the Tide Falls,"* and *"Daybreak."*
+  - **Classwork examples:** The September 28 update identifies Longfellow’s *A Psalm of Life* for quatrains, rhyme scheme, and meter. The October 23 and 30 updates identify Longfellow’s *There Was a Little Girl* for couplets, *Daybreak* for dictation, and *The Tide Rises, the Tide Falls* for memory work. Finals play practices poetry terms. The teacher’s handout governs the exam’s exact scope.
 - **Descriptive Writing:**
   - **Imagery:** Using the five senses (sight, sound, smell, taste, touch) to create a specific mood.
   - **Spatial Order:** Organizing a description logically (e.g., floor-to-ceiling or end-to-end) so the reader builds a mental map.
   - **Revising vs. Editing:** *Revising* improves ideas, organization, and word choice; *editing* fixes spelling, grammar, and punctuation.
+
+## Question bank audit
+
+The December 8 review-week message and December 13 schedule confirm the exam sections. The paper guides remain the authority for individual items, exact recitations, diagram labels, and timeline dates.
+
+- **Science:** Practice the three helper organs and their individual jobs, labeling concepts, models of the heavens, Galileo, and observation versus inference. Explain a lab aloud with the actual notebook.
+- **Grammar and Latin:** Practice grammar in sentences. Use the class handout for both Gouin sequences and exact Psalm 23 wording. Lesson 12 has a separate optional drill.
+- **Humanities:** Practice one virtue and supporting scene per book, each Aslan sign, timeline recall, and position on a map. Practice the four signs in order, label a blank map, and use the class paragraph planner with the handout.

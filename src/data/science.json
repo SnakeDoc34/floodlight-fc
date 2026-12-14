@@ -13,7 +13,8 @@
     "answerIndex": 0,
     "hint": "Remember 'helio-' refers to the Sun, and 'geo-' refers to Earth.",
     "explanation": "In the heliocentric model Earth and the planets orbit the Sun, whereas the older geocentric model placed Earth at the center.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Solar system & Galileo"
   },
   {
     "id": "sci-02",
@@ -29,7 +30,8 @@
     "answerIndex": 0,
     "hint": "Think about passing a slower runner on an inside track—they seem to drift backward behind you.",
     "explanation": "Mars appears to move backward because Earth travels faster on an inner orbit and passes Mars.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Solar system & Galileo"
   },
   {
     "id": "sci-03",
@@ -45,7 +47,8 @@
     "answerIndex": 0,
     "hint": "Hold your thumb up and blink one eye, then the other—nearby objects shift against the far background when your viewpoint moves.",
     "explanation": "Stellar parallax is a nearby star's apparent shift against distant background stars as Earth orbits the Sun, helping prove Earth moves and measure star distances.",
-    "difficulty": 3
+    "difficulty": 3,
+    "skill": "Solar system & Galileo"
   },
   {
     "id": "sci-04",
@@ -61,23 +64,8 @@
     "answerIndex": 0,
     "hint": "Galileo aimed his improved telescope at the largest gas giant planet and spotted four tiny lights circling it.",
     "explanation": "Galileo's direct observation of moons orbiting Jupiter proved that not all heavenly bodies orbit Earth.",
-    "difficulty": 1
-  },
-  {
-    "id": "sci-05",
-    "subject": "Science",
-    "topic": "Galileo Galilei",
-    "prompt": "Besides Jupiter's moons, what two other telescopic observations did Galileo use to support the heliocentric model?",
-    "choices": [
-      "Craters and mountains on the Moon, and the phases of Venus",
-      "Ocean waves on Mars, and ice comets hitting Saturn",
-      "Solar eclipses on Pluto, and dark spots on the North Star",
-      "Rivers on Venus, and golden rings around Mercury"
-    ],
-    "answerIndex": 0,
-    "hint": "One discovery showed the Moon is rocky rather than a smooth sphere, and the other showed an inner planet goes through full and crescent shapes.",
-    "explanation": "Galileo observed craters and mountains on the Moon and the phases of Venus through his telescope.",
-    "difficulty": 2
+    "difficulty": 1,
+    "skill": "Solar system & Galileo"
   },
   {
     "id": "sci-06",
@@ -93,7 +81,8 @@
     "answerIndex": 0,
     "hint": "Vesalius insisted on looking closely at real human bodies rather than assuming animal bodies matched humans.",
     "explanation": "Galen made mistakes because he dissected animals rather than humans, while Vesalius corrected those errors through direct observation of human anatomy.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Vesalius & the arm"
   },
   {
     "id": "sci-07",
@@ -109,7 +98,8 @@
     "answerIndex": 0,
     "hint": "Before printing, hand-copied books often introduced errors; identical printed pages changed that.",
     "explanation": "Accurate printed anatomical drawings allowed doctors and students across Europe to examine the exact same structures.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Vesalius & the arm"
   },
   {
     "id": "sci-08",
@@ -125,7 +115,8 @@
     "answerIndex": 0,
     "hint": "Remember: Tendon has 'T' for tugging muscle onto bone; Ligament links bone to bone.",
     "explanation": "Tendons connect muscle to bone to transfer pulling force, whereas ligaments connect bone to bone to keep joints stable.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Vesalius & the arm"
   },
   {
     "id": "sci-09",
@@ -141,7 +132,8 @@
     "answerIndex": 0,
     "hint": "You can also feel this firm, bendy tissue at the tip of your nose and in your outer ear.",
     "explanation": "Cartilage is the smooth, flexible tissue that cushions joints so bones glide without grinding.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Vesalius & the arm"
   },
   {
     "id": "sci-10",
@@ -157,7 +149,8 @@
     "answerIndex": 0,
     "hint": "Food travels down a muscular tube to the stomach, then into the long nutrient-absorbing tube before the final wide tube.",
     "explanation": "Food moves sequentially through the mouth, esophagus, stomach, small intestine (where most nutrients are absorbed), and large intestine.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Digestion"
   },
   {
     "id": "sci-11",
@@ -165,15 +158,16 @@
     "topic": "Digestive System",
     "prompt": "How do a bolus and chyme differ during digestion?",
     "choices": [
-      "A bolus is chewed food mixed with saliva in the esophagus; chyme is soupy broken-down food in the stomach and small intestine",
+      "A bolus is chewed food mixed with saliva; chyme is the soupy mixture formed in the stomach",
       "A bolus is stored in the gallbladder; chyme is filtered inside the kidneys",
       "A bolus is stomach acid; chyme is solid waste leaving the large intestine",
       "A bolus is a bone cushion; chyme is a nerve signal from the brain"
     ],
     "answerIndex": 0,
     "hint": "One happens right after chewing in your mouth; the other is the soupy mix made after stomach churning and juices.",
-    "explanation": "A bolus is a chewed ball of food mixed with saliva moving down the esophagus, while chyme is the soupy mixture formed in the stomach and small intestine.",
-    "difficulty": 2
+    "explanation": "A bolus is a swallowed ball of chewed food and saliva. The stomach mixes it with digestive juices to form chyme, which moves into the small intestine.",
+    "difficulty": 2,
+    "skill": "Digestion"
   },
   {
     "id": "sci-12",
@@ -189,7 +183,8 @@
     "answerIndex": 0,
     "hint": "Two of these work with bile for fats, and the third sends digestive enzymes into the small intestine.",
     "explanation": "The liver, gallbladder, and pancreas are helper organs that send bile and digestive enzymes into the digestive tract without food passing through them.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Digestion"
   },
   {
     "id": "sci-13",
@@ -205,7 +200,8 @@
     "answerIndex": 0,
     "hint": "One is the factory that makes bile, and the other is the storage pouch that holds and releases it.",
     "explanation": "The liver produces bile to help break down fats, while the gallbladder stores and releases that bile into the digestive tract.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Digestion"
   },
   {
     "id": "sci-14",
@@ -221,7 +217,8 @@
     "answerIndex": 0,
     "hint": "Kidneys clean liquid circulating through your blood vessels and send waste down tubes to a storage sac.",
     "explanation": "The kidneys filter waste from the blood to make urine, which travels from the kidney through the ureter to the bladder.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Kidneys"
   },
   {
     "id": "sci-15",
@@ -237,23 +234,8 @@
     "answerIndex": 0,
     "hint": "Think 'A' for Away (Arteries), and remember the heart muscle does the pushing—valves just keep traffic one-way.",
     "explanation": "Arteries carry blood away from the heart, veins return blood to the heart, and heart valves act as one-way doors that prevent backflow while the heart muscle pumps.",
-    "difficulty": 2
-  },
-  {
-    "id": "sci-16",
-    "subject": "Science",
-    "topic": "Pulmonary Circulation",
-    "prompt": "Which path does blood follow through the heart and lungs, and who studied this pulmonary circulation?",
-    "choices": [
-      "Body -> Right heart -> Lungs -> Left heart -> Body; studied by Michael Servetus",
-      "Body -> Left heart -> Kidneys -> Right heart -> Lungs; studied by Conrad Gesner",
-      "Lungs -> Stomach -> Right heart -> Liver -> Body; studied by Galen",
-      "Left heart -> Body -> Lungs -> Right heart -> Brain; studied by Galileo"
-    ],
-    "answerIndex": 0,
-    "hint": "Used blood enters the right side of the heart, visits the lungs to drop off carbon dioxide and pick up oxygen, then returns to the left side.",
-    "explanation": "Blood flows from the body to the right heart, to the lungs for oxygen, to the left heart, and back to the body—a pulmonary loop studied by Michael Servetus.",
-    "difficulty": 3
+    "difficulty": 2,
+    "skill": "Heart & lungs"
   },
   {
     "id": "sci-17",
@@ -277,15 +259,16 @@
     "topic": "The Naturalists & Seeds",
     "prompt": "What are the three main parts of a seed, and what job does each part perform?",
     "choices": [
-      "Testa (protective coat), Cotyledon (stored food supply), and Embryo (tiny new plant)",
+      "Testa (protective coat), cotyledon (seed leaf), and embryo (young plant)",
       "Bolus (outer shell), Chyme (inner juice), and Tendon (root fiber)",
       "Luster (shiny coat), Streak (food tube), and Valve (water gate)",
       "Cortex (bark), Ligament (stem connector), and Bile (plant sap)"
     ],
     "answerIndex": 0,
     "hint": "One acts like armor around the seed, one packs lunch for the baby plant, and one is the baby plant itself.",
-    "explanation": "A seed has a protective outer testa, a cotyledon storing food for growth, and an embryo that is the tiny new plant.",
-    "difficulty": 2
+    "explanation": "The testa protects the seed. The embryo is the young plant, and cotyledons are seed leaves that can store or transfer food to the growing plant.",
+    "difficulty": 2,
+    "skill": "Naturalists & lab evidence"
   },
   {
     "id": "sci-19",
@@ -301,7 +284,8 @@
     "answerIndex": 0,
     "hint": "Think about the difference between a direct observation with your senses and an untested guess.",
     "explanation": "Conrad Gesner and careful science rely on direct observation of physical properties and repeatable evidence rather than unverified guesses.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Naturalists & lab evidence"
   },
   {
     "id": "sci-20",
@@ -317,7 +301,8 @@
     "answerIndex": 0,
     "hint": "Think about what is dissolved in blood versus big clumps of mud floating in water.",
     "explanation": "A paper filter separates solid particles from water, making it a limited model because real kidneys selectively filter dissolved wastes out of blood.",
-    "difficulty": 3
+    "difficulty": 3,
+    "skill": "Kidneys"
   },
   {
     "id": "sci-21",
@@ -333,22 +318,126 @@
     "answerIndex": 0,
     "hint": "Mashing the bag represented teeth/stomach squeezing, and vinegar represented stomach digestive juices.",
     "explanation": "The bread and vinegar lab modeled how mechanical mashing and chemical acid work together to break food into a chyme-like mixture.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Digestion"
   },
   {
-    "id": "sci-22",
+    "id": "sci-23",
     "subject": "Science",
-    "topic": "Lab Oral Prep",
-    "prompt": "In the Heart & Lungs / Penny & Oxygen investigation, what did the color change on the penny demonstrate?",
+    "topic": "Galileo Galilei",
+    "prompt": "Which observation by Galileo fit the Sun-centered model and challenged the traditional Earth-centered model?",
     "choices": [
-      "How oxygen reacts chemically with materials, helping illustrate how blood carries and exchanges oxygen with the lungs",
-      "How copper turns into gold when dipped in stomach chyme",
-      "How heart valves push blood by rubbing against coins",
-      "How stellar parallax changes the color of planets at night"
+      "Venus goes through phases, including a mostly lit phase",
+      "The Moon has craters",
+      "The Sun has spots",
+      "Mars looks bright from Earth"
     ],
     "answerIndex": 0,
-    "hint": "Think about what gas in the air reacts with the metal penny and is also picked up in the lungs.",
-    "explanation": "The penny investigation showed how oxygen causes a chemical reaction, connecting to how the heart and lungs work together to oxygenate blood.",
-    "difficulty": 2
+    "hint": "Think about how the Sun lights Venus as Venus changes position.",
+    "explanation": "The phases of Venus fit a model in which Venus orbits the Sun. Galileo’s rough Moon observations challenged a different idea about the heavens.",
+    "difficulty": 2,
+    "skill": "Solar system & Galileo"
+  },
+  {
+    "id": "sci-24",
+    "subject": "Science",
+    "topic": "Helper (Accessory) Organs",
+    "prompt": "Which digestive helper organ makes enzymes that help break down food?",
+    "choices": [
+      "Pancreas",
+      "Gallbladder",
+      "Liver",
+      "Ureter"
+    ],
+    "answerIndex": 0,
+    "hint": "The other two digestive helpers make or store bile.",
+    "explanation": "The pancreas sends digestive enzymes into the small intestine.",
+    "difficulty": 1,
+    "skill": "Digestion"
+  },
+  {
+    "id": "sci-25",
+    "subject": "Science",
+    "topic": "Musculoskeletal System",
+    "prompt": "On an arm diagram, what part contracts and pulls to bend the elbow?",
+    "choices": [
+      "A muscle",
+      "A bone",
+      "Cartilage",
+      "A ligament"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of what tightens when you flex your arm.",
+    "explanation": "A muscle contracts. A tendon transfers the pull from the muscle to a bone.",
+    "difficulty": 1,
+    "skill": "Vesalius & the arm"
+  },
+  {
+    "id": "sci-26",
+    "subject": "Science",
+    "topic": "Circulatory & Respiratory Systems",
+    "prompt": "Where does blood go just after leaving the right side of the heart?",
+    "choices": [
+      "To the lungs",
+      "To the rest of the body",
+      "To the left side of the heart directly",
+      "To the digestive tract first"
+    ],
+    "answerIndex": 0,
+    "hint": "Think about where the blood picks up oxygen.",
+    "explanation": "The right side pumps blood to the lungs. It then returns to the left side of the heart.",
+    "difficulty": 1,
+    "skill": "Heart & lungs"
+  },
+  {
+    "id": "sci-27",
+    "subject": "Science",
+    "topic": "Observation, Naturalists & Lab Oral",
+    "prompt": "You see a sample leave a shiny gray streak on paper. Which statement is an inference?",
+    "choices": [
+      "The sample might be graphite",
+      "The streak is gray",
+      "The streak looks shiny",
+      "The sample left a mark"
+    ],
+    "answerIndex": 0,
+    "hint": "Pick the conclusion you draw from what you saw.",
+    "explanation": "The shiny gray streak is an observation. “It might be graphite” is an inference based on the observation.",
+    "difficulty": 1,
+    "skill": "Naturalists & lab evidence"
+  },
+  {
+    "id": "sci-28",
+    "subject": "Science",
+    "topic": "The Naturalists & Seeds",
+    "prompt": "Which part of a seed protects the embryo like a coat?",
+    "choices": [
+      "Testa",
+      "Cotyledon",
+      "Embryo",
+      "Root"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of the outside layer.",
+    "explanation": "The testa is the protective seed coat. The embryo is the young plant.",
+    "difficulty": 1,
+    "skill": "Naturalists & lab evidence"
+  },
+  {
+    "id": "sci-29",
+    "subject": "Science",
+    "topic": "Digestive System",
+    "prompt": "Where are most nutrients from digested food absorbed?",
+    "choices": [
+      "Small intestine",
+      "Large intestine",
+      "Stomach",
+      "Esophagus"
+    ],
+    "answerIndex": 0,
+    "hint": "Picture the organ after the stomach in the food pathway.",
+    "explanation": "Most nutrient absorption happens in the small intestine.",
+    "difficulty": 1,
+    "skill": "Digestion"
   }
 ]

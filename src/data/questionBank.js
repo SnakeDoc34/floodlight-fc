@@ -4,6 +4,7 @@ import geographyQuestions from './geography.json';
 import literatureQuestions from './literature.json';
 import grammarLatinQuestions from './grammar_latin.json';
 import bibleQuestions from './bible.json';
+import { skillKey, summarizeSkills } from './studyProgress';
 
 export const ALL_QUESTIONS = [
   ...scienceQuestions,
@@ -83,58 +84,73 @@ export function prepareShuffledQuestion(question) {
   };
 }
 
-/**
- * Smart Spaced-Repetition Selector:
- * 1. Prioritizes due questions from missedQueue that belong to the current zone's subjects (or all subjects in Cup Final/Focus).
- * 2. Avoids immediate repeats in the same match.
- * 3. Prefers unmastered or lower-seen questions so Ryder sees the full curriculum.
- */
+export const FINALS_QUESTIONS = ALL_QUESTIONS.filter((question) => !question.optional);
+export const LATIN_OPTIONAL_FOCUS = 'Latin|Forms of “to be”';
+
+export function questionPool({ focusSubject, focusSkill, flaggedIds = [] }) {
+  const curriculum = focusSkill === LATIN_OPTIONAL_FOCUS
+    ? ALL_QUESTIONS.filter((q) => skillKey(q) === focusSkill)
+    : FINALS_QUESTIONS;
+  return curriculum.filter(
+    (q) => (!focusSubject || q.subject === focusSubject) && !flaggedIds.includes(q.id)
+  );
+}
+
 export function pickNextQuestion({
   zoneId,
   focusSubject = null,
+  focusSkill = null,
   missedQueue = [],
   questionStats = {},
+  flaggedIds = [],
   askedThisMatch = [],
-  matchTurn = 0,
+  studyTurn = 0,
 }) {
-  const allowedSubjects = focusSubject
-    ? [focusSubject]
-    : ZONE_CONFIG[zoneId]?.subjects || SUBJECTS;
+  const pool = questionPool({ focusSubject, focusSkill, flaggedIds });
+  if (!pool.length) return null;
 
-  const pool = ALL_QUESTIONS.filter((q) => allowedSubjects.includes(q.subject));
-  const fallbackPool = ALL_QUESTIONS;
-
-  // Check spaced repetition queue every 2nd turn or whenever due
-  const dueMissedIds = missedQueue
-    .filter((entry) => entry.dueTurn <= matchTurn)
-    .map((entry) => entry.id);
-
-  const dueCandidates = pool.filter(
-    (q) => dueMissedIds.includes(q.id) && !askedThisMatch.slice(-2).includes(q.id)
-  );
-
-  if (dueCandidates.length > 0) {
-    const picked = dueCandidates[Math.floor(Math.random() * dueCandidates.length)];
-    return { ...prepareShuffledQuestion(picked), isSpacedReview: true };
-  }
-
-  // Otherwise pick from unseen in this match, weighting less-mastered items higher
-  let freshPool = pool.filter((q) => !askedThisMatch.includes(q.id));
-  if (freshPool.length === 0) {
-    freshPool = pool.length > 0 ? pool : fallbackPool;
-  }
-
-  // Score candidates: prefer unattempted or lower correct streaks
-  const scored = freshPool.map((q) => {
-    const stat = questionStats[q.id];
-    const seen = stat ? stat.attempts : 0;
-    const streak = stat ? stat.correctStreak : 0;
-    const weight = Math.max(1, 6 - streak * 2 - Math.min(seen, 3)) + Math.random() * 2.5;
-    return { q, weight };
+  const recentIds = askedThisMatch.slice(-2);
+  const pending = new Map(missedQueue.map((entry) => [entry.id, entry]));
+  const due = pool.filter((q) => pending.get(q.id)?.dueAt <= studyTurn && !recentIds.includes(q.id));
+  due.sort((a, b) => {
+    const first = pending.get(a.id);
+    const second = pending.get(b.id);
+    return Number(first.reason === 'pace') - Number(second.reason === 'pace')
+      || Number(skillKey(b) === focusSkill) - Number(skillKey(a) === focusSkill)
+      || first.dueAt - second.dueAt;
   });
+  // Keep one play in every three for coverage when a long queue is due.
+  if (due.length && (askedThisMatch.length % 3 !== 2 || pool.every((q) => pending.has(q.id)))) {
+    return { ...prepareShuffledQuestion(due[0]), isSpacedReview: true };
+  }
 
-  scored.sort((a, b) => b.weight - a.weight);
-  const topSlice = scored.slice(0, Math.min(4, scored.length));
-  const chosen = topSlice[Math.floor(Math.random() * topSlice.length)].q;
-  return { ...prepareShuffledQuestion(chosen), isSpacedReview: false };
+  const fresh = pool.filter((q) => !askedThisMatch.includes(q.id) && !pending.has(q.id));
+  const unqueued = pool.filter((q) => !recentIds.includes(q.id) && !pending.has(q.id));
+  const spaced = pool.filter((q) => !recentIds.includes(q.id));
+  const candidates = fresh.length ? fresh : unqueued.length ? unqueued : spaced.length ? spaced : pool;
+  const priorities = new Map(summarizeSkills(pool, questionStats, missedQueue, flaggedIds)
+    .map((skill) => [skill.key, skill.priority]));
+  const subjectCount = {};
+  for (const id of askedThisMatch) {
+    const subject = getQuestionById(id)?.subject;
+    subjectCount[subject] = (subjectCount[subject] ?? 0) + 1;
+  }
+
+  const zoneSubjects = ZONE_CONFIG[zoneId]?.subjects ?? SUBJECTS;
+  const ranked = candidates.map((question) => {
+    const stat = questionStats[question.id];
+    const key = skillKey(question);
+    const coveragePlay = askedThisMatch.length % 3 === 2;
+    const score = (stat?.attempts ? 0 : 2)
+      + (zoneSubjects.includes(question.subject) ? 1 : 0)
+      + (key === focusSkill ? 5 : 0)
+      + Math.min(coveragePlay ? 1 : 4, priorities.get(key) ?? 0)
+      - (subjectCount[question.subject] ?? 0) * (coveragePlay ? 3 : 1.25)
+      - Math.min(stat?.correctStreak ?? 0, 3)
+      + Math.random();
+    return { question, score };
+  });
+  ranked.sort((a, b) => b.score - a.score);
+  const chosen = ranked[0].question;
+  return { ...prepareShuffledQuestion(chosen), isSpacedReview: due.some((q) => q.id === chosen.id) };
 }

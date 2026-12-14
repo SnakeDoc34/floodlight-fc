@@ -13,3 +13,8 @@ npm run build
 ## GitHub Pages Deployment
 
 Configured with `base: '/floodlight-fc/'` in `vite.config.js` and automated deployment via `.github/workflows/deploy.yml` on push to `main`.
+
+
+## Adaptive review
+
+Mixed fixtures favor due reviews across pitch zones and keep space for new cards. Subject drills stay in the chosen subject. The Manager’s Report uses recent unassisted answer times, misses, and assistance to suggest what to practice next. Taking longer never costs coins or points. Later independent answers clear missed cards after two spaced successes. Review progress, timing, and flags are stored in the current browser and included in exported save codes.

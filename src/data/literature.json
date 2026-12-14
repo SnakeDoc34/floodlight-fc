@@ -13,7 +13,8 @@
     "answerIndex": 0,
     "hint": "Remember what Widge decides when Falconer pressures him to betray the actors who welcomed him.",
     "explanation": "Widge displays loyalty, honesty, and courage by choosing his friends and the theater company over Falconer's scheme.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Book characters & virtues"
   },
   {
     "id": "lit-02",
@@ -29,7 +30,8 @@
     "answerIndex": 0,
     "hint": "Think about how Karl had to judge carefully who was truly on the right side and stand firm despite danger.",
     "explanation": "In 'Spy for the Night Riders,' Karl shows discernment, trustworthiness, and courage as he learns whom to trust and faces the consequences of his choices.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Book characters & virtues"
   },
   {
     "id": "lit-03",
@@ -45,7 +47,8 @@
     "answerIndex": 0,
     "hint": "His biased diary showed his selfishness at first, until Aslan undragoned him and gave him a new heart.",
     "explanation": "Eustace learns repentance and humility after his biased diary exposes his selfishness and Aslan undragons him.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Book characters & virtues"
   },
   {
     "id": "lit-04",
@@ -61,7 +64,8 @@
     "answerIndex": 0,
     "hint": "Think of the choice Caspian faces when he wants to sail on to Aslan's Country instead of returning home to rule Narnia.",
     "explanation": "Caspian learns that a king's duty to his people must come before his desire for personal adventure.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Book characters & virtues"
   },
   {
     "id": "lit-05",
@@ -77,7 +81,8 @@
     "answerIndex": 0,
     "hint": "Remember the gallant Talking Mouse who sails all the way to the Utter East in his coracle.",
     "explanation": "Reepicheep exemplifies chivalrous courage and steadfast devotion to Aslan.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Book characters & virtues"
   },
   {
     "id": "lit-06",
@@ -93,7 +98,8 @@
     "answerIndex": 0,
     "hint": "Even if Narnia were a dream, this Marsh-wiggle insists he will live like a Narnian on Aslan's side.",
     "explanation": "Puddleglum shows obedience, faithfulness, and steadfastness by stamping out the witch's fire and standing loyal to Aslan and Narnia.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Book characters & virtues"
   },
   {
     "id": "lit-07",
@@ -112,22 +118,6 @@
     "difficulty": 1
   },
   {
-    "id": "lit-08",
-    "subject": "Literature",
-    "topic": "Aslan's Four Signs",
-    "prompt": "What are Aslan's SECOND and THIRD signs given to Jill in 'The Silver Chair'?",
-    "choices": [
-      "Journey north out of Narnia to the ruined city of the ancient giants, and do what the writing on a stone ('UNDER ME') tells you",
-      "Sail east to the Lone Islands, and ask the Sea Emperor for a silver sword",
-      "Travel south to Archenland, and wait for a talking owl at midnight",
-      "Enter Cair Paravel, and search the royal treasury for a golden ring"
-    ],
-    "answerIndex": 0,
-    "hint": "Think of the compass direction out of Narnia, the giant city in ruins, and the carved letters seen from above.",
-    "explanation": "Aslan's second sign sends them north to the ruined city of the ancient giants, and the third commands them to obey the writing on a stone ('UNDER ME').",
-    "difficulty": 2
-  },
-  {
     "id": "lit-09",
     "subject": "Literature",
     "topic": "Aslan's Four Signs",
@@ -144,20 +134,21 @@
     "difficulty": 2
   },
   {
-    "id": "lit-10",
+    "id": "lit-23",
     "subject": "Literature",
     "topic": "Carry On, Mr. Bowditch",
-    "prompt": "What key virtues define Nathaniel ('Nat') Bowditch in 'Carry On, Mr. Bowditch'?",
+    "prompt": "What virtue does young Nat show when he keeps teaching himself navigation in Carry On, Mr. Bowditch?",
     "choices": [
-      "Perseverance, diligence, and generosity—teaching himself navigation and patiently teaching his shipmates",
-      "Impatience and secrecy—keeping his navigation charts locked away from the crew",
-      "Carelessness—leaving his ship without checking the compass or stars",
-      "Pride—mocking sailors who could not read"
+      "Perseverance",
+      "Forgiveness",
+      "Hospitality",
+      "Patience with a younger student"
     ],
     "answerIndex": 0,
-    "hint": "Even when indentured as a boy, Nat kept studying on his own and generously taught every sailor aboard ship.",
-    "explanation": "Nat Bowditch demonstrates perseverance, diligence, and generosity by teaching himself navigation and patiently teaching his crew.",
-    "difficulty": 1
+    "hint": "Think about what it takes to keep learning a hard subject on your own.",
+    "explanation": "Nat shows perseverance by continuing to learn even when his circumstances make studying difficult.",
+    "difficulty": 1,
+    "skill": "Book characters & virtues"
   },
   {
     "id": "lit-11",
@@ -189,7 +180,8 @@
     "answerIndex": 0,
     "hint": "Look for white space separating blocks of lines in a poem.",
     "explanation": "A stanza is a grouped set of lines in a poem that organizes ideas much like a paragraph organizes sentences in prose.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Poetry"
   },
   {
     "id": "lit-13",
@@ -205,13 +197,14 @@
     "answerIndex": 0,
     "hint": "Tap out the rhythm with your hand for one term, listen to matching ending sounds for the second, and label letters A and B for the third.",
     "explanation": "Meter is the rhythmic beat of stressed and unstressed syllables, rhyme is matching end sounds, and rhyme scheme is the letter pattern (such as AABB or ABAB).",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Poetry"
   },
   {
     "id": "lit-14",
     "subject": "Literature",
     "topic": "Poetry Terms",
-    "prompt": "What do you call a stanza made up of four lines?",
+    "prompt": "In “A Psalm of Life,” the lines are grouped in sets of four. What is a four-line stanza called?",
     "choices": [
       "A quatrain",
       "A prose block",
@@ -220,24 +213,9 @@
     ],
     "answerIndex": 0,
     "hint": "Notice the root 'quat-' meaning four (like quarter).",
-    "explanation": "A quatrain is a four-line stanza in poetry.",
-    "difficulty": 1
-  },
-  {
-    "id": "lit-15",
-    "subject": "Literature",
-    "topic": "Longfellow's Poetry",
-    "prompt": "Which three poems by Henry Wadsworth Longfellow were studied this semester?",
-    "choices": [
-      "'A Psalm of Life,' 'The Tide Rises, the Tide Falls,' and 'Daybreak'",
-      "'The Silver Chair,' 'Much Ado About Nothing,' and 'Psalm 23'",
-      "'O Captain! My Captain!,' 'The Raven,' and 'Jabberwocky'",
-      "'Carry On, Mr. Bowditch,' 'The Dawn Treader,' and 'The School of Athens'"
-    ],
-    "answerIndex": 0,
-    "hint": "One speaks of footprints on the sands of time, one watches ocean waves wash footprints away, and one greets the morning wind.",
-    "explanation": "The three Longfellow poems studied are 'A Psalm of Life,' 'The Tide Rises, the Tide Falls,' and 'Daybreak.'",
-    "difficulty": 2
+    "explanation": "A quatrain is a four-line stanza. Look for groups of four lines in “A Psalm of Life.”",
+    "difficulty": 1,
+    "skill": "Poetry"
   },
   {
     "id": "lit-16",
@@ -253,7 +231,8 @@
     "answerIndex": 0,
     "hint": "Think about how a Longfellow poem looks and sounds on the page compared to a chapter in a novel.",
     "explanation": "Poetry is written in verse with intentional rhythm and line breaks, whereas prose uses ordinary sentences and paragraphs.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Poetry"
   },
   {
     "id": "lit-17",
@@ -269,7 +248,8 @@
     "answerIndex": 0,
     "hint": "Great descriptions help the reader see, hear, smell, taste, and feel the scene.",
     "explanation": "Imagery uses sensory details across the five senses (sight, sound, smell, taste, and touch) to create a specific mood.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Descriptive writing"
   },
   {
     "id": "lit-18",
@@ -285,7 +265,8 @@
     "answerIndex": 0,
     "hint": "Think of the word 'space'—guiding your reader's eyes smoothly across a room or landscape.",
     "explanation": "Spatial order organizes a description logically by physical space (like floor-to-ceiling or left-to-right) so the reader forms a clear mental map.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Descriptive writing"
   },
   {
     "id": "lit-19",
@@ -301,6 +282,56 @@
     "answerIndex": 0,
     "hint": "Think big-picture craft (making the story clearer and stronger) versus mechanics (fixing typos and punctuation).",
     "explanation": "Revising improves big-picture ideas, organization, and word choice, while editing corrects mechanics like spelling, grammar, and punctuation.",
+    "difficulty": 1,
+    "skill": "Descriptive writing"
+  },
+  {
+    "id": "lit-20",
+    "subject": "Literature",
+    "topic": "Aslan's Four Signs",
+    "prompt": "Where does Aslan's second sign tell Jill to go?",
+    "choices": [
+      "North to the ruined city of the ancient giants",
+      "South to Cair Paravel",
+      "East to the end of the world",
+      "West to the lamppost"
+    ],
+    "answerIndex": 0,
+    "hint": "Think about the direction Jill takes when she leaves Narnia.",
+    "explanation": "The second sign sends Jill north out of Narnia until she reaches the ruined city of the ancient giants.",
     "difficulty": 1
+  },
+  {
+    "id": "lit-21",
+    "subject": "Literature",
+    "topic": "Aslan's Four Signs",
+    "prompt": "In Aslan's third sign, what should Jill do when she finds writing on a stone?",
+    "choices": [
+      "Do what the writing tells her",
+      "Copy it and take it back to the king",
+      "Wait for a giant to read it aloud",
+      "Look for a second message on a tree"
+    ],
+    "answerIndex": 0,
+    "hint": "This sign gives Jill an instruction to follow.",
+    "explanation": "Jill is to do what the writing on the stone says. The words the travelers find are “UNDER ME.”",
+    "difficulty": 1
+  },
+  {
+    "id": "lit-22",
+    "subject": "Literature",
+    "topic": "Poetry Terms",
+    "prompt": "What is a couplet?",
+    "choices": [
+      "A pair of lines in a poem",
+      "A four-line stanza",
+      "A repeated line at the end of a song",
+      "The rhythm of a poem"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of the word “couple.”",
+    "explanation": "A couplet is two lines of poetry paired together. The lines often rhyme.",
+    "difficulty": 1,
+    "skill": "Poetry"
   }
 ]

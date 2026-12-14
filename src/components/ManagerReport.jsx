@@ -1,6 +1,14 @@
-import { ArrowLeft, Award, CheckCircle2, ClipboardCheck, Star, Trash2 } from 'lucide-react';
+import { ArrowLeft, Award, CheckCircle2, ClipboardCheck, Flag, Star, Trash2 } from 'lucide-react';
 import { computeSubjectMastery, useGameStore } from '../store/useGameStore';
-import { ALL_QUESTIONS } from '../data/questionBank';
+import { FINALS_QUESTIONS, getQuestionById, LATIN_OPTIONAL_FOCUS } from '../data/questionBank';
+import { summarizeSkills } from '../data/studyProgress';
+
+const ORAL_CHECKS = [
+  ['Science lab oral', 'Pick a lab from the notebook. Explain what you did, what happened, and why. Then label the arm and digestive drawings from the study guide.'],
+  ['Latin', 'Use the class handout. Match the “Going to a Park” phrases to their meanings, act out “Swimming in a Lake” in order, and recite Psalm 23:1–3 from memory.'],
+  ['Literature & writing', 'Recite all four Aslan signs in order. For each book, name a character, a virtue, and one scene that shows it. Outline the paragraph using the class planner.'],
+  ['Geography & history', 'Label all seven continents and five oceans on a blank map. Then put the events from the review sheet on a timeline and explain why a person on that timeline mattered.'],
+];
 
 export function ManagerReport() {
   const setScreen = useGameStore((s) => s.setScreen);
@@ -8,11 +16,19 @@ export function ManagerReport() {
   const missedLog = useGameStore((s) => s.missedLog);
   const missedQueue = useGameStore((s) => s.missedQueue);
   const matchHistory = useGameStore((s) => s.matchHistory);
+  const flaggedIds = useGameStore((s) => s.flaggedIds);
+  const restoreFlaggedQuestion = useGameStore((s) => s.restoreFlaggedQuestion);
   const clearMissedEntry = useGameStore((s) => s.clearMissedEntry);
   const startMatch = useGameStore((s) => s.startMatch);
 
   const mastery = computeSubjectMastery(questionStats);
   const subjectsList = Object.values(mastery);
+  const skills = summarizeSkills(FINALS_QUESTIONS, questionStats, missedQueue, flaggedIds);
+  const recommended = skills.filter((skill) => skill.priority > 0);
+  const timedSkills = skills.filter((skill) => skill.timed > 0);
+  const finalsIds = new Set(FINALS_QUESTIONS.map((q) => q.id));
+  const reviewCount = missedQueue.filter((entry) => finalsIds.has(entry.id) && !flaggedIds.includes(entry.id)).length;
+  const visibleMisses = missedLog.filter((entry) => !flaggedIds.includes(entry.id));
 
   const totalAttempts = subjectsList.reduce((sum, s) => sum + s.attempts, 0);
   const totalCorrect = subjectsList.reduce((sum, s) => sum + s.correct, 0);
@@ -35,7 +51,7 @@ export function ManagerReport() {
               <Award className="w-6 h-6 text-cyan-400" /> MANAGER&apos;S REPORT (PARENT VIEW)
             </h1>
             <p className="text-xs text-slate-300">
-              Non-math finals mastery across {ALL_QUESTIONS.length} curriculum questions • Oral review queue
+              Non-math finals mastery across {FINALS_QUESTIONS.length} finals practice questions
             </p>
           </div>
         </div>
@@ -43,7 +59,7 @@ export function ManagerReport() {
         <div className="flex items-center gap-2.5">
           <div className="hud-panel px-3.5 py-2 rounded-xl text-center">
             <p className="text-[10px] uppercase text-slate-400">Overall Accuracy</p>
-            <p className="font-mono font-bold text-lg text-cyan-300">{overallAccuracy}%</p>
+            <p className="font-mono font-bold text-lg text-cyan-300">{totalAttempts ? `${overallAccuracy}%` : '—'}</p>
           </div>
           <div className="hud-panel px-3.5 py-2 rounded-xl text-center">
             <p className="text-[10px] uppercase text-slate-400">Mastery Stars</p>
@@ -53,6 +69,66 @@ export function ManagerReport() {
       </header>
 
       <main className="flex-1 custom-scroll space-y-5 pb-6 pr-1">
+        <section className="hud-panel rounded-2xl p-4 space-y-3" aria-labelledby="focus-heading">
+          <h2 id="focus-heading" className="font-broadcast text-base font-bold text-cyan-200">WHAT TO PRACTICE NEXT</h2>
+          <p className="text-xs text-slate-300">
+            Misses and answers with help come first. The report also flags repeated slow correct answers,
+            allowing more reading time for longer cards. The timer runs quietly and has no effect on the score.
+          </p>
+          {recommended.length > 0 ? (
+            <ul className="space-y-2">
+              {recommended.slice(0, 5).map((skill) => (
+                <li key={skill.key} className="rounded-xl bg-slate-900/85 border border-slate-700 p-3 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-sm font-bold text-white">{skill.label} <span className="text-xs font-normal text-slate-400">· {skill.subject}</span></p>
+                    <p className="text-xs text-slate-300 mt-1">
+                      {skill.pending
+                        ? `${skill.pending} ${skill.pending === 1 ? 'card needs' : 'cards need'} an independent retry`
+                        : 'Repeated correct answers took longer'}
+                      {skill.timed > 0 && ` · Median ${skill.medianSeconds}s (${skill.timed} timed)`}
+                    </p>
+                  </div>
+                  <button type="button" onClick={() => startMatch('local_derby', skill.subject, skill.key)}
+                    className="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-cyan-200 text-xs font-semibold">
+                    Practice {skill.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-slate-300">No topics are flagged for extra practice yet. Play a fixture to build the report.</p>
+          )}
+          {timedSkills.length > 0 && (
+            <details className="text-xs text-slate-300">
+              <summary className="cursor-pointer py-1 text-cyan-200">Recent answer times by topic</summary>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left">
+                  <thead>
+                    <tr className="border-b border-slate-700">
+                      <th scope="col" className="p-2">Topic</th>
+                      <th scope="col" className="p-2">Median time</th>
+                      <th scope="col" className="p-2">Timed answers</th>
+                      <th scope="col" className="p-2">Recent misses</th>
+                      <th scope="col" className="p-2">With help</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {timedSkills.map((s) => (
+                      <tr key={s.key} className="border-b border-slate-800">
+                        <th scope="row" className="p-2 font-medium">{s.label}</th>
+                        <td className="p-2">{s.medianSeconds}s</td>
+                        <td className="p-2">{s.timed}</td>
+                        <td className="p-2">{s.misses}</td>
+                        <td className="p-2">{s.helped}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          )}
+        </section>
+
         {/* Subject Mastery Table */}
         <section className="hud-panel rounded-2xl p-4 overflow-x-auto">
           <h2 className="font-broadcast text-base font-bold text-cyan-200 mb-3">
@@ -117,22 +193,22 @@ export function ManagerReport() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-broadcast text-base font-bold text-amber-200 flex items-center gap-2">
-                <ClipboardCheck className="w-4 h-4" /> EXACT MISSED QUESTIONS FOR ORAL REVIEW ({missedLog.length})
+                <ClipboardCheck className="w-4 h-4" /> EXACT MISSED QUESTIONS FOR ORAL REVIEW ({visibleMisses.length})
               </h2>
               <p className="text-xs text-slate-400">
-                Also queued in Ryder&apos;s spaced-repetition deck ({missedQueue.length} active) until answered right twice.
+                {reviewCount} finals cards queued. Missed cards clear after two spaced, unassisted correct answers.
               </p>
             </div>
           </div>
 
-          {missedLog.length === 0 ? (
+          {visibleMisses.length === 0 ? (
             <div className="rounded-xl bg-emerald-500/10 border border-emerald-400/30 p-4 flex items-center gap-3 text-emerald-200 text-sm">
               <CheckCircle2 className="w-5 h-5 shrink-0" />
               <span>No missed questions logged yet! Play a fixture to track any tricky spots for oral review.</span>
             </div>
           ) : (
             <ul className="space-y-3">
-              {missedLog.map((item) => (
+              {visibleMisses.map((item) => (
                 <li
                   key={item.id}
                   className="rounded-xl bg-slate-900/85 border border-slate-700/80 p-3.5 space-y-2"
@@ -142,7 +218,7 @@ export function ManagerReport() {
                       <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200 text-[11px] font-bold uppercase">
                         {item.subject}
                       </span>
-                      <span className="text-xs text-slate-400">{item.topic}</span>
+                      <span className="text-xs text-slate-400">{item.topic}{Number.isFinite(item.elapsedMs) ? ` · ${Math.round(item.elapsedMs / 1000)}s` : ''}</span>
                     </div>
                     <button
                       type="button"
@@ -171,6 +247,42 @@ export function ManagerReport() {
           )}
         </section>
 
+        <section className="hud-panel rounded-2xl p-4 space-y-3">
+          <h2 className="font-broadcast text-base font-bold text-cyan-200">PRACTICE WITH THE CLASS HANDOUTS</h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {ORAL_CHECKS.map(([label, prompt]) => (
+              <li key={label} className="rounded-xl bg-slate-900/85 border border-slate-700 p-3 text-sm text-slate-300">
+                <h3 className="mb-1 font-bold text-white">{label}</h3>
+                <p>{prompt}</p>
+              </li>
+            ))}
+          </ul>
+          <button type="button" onClick={() => startMatch('local_derby', 'Latin', LATIN_OPTIONAL_FOCUS)}
+            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold">
+            Optional Latin drill — sum, es, est
+          </button>
+        </section>
+
+        {flaggedIds.length > 0 && (
+          <section className="hud-panel rounded-2xl p-4 space-y-3">
+            <h2 className="font-broadcast text-base font-bold text-amber-200 flex items-center gap-2">
+              <Flag className="w-4 h-4" /> FLAGGED QUESTIONS ({flaggedIds.length})
+            </h2>
+            <p className="text-xs text-slate-300">Check these against the class guide before returning them to play.</p>
+            <ul className="space-y-2">
+              {flaggedIds.map(getQuestionById).filter(Boolean).map((q) => (
+                <li key={q.id} className="rounded-xl bg-slate-900/85 border border-slate-700 p-3 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-sm text-white">{q.subject} · {q.prompt}</span>
+                  <button type="button" onClick={() => restoreFlaggedQuestion(q.id)}
+                    className="px-3 py-1.5 rounded-lg border border-cyan-400/40 text-cyan-200 hover:bg-cyan-500/20 text-xs">
+                    Return to practice
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Recent Match Log */}
         {matchHistory.length > 0 && (
           <section className="hud-panel rounded-2xl p-4">
@@ -187,7 +299,7 @@ export function ManagerReport() {
                   <span className="font-mono text-cyan-300">
                     FFC {m.homeScore} - {m.awayScore}
                   </span>
-                  <span className="text-slate-300">{m.accuracy}% accuracy</span>
+                  <span className="text-slate-300">{m.accuracy == null ? 'No first-try answers' : `${m.accuracy}% accuracy`}</span>
                   <span className="font-mono text-amber-300">+{m.coinsEarned}c</span>
                 </li>
               ))}

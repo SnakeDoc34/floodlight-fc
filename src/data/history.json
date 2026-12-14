@@ -60,8 +60,9 @@
     ],
     "answerIndex": 0,
     "hint": "People were paying money for certificates claimed to reduce punishment for sins.",
-    "explanation": "Martin Luther challenged the sale of indulgences by posting his Ninety-Five Theses in 1517.",
-    "difficulty": 1
+    "explanation": "Luther’s Ninety-Five Theses challenged the preaching and sale of indulgences in 1517.",
+    "difficulty": 1,
+    "skill": "Reformation"
   },
   {
     "id": "his-05",
@@ -77,7 +78,8 @@
     "answerIndex": 0,
     "hint": "This movable-type machine could reproduce pamphlets and books in days instead of months of hand-copying.",
     "explanation": "The printing press allowed Luther's Ninety-Five Theses and Reformation writings to spread rapidly across Europe.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Reformation"
   },
   {
     "id": "his-06",
@@ -93,7 +95,8 @@
     "answerIndex": 0,
     "hint": "When told to take back his books, Luther declared his conscience was captive to the Word of God.",
     "explanation": "At the Diet of Worms, Luther stood firmly on Scripture and conscience despite the papal bull and excommunication.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Reformation"
   },
   {
     "id": "his-07",
@@ -109,7 +112,8 @@
     "answerIndex": 0,
     "hint": "This Swiss city shares the first letter 'Z' with Zwingli's last name.",
     "explanation": "Ulrich Zwingli led the Protestant Reformation in Zürich, Switzerland.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Reformation"
   },
   {
     "id": "his-08",
@@ -125,7 +129,8 @@
     "answerIndex": 0,
     "hint": "Think of the peaceful Christian tradition named after Menno (Mennonites) versus the armed takeover at Münster.",
     "explanation": "The violent radicals at Münster used coercion and do not fairly represent all Anabaptists, whereas Menno Simons preached peaceful Christian discipleship.",
-    "difficulty": 3
+    "difficulty": 3,
+    "skill": "Reformation"
   },
   {
     "id": "his-09",
@@ -141,7 +146,8 @@
     "answerIndex": 0,
     "hint": "Remember which one was a king wanting a dynastic heir, which one gave English speakers the Bible, and which one systematized theology.",
     "explanation": "Henry VIII broke from Rome for political and dynastic reasons, William Tyndale translated the Bible into English, and John Calvin systematically taught Reformed theology.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Reformation"
   },
   {
     "id": "his-10",
@@ -157,7 +163,8 @@
     "answerIndex": 0,
     "hint": "Politics started the split with Rome, but faithful Bible translators and teachers brought true gospel transformation.",
     "explanation": "Henry VIII's break from Rome was driven by political and dynastic reasons and was not the whole story of the English Reformation, which was shaped deeply by English Scripture and Reformed teaching.",
-    "difficulty": 3
+    "difficulty": 3,
+    "skill": "Reformation"
   },
   {
     "id": "his-11",
@@ -165,15 +172,16 @@
     "topic": "Age of Exploration Causes",
     "prompt": "What happened in 1453 that became a contributing cause (though not the sole explanation) of the Age of Exploration?",
     "choices": [
-      "The Fall of Constantinople, which disrupted overland Silk Road trade",
+      "The Fall of Constantinople",
       "The posting of the Ninety-Five Theses in Wittenberg",
       "The completion of Magellan's voyage around the world",
       "The signing of the peace treaty at Valladolid"
     ],
     "answerIndex": 0,
     "hint": "A great eastern crossroads city fell in 1453, making land routes to Asian spices harder and costlier.",
-    "explanation": "The Fall of Constantinople in 1453 disrupted overland Silk Road trade, serving as a contributing cause alongside other motives for sea exploration.",
-    "difficulty": 2
+    "explanation": "Constantinople fell in 1453. This is one event that helps set the context for European voyages. Trade with Asia continued, and European rulers sought sea routes for several reasons.",
+    "difficulty": 2,
+    "skill": "Exploration & timeline"
   },
   {
     "id": "his-12",
@@ -189,7 +197,8 @@
     "answerIndex": 0,
     "hint": "They were the king and queen of Spain.",
     "explanation": "King Ferdinand and Queen Isabella of Spain sponsored major voyages of exploration.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Exploration & timeline"
   },
   {
     "id": "his-13",
@@ -205,7 +214,8 @@
     "answerIndex": 0,
     "hint": "First someone had to prove you could sail past the stormy cape at the bottom of Africa.",
     "explanation": "Bartolomeu Dias rounded the southern tip of Africa, preparing the sea route for Vasco da Gama to sail all the way to India.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Exploration & timeline"
   },
   {
     "id": "his-14",
@@ -221,23 +231,8 @@
     "answerIndex": 0,
     "hint": "'Circum-' means around and 'navigate' means sail.",
     "explanation": "Magellan's expedition achieved the first circumnavigation around the globe.",
-    "difficulty": 1
-  },
-  {
-    "id": "his-15",
-    "subject": "History",
-    "topic": "Explorers of North America",
-    "prompt": "Which group lists four key European explorers who explored regions of North America?",
-    "choices": [
-      "Ponce de León, Jacques Cartier, Hernando de Soto, and Francisco Coronado",
-      "Galileo, Vesalius, Servetus, and Gesner",
-      "Luther, Zwingli, Calvin, and Menno Simons",
-      "Leonardo, Michelangelo, Raphael, and Tyndale"
-    ],
-    "answerIndex": 0,
-    "hint": "Think of the explorers who searched Florida, the St. Lawrence River, the Mississippi region, and the American Southwest.",
-    "explanation": "Ponce de León, Cartier, de Soto, and Coronado were key explorers in North America.",
-    "difficulty": 2
+    "difficulty": 1,
+    "skill": "Exploration & timeline"
   },
   {
     "id": "his-16",
@@ -253,23 +248,8 @@
     "answerIndex": 0,
     "hint": "He was a Spanish friar who protested the mistreatment of indigenous people.",
     "explanation": "Bartolomé de Las Casas showed moral courage at the debate of Valladolid by defending the native peoples of the Americas.",
-    "difficulty": 2
-  },
-  {
-    "id": "his-17",
-    "subject": "History",
-    "topic": "Renaissance & Reformation Connections",
-    "prompt": "Why were both Vesalius's anatomy work and Tyndale's English Bible aided by the same Renaissance technology?",
-    "choices": [
-      "Both relied on the printing press to share accurate pages widely with ordinary people and students",
-      "Both were painted as frescoes on the Sistine Chapel ceiling",
-      "Both were carried around the world on Magellan's first ship",
-      "Both were outlawed by Conrad Gesner in Zürich"
-    ],
-    "answerIndex": 0,
-    "hint": "Think about the invention that allowed exact drawings and translated words to reach thousands of readers.",
-    "explanation": "The printing press enabled both accurate anatomical drawings and English Bible translations to spread widely and reliably.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Exploration & timeline"
   },
   {
     "id": "his-18",
@@ -285,6 +265,41 @@
     "answerIndex": 0,
     "hint": "Check both halves carefully: Luther stood on Scripture in Germany, and Menno Simons taught peace among Anabaptists.",
     "explanation": "Luther championed Scripture and faith, while Menno Simons preached peaceful Christian discipleship.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Reformation"
+  },
+  {
+    "id": "his-19",
+    "subject": "History",
+    "topic": "Timeline Dates",
+    "prompt": "In what year did Martin Luther write the Ninety-Five Theses?",
+    "choices": [
+      "1517",
+      "1453",
+      "1492",
+      "1521"
+    ],
+    "answerIndex": 0,
+    "hint": "It came after Columbus’s first Atlantic voyage and before the Diet of Worms.",
+    "explanation": "The Ninety-Five Theses date to 1517. The Diet of Worms came later, in 1521.",
+    "difficulty": 1,
+    "skill": "Exploration & timeline"
+  },
+  {
+    "id": "his-20",
+    "subject": "History",
+    "topic": "Timeline Dates",
+    "prompt": "Which happened first?",
+    "choices": [
+      "The Fall of Constantinople",
+      "Columbus’s first Atlantic voyage",
+      "Luther’s Ninety-Five Theses",
+      "The first voyage to circle the globe"
+    ],
+    "answerIndex": 0,
+    "hint": "Think about which event occurred before 1492.",
+    "explanation": "Constantinople fell in 1453. Columbus’s first voyage was in 1492, the Theses in 1517, and the circumnavigation began in 1519.",
+    "difficulty": 2,
+    "skill": "Exploration & timeline"
   }
 ]

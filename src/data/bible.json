@@ -13,7 +13,8 @@
     "answerIndex": 0,
     "hint": "Remember Paul's conclusion in Romans 3: everyone has sinned and falls short—the law acts like a mirror showing sin, not a ladder to climb to heaven.",
     "explanation": "In Romans 1–3, Paul shows that both Gentiles and religious Jews are guilty before God and that God's law exposes sin but cannot save anyone.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Romans & salvation"
   },
   {
     "id": "bib-02",
@@ -29,7 +30,8 @@
     "answerIndex": 0,
     "hint": "Think of a courtroom verdict: declared righteous as a free gift through trusting Christ, not earned by works.",
     "explanation": "Justification is God's one-time legal declaration of a sinner as righteous by grace alone through faith alone in Christ, not by works.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Romans & salvation"
   },
   {
     "id": "bib-03",
@@ -45,7 +47,8 @@
     "answerIndex": 0,
     "hint": "If a judge simply ignored a crime, the judge wouldn't be just—unless the full penalty was borne by a willing substitute.",
     "explanation": "Because Jesus Christ paid the penalty for sin on the cross, God remains completely just while justifying those who have faith in Him.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Romans & salvation"
   },
   {
     "id": "bib-04",
@@ -61,23 +64,25 @@
     "answerIndex": 0,
     "hint": "Think of the difference between a paycheck you worked for ('wages') and an undeserved 'gift' received by faith.",
     "explanation": "In Romans 4:4–5, Abraham demonstrates that righteousness is credited through faith as a gift of grace, not earned as wages.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Romans & salvation"
   },
   {
-    "id": "bib-05",
+    "id": "bib-19",
     "subject": "Bible",
     "topic": "Romans 5–6: Peace & Representative Heads",
-    "prompt": "In Romans 5, what blessing do justified believers have with God, and who are the two 'representative heads' Paul compares?",
+    "prompt": "In Romans 5, what two people does Paul compare?",
     "choices": [
-      "Believers have peace with God; Paul compares Adam and Christ as representative heads",
-      "Believers still face God's wrath; Paul compares Moses and Noah",
-      "Believers have worldly wealth; Paul compares David and Solomon",
-      "Believers earn peace by fasting; Paul compares Elijah and Elisha"
+      "Adam and Christ",
+      "Moses and David",
+      "Abraham and Isaac",
+      "Peter and Paul"
     ],
     "answerIndex": 0,
-    "hint": "One head brought sin and death to all he represented; the Second Head brings righteousness and life.",
-    "explanation": "Through faith in Christ, believers have peace with God, and Paul contrasts Adam and Christ as representative heads.",
-    "difficulty": 2
+    "hint": "Think about who first disobeyed God and who brings grace.",
+    "explanation": "In Romans 5, Paul compares Adam, through whom sin entered, with Christ, through whom grace abounds.",
+    "difficulty": 2,
+    "skill": "Romans & salvation"
   },
   {
     "id": "bib-06",
@@ -93,7 +98,8 @@
     "answerIndex": 0,
     "hint": "Think of Paul's strong response: 'How can we who died to sin still live in it?'",
     "explanation": "Union with Christ means believers are united to His death and resurrection, so grace never gives permission to continue comfortably in sin.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Romans & salvation"
   },
   {
     "id": "bib-07",
@@ -109,7 +115,8 @@
     "answerIndex": 0,
     "hint": "Think of the courtroom verdict announced after justification: the sentence of guilt is completely gone.",
     "explanation": "Romans 8:1 promises that there is therefore now no condemnation for those who are in Christ Jesus.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Romans & salvation"
   },
   {
     "id": "bib-08",
@@ -125,7 +132,8 @@
     "answerIndex": 0,
     "hint": "One is a finished legal verdict once for all; the other is lifelong growth led by the Holy Spirit.",
     "explanation": "Justification is a believer's one-time legal standing declared righteous before God, while sanctification is the Holy Spirit's lifelong work of making believers more like Christ.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Romans & salvation"
   },
   {
     "id": "bib-09",
@@ -141,7 +149,8 @@
     "answerIndex": 0,
     "hint": "Paul reminds readers that God's word has never failed—He keeps every promise in mercy.",
     "explanation": "Romans 9–11 shows that God faithfully keeps His promises and shows mercy according to His sovereign grace.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Romans & salvation"
   },
   {
     "id": "bib-10",
@@ -157,7 +166,8 @@
     "answerIndex": 0,
     "hint": "Sinners try to bait or pull someone toward wrong ('entice'), and the verse warns not to say yes ('consent').",
     "explanation": "In Proverbs 1:10, 'entice' means to tempt or lure, and 'consent' means to agree or give in.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Scripture memory"
   },
   {
     "id": "bib-11",
@@ -173,7 +183,8 @@
     "answerIndex": 0,
     "hint": "Think of two contrasting words: 'conformed' (squeezed into the world's mold) vs. 'transformed' (changed inside out in your mind).",
     "explanation": "Romans 12:2 teaches believers not to be conformed to this world, but to be transformed by the renewal of their minds to discern God's will.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Scripture memory"
   },
   {
     "id": "bib-12",
@@ -205,7 +216,8 @@
     "answerIndex": 0,
     "hint": "A thermometer can show you have a fever, even though a thermometer cannot cure you.",
     "explanation": "God's law is holy and exposes human sin, yet because everyone has sinned, the law cannot save us—only Christ can.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Romans & salvation"
   },
   {
     "id": "bib-14",
@@ -221,23 +233,8 @@
     "answerIndex": 0,
     "hint": "The war between sinful humanity and a holy God ends when Christ reconciles us.",
     "explanation": "Romans 5:1 declares that having been justified by faith, believers have peace with God through our Lord Jesus Christ.",
-    "difficulty": 1
-  },
-  {
-    "id": "bib-15",
-    "subject": "Bible",
-    "topic": "Reformation & Romans",
-    "prompt": "Why was Paul's message in Romans—justification by grace alone through faith alone—so central to the Protestant Reformation?",
-    "choices": [
-      "It showed that salvation is a free gift in Christ rather than something bought with indulgences or earned by works",
-      "It taught that Magellan's ships could carry indulgences across the Pacific",
-      "It argued that only painters could read Scripture",
-      "It replaced the Ten Divisions of the Bible with Roman mythology"
-    ],
-    "answerIndex": 0,
-    "hint": "Connect Martin Luther's stand against indulgences in History with Paul's teaching in Romans 3–4!",
-    "explanation": "Romans proved that sinners are justified by grace alone through faith alone in Christ, directly refuting the idea that salvation could be bought or earned.",
-    "difficulty": 2
+    "difficulty": 1,
+    "skill": "Romans & salvation"
   },
   {
     "id": "bib-16",
@@ -253,7 +250,8 @@
     "answerIndex": 0,
     "hint": "When someone works a job, their pay is owed as a debt—not a free gift of grace.",
     "explanation": "Paul contrasts earning wages through works with trusting God by faith, which receives righteousness as a gift of grace.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Romans & salvation"
   },
   {
     "id": "bib-17",
@@ -269,7 +267,8 @@
     "answerIndex": 0,
     "hint": "First comes God's grace and 'no condemnation' (gospel promise); out of gratitude flows transformed living!",
     "explanation": "Secure in Christ with no condemnation (Romans 8:1), believers respond by renewing their minds and living according to God's will (Romans 12:2).",
-    "difficulty": 3
+    "difficulty": 3,
+    "skill": "Romans & salvation"
   },
   {
     "id": "bib-18",
@@ -285,6 +284,7 @@
     "answerIndex": 0,
     "hint": "It is the verse with the vocabulary words 'entice' and 'consent.'",
     "explanation": "Proverbs 1:10 warns that when sinners entice (tempt/lure) you, you must not consent (agree/give in).",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Scripture memory"
   }
 ]

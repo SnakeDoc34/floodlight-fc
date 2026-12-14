@@ -42,7 +42,7 @@ export function App() {
 
       {/* Active Screen Overlay */}
       {screen === 'menu' && <MainMenu onOpenSettings={() => setSettingsOpen(true)} />}
-      {screen === 'match' && <MatchHUD />}
+      {screen === 'match' && <MatchHUD paused={settingsOpen} />}
       {screen === 'training' && <TrainingGround />}
       {screen === 'packs' && <PackWalkout />}
       {screen === 'clubhouse' && <LockerRoom />}

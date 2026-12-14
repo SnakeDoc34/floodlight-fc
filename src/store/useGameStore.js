@@ -2,9 +2,12 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import {
   ALL_QUESTIONS,
+  FINALS_QUESTIONS,
+  LATIN_OPTIONAL_FOCUS,
   SUBJECTS,
   ZONE_CONFIG,
   pickNextQuestion,
+  questionPool,
 } from '../data/questionBank';
 import {
   BALL_TRAILS,
@@ -17,11 +20,13 @@ import {
   TOURNAMENTS,
 } from '../data/catalog';
 import { soundManager } from '../engine/SoundManager';
+import { recordStudyAttempt, restoreStudyProgress } from '../data/studyProgress';
 
 const INITIAL_MATCH = {
   active: false,
   tournamentId: 'local_derby',
   focusSubject: null,
+  focusSkill: null,
   half: 1,
   turn: 0,
   questionsPerHalf: 6,
@@ -33,6 +38,9 @@ const INITIAL_MATCH = {
   phase: 'question', // 'question' | 'feedback' | 'recovery' | 'power_shot_prompt' | 'halftime_minigame' | 'fulltime'
   currentQuestion: null,
   selectedChoice: null,
+  usedHelp: false,
+  clockStartedAt: null,
+  elapsedMs: 0,
   lastWasCorrect: null,
   eliminatedChoices: [],
   askedThisMatch: [],
@@ -44,6 +52,30 @@ const INITIAL_MATCH = {
   attemptCount: 0,
 };
 
+function pickMatchQuestion(state, { zoneId, focusSubject, focusSkill, askedThisMatch }) {
+  return pickNextQuestion({
+    zoneId, focusSubject, focusSkill, askedThisMatch,
+    missedQueue: state.missedQueue,
+    questionStats: state.questionStats,
+    flaggedIds: state.flaggedIds,
+    studyTurn: state.studyTurn,
+  });
+}
+
+function showQuestion(question, askedThisMatch) {
+  return {
+    phase: 'question',
+    currentQuestion: question,
+    askedThisMatch: [...askedThisMatch, question.id],
+    selectedChoice: null,
+    lastWasCorrect: null,
+    usedHelp: false,
+    eliminatedChoices: [],
+    clockStartedAt: null,
+    elapsedMs: 0,
+  };
+}
+
 function getSystemReducedMotion() {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,7 +84,7 @@ function getSystemReducedMotion() {
 export function computeSubjectMastery(questionStats) {
   const bySubject = {};
   SUBJECTS.forEach((subj) => {
-    const subjQuestions = ALL_QUESTIONS.filter((q) => q.subject === subj);
+    const subjQuestions = FINALS_QUESTIONS.filter((q) => q.subject === subj);
     let attempts = 0;
     let correct = 0;
     let mastered = 0;
@@ -134,6 +166,8 @@ export const useGameStore = create(
 
       // Academic Telemetry & Spaced Repetition
       questionStats: {},
+      studyTurn: 0,
+      flaggedIds: [],
       missedQueue: [],
       missedLog: [], // [{ id, subject, topic, prompt, wrongAnswer, correctAnswer, explanation, timestamp }]
       matchHistory: [],
@@ -183,18 +217,12 @@ export const useGameStore = create(
       setReducedMotion: (val) => set({ reducedMotion: val }),
 
       // Start Match
-      startMatch: (tournamentId = 'local_derby', focusSubject = null) => {
+      startMatch: (tournamentId = 'local_derby', focusSubject = null, focusSkill = null) => {
         const tournament = TOURNAMENTS.find((t) => t.id === tournamentId) || TOURNAMENTS[0];
         const state = get();
         const initialZone = tournament.isCupFinal ? 'cup_final' : 'backline';
-        const firstQ = pickNextQuestion({
-          zoneId: initialZone,
-          focusSubject,
-          missedQueue: state.missedQueue,
-          questionStats: state.questionStats,
-          askedThisMatch: [],
-          matchTurn: 0,
-        });
+        const firstQ = pickMatchQuestion(state, { zoneId: initialZone, focusSubject, focusSkill, askedThisMatch: [] });
+        if (!firstQ) return;
 
         soundManager.playWhistle(false);
         soundManager.playCrowdSwell(0.9);
@@ -211,67 +239,70 @@ export const useGameStore = create(
             active: true,
             tournamentId: tournament.id,
             focusSubject,
+            focusSkill,
             questionsPerHalf: tournament.questionsPerHalf,
             zoneId: initialZone,
-            currentQuestion: firstQ,
-            askedThisMatch: [firstQ.id],
+            ...showQuestion(firstQ, []),
           },
         });
       },
 
-      // Advance zone helper
-      answerCurrentQuestion: (choiceIndex) => {
+      setQuestionClockRunning: (running) => {
+        const { match, screen } = get();
+        const shouldRun = running && screen === 'match' && match.phase === 'question' && !match.usedHelp;
+        if ((match.clockStartedAt !== null) === shouldRun) return;
+        const now = performance.now();
+        set({
+          match: {
+            ...match,
+            clockStartedAt: shouldRun ? now : null,
+            elapsedMs: shouldRun ? match.elapsedMs : match.elapsedMs + now - match.clockStartedAt,
+          },
+        });
+      },
+
+      flagCurrentQuestion: () => {
+        const state = get();
+        const m = state.match;
+        if (state.screen !== 'match' || m.phase !== 'question' || !m.currentQuestion) return;
+        const flaggedIds = [...state.flaggedIds, m.currentQuestion.id];
+        const scope = m.currentQuestion.optional ? LATIN_OPTIONAL_FOCUS : null;
+        if (!questionPool({ focusSubject: m.currentQuestion.subject, focusSkill: scope, flaggedIds }).length) return;
+        const nextQ = pickMatchQuestion({ ...state, flaggedIds }, m);
+        if (!nextQ) return;
+        set({
+          flaggedIds,
+          match: { ...m, ...showQuestion(nextQ, m.askedThisMatch) },
+        });
+      },
+
+      restoreFlaggedQuestion: (id) => {
+        set((state) => ({
+          flaggedIds: state.flaggedIds.filter((flaggedId) => flaggedId !== id),
+        }));
+      },
+
+      answerCurrentQuestion: (choiceIndex, { superSub = false } = {}) => {
         const state = get();
         const m = state.match;
         const q = m.currentQuestion;
-        if (!q || (m.phase !== 'question' && m.phase !== 'recovery')) return;
+        if (state.screen !== 'match' || !q || (m.phase !== 'question' && m.phase !== 'recovery')
+          || !Number.isInteger(choiceIndex) || !q.choices[choiceIndex] || m.eliminatedChoices.includes(choiceIndex)) return;
 
         const isCorrect = choiceIndex === q.answerIndex;
         const isRecovery = m.phase === 'recovery';
+        const assisted = m.usedHelp || superSub || isRecovery;
+        const finishedClock = { elapsedMs: m.elapsedMs, clockStartedAt: null, usedHelp: assisted };
+        const studyUpdate = {};
+        if (!isRecovery) {
+          const elapsedMs = m.clockStartedAt === null
+            ? null : m.elapsedMs + performance.now() - m.clockStartedAt;
+          const { ms, ...progress } = recordStudyAttempt(state, q, { isCorrect, assisted, elapsedMs });
+          Object.assign(studyUpdate, progress);
+          finishedClock.elapsedMs = ms ?? 0;
 
-        // Update questionStats & spaced repetition
-        const prevStat = state.questionStats[q.id] || {
-          attempts: 0,
-          correct: 0,
-          correctStreak: 0,
-        };
-        const updatedStat = {
-          attempts: prevStat.attempts + 1,
-          correct: prevStat.correct + (isCorrect ? 1 : 0),
-          correctStreak: isCorrect ? prevStat.correctStreak + 1 : 0,
-          lastWrongAnswer: isCorrect ? prevStat.lastWrongAnswer : q.choices[choiceIndex],
-          lastWrongAt: isCorrect ? prevStat.lastWrongAt : Date.now(),
-        };
-        const nextQuestionStats = { ...state.questionStats, [q.id]: updatedStat };
-
-        let nextMissedQueue = [...state.missedQueue];
-        let nextMissedLog = [...state.missedLog];
-
-        if (isCorrect) {
-          // Progress spaced repetition item toward mastery
-          nextMissedQueue = nextMissedQueue
-            .map((item) =>
-              item.id === q.id
-                ? { ...item, clearedCount: (item.clearedCount || 0) + 1, dueTurn: m.turn + 4 }
-                : item
-            )
-            .filter((item) => (item.clearedCount || 0) < 2);
-        } else {
-          // Add/reset in missedQueue so it resurfaces
-          const existingIdx = nextMissedQueue.findIndex((i) => i.id === q.id);
-          if (existingIdx >= 0) {
-            nextMissedQueue[existingIdx] = {
-              id: q.id,
-              dueTurn: m.turn + 2,
-              clearedCount: 0,
-            };
-          } else {
-            nextMissedQueue.push({ id: q.id, dueTurn: m.turn + 2, clearedCount: 0 });
-          }
-
-          // Record exact miss for Parent Manager's Report
-          nextMissedLog = [
-            {
+          if (!isCorrect) {
+            studyUpdate.missedLog = [{
               id: q.id,
               subject: q.subject,
               topic: q.topic,
@@ -279,17 +310,22 @@ export const useGameStore = create(
               wrongAnswer: q.choices[choiceIndex],
               correctAnswer: q.choices[q.answerIndex],
               explanation: q.explanation,
+              elapsedMs: ms,
               timestamp: Date.now(),
-            },
-            ...nextMissedLog.filter((entry) => entry.id !== q.id),
-          ].slice(0, 60);
+            }, ...state.missedLog.filter((entry) => entry.id !== q.id)].slice(0, 60);
+          }
         }
+
+        const matchAccuracy = {
+          correctCount: m.correctCount + Number(isCorrect && !assisted),
+          attemptCount: m.attemptCount + Number(!isRecovery && (!assisted || !isCorrect)),
+        };
 
         const tournament = TOURNAMENTS.find((t) => t.id === m.tournamentId) || TOURNAMENTS[0];
         const coinMult = tournament.coinMultiplier * (m.doubleCoinsActive ? 2 : 1);
 
         if (isCorrect) {
-          const newStreak = isRecovery ? 1 : m.streak + 1;
+          const newStreak = isRecovery ? 0 : assisted ? m.streak : m.streak + 1;
           const newMomentum = Math.min(100, m.momentum + (isRecovery ? 14 : 25));
           const earned = Math.round((isRecovery ? 12 : 18 + newStreak * 4) * coinMult);
 
@@ -306,15 +342,13 @@ export const useGameStore = create(
           soundManager.playKick(1.1);
           soundManager.playStreakChime(newStreak);
 
-          const triggerPowerShot = !isRecovery && newStreak >= 3 && newStreak % 3 === 0;
+          const triggerPowerShot = !assisted && newStreak >= 3 && newStreak % 3 === 0;
 
           if (triggerPowerShot) {
             soundManager.playCrowdSwell(1.2);
             set({
               coins: state.coins + earned,
-              questionStats: nextQuestionStats,
-              missedQueue: nextMissedQueue,
-              missedLog: nextMissedLog,
+              ...studyUpdate,
               cameraState: 'whip_pan',
               ballTarget: [0, 0.32, -16],
               ballMode: 'pass',
@@ -327,16 +361,14 @@ export const useGameStore = create(
                 momentum: newMomentum,
                 zoneId: tournament.isCupFinal ? 'cup_final' : 'final_third',
                 coinsEarned: m.coinsEarned + earned,
-                correctCount: m.correctCount + 1,
-                attemptCount: m.attemptCount + 1,
+                ...finishedClock,
+                ...matchAccuracy,
               },
             });
           } else {
             set({
               coins: state.coins + earned,
-              questionStats: nextQuestionStats,
-              missedQueue: nextMissedQueue,
-              missedLog: nextMissedLog,
+              ...studyUpdate,
               cameraState: 'whip_pan',
               ballTarget: [targetX, 0.32, targetZ],
               ballMode: 'pass',
@@ -349,8 +381,8 @@ export const useGameStore = create(
                 momentum: newMomentum,
                 zoneId: nextZone,
                 coinsEarned: m.coinsEarned + earned,
-                correctCount: m.correctCount + 1,
-                attemptCount: m.attemptCount + 1,
+                ...finishedClock,
+                ...matchAccuracy,
               },
             });
           }
@@ -362,9 +394,7 @@ export const useGameStore = create(
             const nextEliminated = [...m.eliminatedChoices, choiceIndex];
             const counterZ = Math.min(16, (ZONE_CONFIG[m.zoneId]?.pitchZ ?? 0) + 6);
             set({
-              questionStats: nextQuestionStats,
-              missedQueue: nextMissedQueue,
-              missedLog: nextMissedLog,
+              ...studyUpdate,
               cameraState: 'sideline',
               ballTarget: [(Math.random() - 0.5) * 6, 0.32, counterZ],
               ballMode: 'pass',
@@ -376,7 +406,8 @@ export const useGameStore = create(
                 streak: 0,
                 momentum: Math.max(0, m.momentum - 18),
                 eliminatedChoices: nextEliminated,
-                attemptCount: m.attemptCount + 1,
+                ...finishedClock,
+                ...matchAccuracy,
               },
             });
           } else {
@@ -384,9 +415,7 @@ export const useGameStore = create(
             const opponentScored = m.momentum <= 20;
             if (opponentScored) soundManager.playWhistle(false);
             set({
-              questionStats: nextQuestionStats,
-              missedQueue: nextMissedQueue,
-              missedLog: nextMissedLog,
+              ...studyUpdate,
               cameraState: 'sideline',
               match: {
                 ...m,
@@ -396,7 +425,8 @@ export const useGameStore = create(
                 streak: 0,
                 awayScore: m.awayScore + (opponentScored ? 1 : 0),
                 zoneId: tournament.isCupFinal ? 'cup_final' : 'backline',
-                attemptCount: m.attemptCount + 1,
+                ...finishedClock,
+                ...matchAccuracy,
               },
             });
           }
@@ -457,6 +487,7 @@ export const useGameStore = create(
       advanceMatchStep: () => {
         const state = get();
         const m = state.match;
+        if (state.screen !== 'match' || m.phase !== 'feedback') return;
         const tournament = TOURNAMENTS.find((t) => t.id === m.tournamentId) || TOURNAMENTS[0];
         const nextTurn = m.turn + 1;
 
@@ -491,7 +522,7 @@ export const useGameStore = create(
             tournamentName: tournament.name,
             homeScore: m.homeScore,
             awayScore: m.awayScore,
-            accuracy: m.attemptCount > 0 ? Math.round((m.correctCount / m.attemptCount) * 100) : 100,
+            accuracy: m.attemptCount > 0 ? Math.round((m.correctCount / m.attemptCount) * 100) : null,
             coinsEarned: m.coinsEarned + winBonus,
             timestamp: Date.now(),
           };
@@ -511,14 +542,7 @@ export const useGameStore = create(
         }
 
         // Otherwise load next question
-        const nextQ = pickNextQuestion({
-          zoneId: m.zoneId,
-          focusSubject: m.focusSubject,
-          missedQueue: state.missedQueue,
-          questionStats: state.questionStats,
-          askedThisMatch: m.askedThisMatch,
-          matchTurn: nextTurn,
-        });
+        const nextQ = pickMatchQuestion(state, m);
 
         set({
           cameraState: 'sideline',
@@ -527,12 +551,7 @@ export const useGameStore = create(
           match: {
             ...m,
             turn: nextTurn,
-            phase: 'question',
-            currentQuestion: nextQ,
-            selectedChoice: null,
-            lastWasCorrect: null,
-            eliminatedChoices: [],
-            askedThisMatch: [...m.askedThisMatch, nextQ.id],
+            ...showQuestion(nextQ, m.askedThisMatch),
           },
         });
       },
@@ -542,14 +561,7 @@ export const useGameStore = create(
         const m = state.match;
         const tournament = TOURNAMENTS.find((t) => t.id === m.tournamentId) || TOURNAMENTS[0];
         const nextZone = tournament.isCupFinal ? 'cup_final' : 'midfield';
-        const nextQ = pickNextQuestion({
-          zoneId: nextZone,
-          focusSubject: m.focusSubject,
-          missedQueue: state.missedQueue,
-          questionStats: state.questionStats,
-          askedThisMatch: m.askedThisMatch,
-          matchTurn: m.turn,
-        });
+        const nextQ = pickMatchQuestion(state, { ...m, zoneId: nextZone });
 
         soundManager.playWhistle(false);
         set({
@@ -563,14 +575,9 @@ export const useGameStore = create(
             ...m,
             half: 2,
             zoneId: nextZone,
-            phase: 'question',
             homeScore: m.homeScore + (bonusGoal ? 1 : 0),
             coinsEarned: m.coinsEarned + coinsWon,
-            currentQuestion: nextQ,
-            selectedChoice: null,
-            lastWasCorrect: null,
-            eliminatedChoices: [],
-            askedThisMatch: [...m.askedThisMatch, nextQ.id],
+            ...showQuestion(nextQ, m.askedThisMatch),
           },
         });
       },
@@ -579,7 +586,7 @@ export const useGameStore = create(
       useVarReview: () => {
         const state = get();
         const m = state.match;
-        if (state.perks.varReview <= 0 || !m.currentQuestion || m.phase !== 'question') return;
+        if (state.perks.varReview <= 0 || m.usedHelp || !m.currentQuestion || m.phase !== 'question') return;
         const wrongIndices = [0, 1, 2, 3].filter(
           (i) => i !== m.currentQuestion.answerIndex && !m.eliminatedChoices.includes(i)
         );
@@ -590,6 +597,8 @@ export const useGameStore = create(
           match: {
             ...m,
             eliminatedChoices: [...m.eliminatedChoices, ...toRemove],
+            usedHelp: true,
+            clockStartedAt: null,
           },
         });
       },
@@ -602,7 +611,7 @@ export const useGameStore = create(
         set({
           perks: { ...state.perks, superSub: state.perks.superSub - 1 },
         });
-        get().answerCurrentQuestion(m.currentQuestion.answerIndex);
+        get().answerCurrentQuestion(m.currentQuestion.answerIndex, { superSub: true });
       },
 
       useDoubleCoins: () => {
@@ -767,7 +776,7 @@ export const useGameStore = create(
       exportSaveJSON: () => {
         const s = get();
         const payload = {
-          version: 1,
+          version: 2,
           coins: s.coins,
           bootLevel: s.bootLevel,
           unlockedSquad: s.unlockedSquad,
@@ -781,6 +790,8 @@ export const useGameStore = create(
           equippedExplosion: s.equippedExplosion,
           perks: s.perks,
           questionStats: s.questionStats,
+          studyTurn: s.studyTurn,
+          flaggedIds: s.flaggedIds,
           missedQueue: s.missedQueue,
           missedLog: s.missedLog,
           matchHistory: s.matchHistory,
@@ -807,9 +818,11 @@ export const useGameStore = create(
             equippedTrail: data.equippedTrail || 'classic_white',
             equippedExplosion: data.equippedExplosion || 'confetti',
             perks: data.perks || { varReview: 2, superSub: 1, doubleCoins: 1 },
-            questionStats: data.questionStats || {},
-            missedQueue: Array.isArray(data.missedQueue) ? data.missedQueue : [],
-            missedLog: Array.isArray(data.missedLog) ? data.missedLog : [],
+            ...restoreStudyProgress(data, ALL_QUESTIONS),
+            match: { ...INITIAL_MATCH },
+            screen: 'menu',
+            cameraState: 'orbit',
+            activeMinigame: null,
             matchHistory: Array.isArray(data.matchHistory) ? data.matchHistory : [],
           });
           return { ok: true };
@@ -833,6 +846,8 @@ export const useGameStore = create(
           equippedExplosion: 'confetti',
           perks: { varReview: 2, superSub: 1, doubleCoins: 1 },
           questionStats: {},
+          studyTurn: 0,
+          flaggedIds: [],
           missedQueue: [],
           missedLog: [],
           matchHistory: [],
@@ -844,6 +859,9 @@ export const useGameStore = create(
     }),
     {
       name: 'floodlight-fc-save-v1',
+      merge: (saved, current) => saved
+        ? { ...current, ...saved, ...restoreStudyProgress(saved, ALL_QUESTIONS) }
+        : current,
       partialize: (state) => ({
         coins: state.coins,
         bootLevel: state.bootLevel,
@@ -858,6 +876,8 @@ export const useGameStore = create(
         equippedExplosion: state.equippedExplosion,
         perks: state.perks,
         questionStats: state.questionStats,
+        studyTurn: state.studyTurn,
+        flaggedIds: state.flaggedIds,
         missedQueue: state.missedQueue,
         missedLog: state.missedLog,
         matchHistory: state.matchHistory,

@@ -4,6 +4,7 @@ import {
   Award,
   Coins,
   Eye,
+  Flag,
   Flame,
   Gamepad2,
   Home,
@@ -16,15 +17,18 @@ import {
 } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { TOURNAMENTS } from '../data/catalog';
-import { ZONE_CONFIG } from '../data/questionBank';
+import { LATIN_OPTIONAL_FOCUS, questionPool, ZONE_CONFIG } from '../data/questionBank';
 import { useGamepad } from '../engine/useGamepad';
 
 const GAMEPAD_LABELS = ['A', 'B', 'X', 'Y'];
 
-export function MatchHUD() {
+export function MatchHUD({ paused }) {
   const match = useGameStore((s) => s.match);
   const coins = useGameStore((s) => s.coins);
   const perks = useGameStore((s) => s.perks);
+  const flaggedIds = useGameStore((s) => s.flaggedIds);
+  const setQuestionClockRunning = useGameStore((s) => s.setQuestionClockRunning);
+  const flagCurrentQuestion = useGameStore((s) => s.flagCurrentQuestion);
   const cameraState = useGameStore((s) => s.cameraState);
   const reducedMotion = useGameStore((s) => s.reducedMotion);
   const activeMinigame = useGameStore((s) => s.activeMinigame);
@@ -45,7 +49,32 @@ export function MatchHUD() {
   const tournament = TOURNAMENTS.find((t) => t.id === match.tournamentId) || TOURNAMENTS[0];
   const zone = ZONE_CONFIG[match.zoneId] || ZONE_CONFIG.backline;
   const q = match.currentQuestion;
-  const isQuestionActive = match.phase === 'question' || match.phase === 'recovery';
+  const isQuestionActive = !paused && (match.phase === 'question' || match.phase === 'recovery');
+  const mayFlag = q && questionPool({
+    focusSubject: q.subject,
+    focusSkill: q.optional ? LATIN_OPTIONAL_FOCUS : null,
+    flaggedIds,
+  }).length > 1;
+
+  useEffect(() => {
+    if (paused || activeMinigame || match.phase !== 'question' || match.usedHelp) return undefined;
+    const sync = () => setQuestionClockRunning(document.visibilityState === 'visible' && document.hasFocus());
+    const pause = () => setQuestionClockRunning(false);
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('focus', sync);
+    window.addEventListener('blur', pause);
+    window.addEventListener('pagehide', pause);
+    window.addEventListener('pageshow', sync);
+    return () => {
+      document.removeEventListener('visibilitychange', sync);
+      window.removeEventListener('focus', sync);
+      window.removeEventListener('blur', pause);
+      window.removeEventListener('pagehide', pause);
+      window.removeEventListener('pageshow', sync);
+      pause();
+    };
+  }, [paused, activeMinigame, q, match.phase, match.turn, match.usedHelp, setQuestionClockRunning]);
 
   useEffect(() => {
     if (cameraState === 'bullet_time') {
@@ -58,9 +87,10 @@ export function MatchHUD() {
 
   // Keyboard shortcuts: 1-4 for choices, Enter/Space to advance
   useEffect(() => {
-    if (activeMinigame) return undefined;
+    if (activeMinigame || paused) return undefined;
     const onKeyDown = (e) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.repeat || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.tagName === 'BUTTON') return;
       if (isQuestionActive && ['1', '2', '3', '4'].includes(e.key)) {
         const idx = Number(e.key) - 1;
         if (!match.eliminatedChoices.includes(idx)) {
@@ -83,6 +113,7 @@ export function MatchHUD() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
     activeMinigame,
+    paused,
     isQuestionActive,
     match.phase,
     match.eliminatedChoices,
@@ -94,7 +125,7 @@ export function MatchHUD() {
 
   // Xbox Gamepad A/B/X/Y mapping
   useGamepad({
-    enabled: !activeMinigame,
+    enabled: !activeMinigame && !paused,
     onFaceButton: (btnIdx) => {
       if (isQuestionActive) {
         if (!match.eliminatedChoices.includes(btnIdx)) {
@@ -241,7 +272,7 @@ export function MatchHUD() {
       </div>
 
       {/* BOTTOM TACTICAL QUESTION / FEEDBACK / FULLTIME CARD */}
-      <main className="flex flex-col items-center justify-end w-full max-w-4xl mx-auto pointer-events-auto">
+      <main className="flex flex-col items-center w-full min-h-0 max-w-4xl mx-auto pointer-events-auto overflow-y-auto custom-scroll">
         {match.phase === 'fulltime' ? (
           <section className="hud-panel-cyan w-full rounded-2xl p-6 text-center space-y-5">
             <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-widest">
@@ -259,9 +290,9 @@ export function MatchHUD() {
             </p>
             <div className="grid grid-cols-3 gap-3 max-w-lg mx-auto">
               <div className="bg-slate-900/80 border border-slate-700/70 rounded-xl p-3">
-                <p className="text-[11px] uppercase text-slate-400">Accuracy</p>
+                <p className="text-[11px] uppercase text-slate-400">First-Try Accuracy</p>
                 <p className="font-mono text-2xl font-bold text-cyan-300">
-                  {match.attemptCount > 0 ? Math.round((match.correctCount / match.attemptCount) * 100) : 100}%
+                  {match.attemptCount > 0 ? Math.round((match.correctCount / match.attemptCount) * 100) + '%' : '—'}
                 </p>
               </div>
               <div className="bg-slate-900/80 border border-slate-700/70 rounded-xl p-3">
@@ -269,7 +300,7 @@ export function MatchHUD() {
                 <p className="font-mono text-2xl font-bold text-amber-300">+{match.coinsEarned}</p>
               </div>
               <div className="bg-slate-900/80 border border-slate-700/70 rounded-xl p-3">
-                <p className="text-[11px] uppercase text-slate-400">Answered</p>
+                <p className="text-[11px] uppercase text-slate-400">First-Try Correct</p>
                 <p className="font-mono text-2xl font-bold text-emerald-300">
                   {match.correctCount}/{match.attemptCount}
                 </p>
@@ -278,7 +309,7 @@ export function MatchHUD() {
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <button
                 type="button"
-                onClick={() => startMatch(match.tournamentId, match.focusSubject)}
+                onClick={() => startMatch(match.tournamentId, match.focusSubject, match.focusSkill)}
                 className="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition"
               >
                 <RefreshCw className="w-4 h-4" /> Rematch
@@ -348,6 +379,7 @@ export function MatchHUD() {
                     Spaced Review
                   </span>
                 )}
+                {q.optional && <span className="text-xs text-amber-200">Optional lesson review</span>}
                 {match.phase === 'recovery' && (
                   <span className="px-2.5 py-0.5 rounded bg-rose-500/25 border border-rose-400/60 text-rose-200 text-xs font-bold flex items-center gap-1">
                     <ShieldAlert className="w-3.5 h-3.5" /> RECOVERY TACKLE
@@ -360,7 +392,7 @@ export function MatchHUD() {
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
-                    disabled={perks.varReview <= 0}
+                    disabled={perks.varReview <= 0 || match.usedHelp || match.phase !== 'question'}
                     onClick={useVarReview}
                     className="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 border border-slate-600/80 text-xs font-semibold text-cyan-200 flex items-center gap-1 transition"
                     title="VAR Review: Remove 2 wrong choices"
@@ -373,7 +405,7 @@ export function MatchHUD() {
                     disabled={perks.superSub <= 0}
                     onClick={useSuperSub}
                     className="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 border border-slate-600/80 text-xs font-semibold text-emerald-300 flex items-center gap-1 transition"
-                    title="Super Sub: Auto-win this play without breaking streak"
+                    title="Super Sub: Get help now and practice again later"
                   >
                     <Zap className="w-3.5 h-3.5" />
                     <span>Sub ({perks.superSub})</span>
@@ -447,6 +479,14 @@ export function MatchHUD() {
               })}
             </div>
 
+            {isQuestionActive && match.phase === 'question' && mayFlag && (
+              <button type="button" onClick={flagCurrentQuestion}
+                className="inline-flex items-center gap-1.5 py-1 text-xs text-slate-300 hover:text-white"
+                title="Skip this question and save it for a parent to check">
+                <Flag className="w-3.5 h-3.5" /> Skip &amp; flag question
+              </button>
+            )}
+
             {/* Post-Answer Explanation & Next Pass Button */}
             {match.phase === 'feedback' && (
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-1 border-t border-slate-700/70">
@@ -456,9 +496,10 @@ export function MatchHUD() {
                       match.lastWasCorrect ? 'text-emerald-300' : 'text-amber-300'
                     }`}
                   >
-                    {match.lastWasCorrect ? 'Clean Pass!' : 'Study Takeaway:'}
+                    {match.lastWasCorrect && !match.usedHelp ? 'Clean Pass!' : 'Study Takeaway:'}
                   </span>
                   <span className="text-slate-200">{q.explanation}</span>
+                  {match.usedHelp && <p className="mt-1 text-slate-300">You’ll see this again without a hint.</p>}
                 </div>
                 <button
                   type="button"

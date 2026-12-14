@@ -13,7 +13,8 @@
     "answerIndex": 0,
     "hint": "A proper noun names a specific capitalized person or place, while a compound noun joins two or more words into one noun.",
     "explanation": "'Ryder' is a capitalized proper noun naming a specific person, and 'swimming pool' is a compound noun made of two words acting as one.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Parts of speech"
   },
   {
     "id": "gl-02",
@@ -29,13 +30,14 @@
     "answerIndex": 0,
     "hint": "The antecedent ('ante-' = before) is the noun that the pronoun refers back to.",
     "explanation": "'her' is the pronoun taking the place of Maya's name, and 'Maya' is its antecedent.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Pronouns"
   },
   {
     "id": "gl-03",
     "subject": "Grammar",
     "topic": "Parts of Speech: Subject vs. Object Pronouns",
-    "prompt": "Which list contains ONLY object pronouns?",
+    "prompt": "Which list gives the full set of object pronouns taught in class?",
     "choices": [
       "me, you, him, her, it, us, them",
       "I, you, he, she, it, we, they",
@@ -45,7 +47,8 @@
     "answerIndex": 0,
     "hint": "Try placing each word after a verb like 'The coach called ___' to hear which pronouns belong in the object spot.",
     "explanation": "Object pronouns receive the action of a verb or follow a preposition: me, you, him, her, it, us, and them.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Pronouns"
   },
   {
     "id": "gl-04",
@@ -61,7 +64,8 @@
     "answerIndex": 0,
     "hint": "Careful not to mix these up with adverb questions (how, when, where, to what extent).",
     "explanation": "An adjective modifies a noun or pronoun and answers what kind, which one, how many, or whose.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Parts of speech"
   },
   {
     "id": "gl-05",
@@ -77,7 +81,8 @@
     "answerIndex": 0,
     "hint": "Try replacing 'smells' with 'is'—if 'The bread IS fresh' still makes sense, it is linking!",
     "explanation": "In 'The bread smells fresh,' 'smells' is a linking verb connecting the subject to 'fresh,' whereas in 'Ryder smells the bread,' Ryder performs the action.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Parts of speech"
   },
   {
     "id": "gl-06",
@@ -93,7 +98,8 @@
     "answerIndex": 0,
     "hint": "Look at the word it modifies ('lowered' is a verb) and notice the '-ly' ending.",
     "explanation": "'Carefully' is an adverb modifying the verb 'lowered' and answering the question 'how.'",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Parts of speech"
   },
   {
     "id": "gl-07",
@@ -109,7 +115,8 @@
     "answerIndex": 0,
     "hint": "Think about position words like 'under,' 'across,' 'beside,' or 'after' that introduce a prepositional phrase.",
     "explanation": "A preposition shows the relationship—often location, direction, or time—between its object noun/pronoun and another word in the sentence.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Parts of speech"
   },
   {
     "id": "gl-08",
@@ -125,7 +132,8 @@
     "answerIndex": 0,
     "hint": "An interjection bursts out with sudden emotion, while a conjunction joins words or clauses together.",
     "explanation": "'Hooray!' is an interjection expressing sudden emotion, and 'and' is a conjunction joining two clauses.",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Parts of speech"
   },
   {
     "id": "gl-09",
@@ -141,7 +149,8 @@
     "answerIndex": 0,
     "hint": "Plural subjects ('midfielders') take plural verbs without '-s', and singular subjects ('striker') take singular verbs.",
     "explanation": "Singular subjects take singular verbs ('striker waits') and plural subjects take plural verbs ('midfielders pass').",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Sentence editing"
   },
   {
     "id": "gl-10",
@@ -157,7 +166,8 @@
     "answerIndex": 0,
     "hint": "There are two male names before 'he'—can a reader tell for sure who smiled?",
     "explanation": "A pronoun must have a clear, unambiguous antecedent; naming Jack or Ben instead of 'he' removes the confusion.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Pronouns"
   },
   {
     "id": "gl-11",
@@ -173,55 +183,8 @@
     "answerIndex": 0,
     "hint": "Check for a comma after the introductory phrase, commas in a series, capitalized proper nouns, and quotation marks around spoken words.",
     "explanation": "The sentence correctly uses a comma after an introductory phrase, series commas, proper capitalization, and quotation marks around dialogue.",
-    "difficulty": 2
-  },
-  {
-    "id": "gl-12",
-    "subject": "Latin",
-    "topic": "Forms of 'to be'",
-    "prompt": "What are the correct Latin forms and meanings for the singular present tense of 'to be'?",
-    "choices": [
-      "sum (I am), es (you are), est (he/she/it is)",
-      "sum (he is), es (I am), est (we are)",
-      "est (I am), sum (you are), es (they are)",
-      "es (I am), est (you are), sum (he/she/it is)"
-    ],
-    "answerIndex": 0,
-    "hint": "Think of the order 1st person ('I'), 2nd person ('you'), 3rd person ('he/she/it')—starting with 'sum'.",
-    "explanation": "In Latin, 'sum' means 'I am,' 'es' means 'you are,' and 'est' means 'he/she/it is.'",
-    "difficulty": 1
-  },
-  {
-    "id": "gl-13",
-    "subject": "Latin",
-    "topic": "Gouin Series: Going to a Park",
-    "prompt": "In a Latin Gouin Series like 'Going to a Park,' what is the main way students practice the Latin phrases?",
-    "choices": [
-      "Matching each Latin action phrase in sequence to its exact English meaning while picturing or acting out the steps",
-      "Translating the verbs backward from the end of the story to the beginning",
-      "Replacing all Latin verbs with English interjections",
-      "Memorizing only random nouns without any action verbs"
-    ],
-    "answerIndex": 0,
-    "hint": "Gouin Series lessons pair a step-by-step story of actions in Latin with their English meanings.",
-    "explanation": "A Gouin Series builds fluency by connecting a logical sequence of Latin action phrases directly to their English meanings.",
-    "difficulty": 2
-  },
-  {
-    "id": "gl-14",
-    "subject": "Latin",
-    "topic": "Gouin Series: Swimming in a Lake",
-    "prompt": "When reciting the Gouin Series 'Swimming in a Lake,' what skill is essential?",
-    "choices": [
-      "Recalling the exact sequence of actions in order from start to finish",
-      "Listing the seven continents from largest to smallest",
-      "Naming the three helper organs of digestion",
-      "Skipping directly to the last line without saying the middle actions"
-    ],
-    "answerIndex": 0,
-    "hint": "Every Gouin Series tells a connected story of steps that must happen in logical order.",
-    "explanation": "Mastering 'Swimming in a Lake' requires recalling the exact action sequence in order.",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Sentence editing"
   },
   {
     "id": "gl-15",
@@ -237,7 +200,8 @@
     "answerIndex": 0,
     "hint": "'Dominus' means 'The Lord,' and 'nihil mihi deerit' means 'nothing shall be lacking to me / I shall not want.'",
     "explanation": "'Dominus regit me, et nihil mihi deerit' is Latin for Psalm 23:1: 'The Lord is my shepherd; I shall not want.'",
-    "difficulty": 1
+    "difficulty": 1,
+    "skill": "Psalm 23 in Latin"
   },
   {
     "id": "gl-16",
@@ -253,7 +217,8 @@
     "answerIndex": 0,
     "hint": "Notice 'pascuae' sounds like 'pasture' and 'collocavit' means 'placed / made to lie down.'",
     "explanation": "'In loco pascuae, ibi me collocavit' means 'He makes me lie down in green pastures.'",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Psalm 23 in Latin"
   },
   {
     "id": "gl-17",
@@ -269,7 +234,8 @@
     "answerIndex": 0,
     "hint": "Look for the Latin word for water—'aquam' (like aquarium or aquatic).",
     "explanation": "'Super aquam refectionis educavit me' translates to 'He leads me beside still waters.'",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Psalm 23 in Latin"
   },
   {
     "id": "gl-18",
@@ -285,7 +251,8 @@
     "answerIndex": 0,
     "hint": "'Animam' means 'soul,' and 'convertit' means 'turns back / restores.'",
     "explanation": "'Animam meam convertit' means 'He restores my soul.'",
-    "difficulty": 2
+    "difficulty": 2,
+    "skill": "Psalm 23 in Latin"
   },
   {
     "id": "gl-19",
@@ -301,22 +268,109 @@
     "answerIndex": 0,
     "hint": "'iustitiae' relates to justice/righteousness, and 'propter nomen suum' means 'for his name's sake.'",
     "explanation": "'Deduxit me super semitas iustitiae, propter nomen suum' means 'He leads me in paths of righteousness for his name's sake.'",
-    "difficulty": 3
+    "difficulty": 3,
+    "skill": "Psalm 23 in Latin"
   },
   {
-    "id": "gl-20",
-    "subject": "Grammar",
-    "topic": "Pronoun Agreement",
-    "prompt": "Which sentence uses a pronoun that correctly agrees with its antecedent?",
+    "id": "gl-21",
+    "subject": "Latin",
+    "topic": "Forms of “to be”",
+    "prompt": "What does sum mean in Latin?",
     "choices": [
-      "Each teammate brought his own jersey to the stadium.",
-      "Every player remembered their own cleats.",
-      "The team won their championship trophy in the rain.",
-      "Either of the girls left their water bottle."
+      "I am",
+      "You are",
+      "He is",
+      "We are"
     ],
     "answerIndex": 0,
-    "hint": "In standard grammar, singular antecedents like 'Each teammate' pair with singular pronouns like 'his' or 'her.'",
-    "explanation": "A pronoun must agree in number with its antecedent, so singular 'Each teammate' agrees with singular 'his.'",
-    "difficulty": 3
+    "hint": "Ask who the speaker is talking about.",
+    "explanation": "Sum means “I am.”",
+    "difficulty": 1,
+    "optional": true
+  },
+  {
+    "id": "gl-22",
+    "subject": "Latin",
+    "topic": "Forms of “to be”",
+    "prompt": "Which Latin word means “you are” when speaking to one person?",
+    "choices": [
+      "es",
+      "sum",
+      "est",
+      "sumus"
+    ],
+    "answerIndex": 0,
+    "hint": "Say “I am, you are, he is” in class order.",
+    "explanation": "Es means “you are” when you are speaking to one person.",
+    "difficulty": 1,
+    "optional": true
+  },
+  {
+    "id": "gl-23",
+    "subject": "Latin",
+    "topic": "Forms of “to be”",
+    "prompt": "Translate est.",
+    "choices": [
+      "He, she, or it is",
+      "I am",
+      "You are",
+      "We are"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of one person or thing you are talking about.",
+    "explanation": "Est means “he is,” “she is,” or “it is.”",
+    "difficulty": 1,
+    "optional": true
+  },
+  {
+    "id": "gl-24",
+    "subject": "Grammar",
+    "topic": "Pronoun Agreement",
+    "prompt": "The players got muddy. Which pronoun belongs in “The players washed ___ jerseys”?",
+    "choices": [
+      "their",
+      "his",
+      "her",
+      "its"
+    ],
+    "answerIndex": 0,
+    "hint": "Find the word that tells who owns the jerseys.",
+    "explanation": "“Players” is plural, so “their” refers to the players.",
+    "difficulty": 1,
+    "skill": "Pronouns"
+  },
+  {
+    "id": "gl-25",
+    "subject": "Grammar",
+    "topic": "Parts of Speech: Subject vs. Object Pronouns",
+    "prompt": "Fill in the blank. “Coach gave the trophy to Maya and ___.”",
+    "choices": [
+      "me",
+      "I",
+      "we",
+      "they"
+    ],
+    "answerIndex": 0,
+    "hint": "Try saying it aloud with just one person: “Coach gave the trophy to ___.”",
+    "explanation": "Use “me” after the preposition “to.” “I” is used as a subject.",
+    "difficulty": 1,
+    "skill": "Pronouns"
+  },
+  {
+    "id": "gl-26",
+    "subject": "Grammar",
+    "topic": "Punctuation & Fixing Sentences",
+    "prompt": "One player owns the ball. Which sentence uses the apostrophe correctly?",
+    "choices": [
+      "The player's ball rolled away.",
+      "The players' ball rolled away.",
+      "The players ball rolled away.",
+      "The players ball' rolled away."
+    ],
+    "answerIndex": 0,
+    "hint": "The apostrophe shows who owns the ball.",
+    "explanation": "Add apostrophe-s to the singular noun “player” to show ownership.",
+    "difficulty": 1,
+    "skill": "Sentence editing"
   }
 ]

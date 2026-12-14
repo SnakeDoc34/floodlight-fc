@@ -13,9 +13,9 @@ import {
   Trophy,
   Zap,
 } from 'lucide-react';
-import { computeClubOvr, computeSubjectMastery, useGameStore } from '../store/useGameStore';
+import { computeClubOvr, useGameStore } from '../store/useGameStore';
 import { TOURNAMENTS } from '../data/catalog';
-import { SUBJECTS } from '../data/questionBank';
+import { getQuestionById, SUBJECTS } from '../data/questionBank';
 
 export function MainMenu({ onOpenSettings }) {
   const coins = useGameStore((s) => s.coins);
@@ -23,6 +23,8 @@ export function MainMenu({ onOpenSettings }) {
   const unlockedSquad = useGameStore((s) => s.unlockedSquad);
   const questionStats = useGameStore((s) => s.questionStats);
   const missedQueue = useGameStore((s) => s.missedQueue);
+  const flaggedIds = useGameStore((s) => s.flaggedIds);
+  const reviewCount = missedQueue.filter((entry) => !getQuestionById(entry.id)?.optional && !flaggedIds.includes(entry.id)).length;
   const startMatch = useGameStore((s) => s.startMatch);
   const setScreen = useGameStore((s) => s.setScreen);
 
@@ -30,15 +32,13 @@ export function MainMenu({ onOpenSettings }) {
   const [focusSubject, setFocusSubject] = useState('');
 
   const clubOvr = computeClubOvr({ unlockedSquad, bootLevel, questionStats });
-  const mastery = computeSubjectMastery(questionStats);
-  const totalStars = Object.values(mastery).reduce((sum, m) => sum + m.stars, 0);
 
   const currentTournament =
     TOURNAMENTS.find((t) => t.id === selectedTournament) || TOURNAMENTS[0];
   const isLocked = clubOvr < currentTournament.requiredOvr;
 
   return (
-    <div className="relative z-10 flex flex-col justify-between h-full p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto">
+    <div className="relative z-10 flex flex-col justify-between h-full overflow-y-auto custom-scroll p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto">
       {/* Top Bar */}
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -88,9 +88,9 @@ export function MainMenu({ onOpenSettings }) {
                 Select Tournament Cup
               </h2>
             </div>
-            {missedQueue.length > 0 && (
+            {reviewCount > 0 && (
               <span className="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-semibold">
-                {missedQueue.length} Review Queued
+                {reviewCount} Review Queued
               </span>
             )}
           </div>
@@ -143,7 +143,7 @@ export function MainMenu({ onOpenSettings }) {
               onChange={(e) => setFocusSubject(e.target.value)}
               className="bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs font-semibold text-white"
             >
-              <option value="">Full Pitch Zones (All 7 Non-Math Subjects)</option>
+              <option value="">Adaptive Finals (All 7 Non-Math Subjects)</option>
               {SUBJECTS.map((subj) => (
                 <option key={subj} value={subj}>
                   Focus Exam Drill: {subj} Only
@@ -233,7 +233,7 @@ export function MainMenu({ onOpenSettings }) {
             <div className="mt-4">
               <h3 className="font-broadcast font-bold text-base text-white">Manager&apos;s Report</h3>
               <p className="text-xs text-slate-300 mt-1">
-                Parent dashboard: {totalStars}/35 Mastery Stars &amp; oral review list.
+                Study priorities, answer times &amp; oral review.
               </p>
             </div>
           </button>
