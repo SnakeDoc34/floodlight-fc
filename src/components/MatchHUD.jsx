@@ -230,7 +230,7 @@ export function MatchHUD({ paused = false }) {
                   Live Mastery
                 </p>
                 <p className="text-xs font-mono font-bold text-white">
-                  {match.correctCount}/{match.attemptCount} ({examLivePct}%) • Goal: 80% / 100%
+                  {match.correctCount}/{match.attemptCount} ({examLivePct}%) • Goal: 85% / 100%
                 </p>
               </div>
             ) : (
@@ -316,16 +316,16 @@ export function MatchHUD({ paused = false }) {
               <h1 className="font-broadcast text-3xl sm:text-4xl font-bold text-white">
                 {finalExamPct === 100
                   ? 'PERFECT 100% MASTERY!'
-                  : finalExamPct >= 80
+                  : match.correctCount * 100 >= 85 * totalTurns
                   ? `${finalExamPct}% MASTERY PASSED!`
                   : `${finalExamPct}% — KEEP TRAINING!`}
               </h1>
               <p className="text-sm text-slate-300">
                 {finalExamPct === 100
                   ? 'Flawless sweep across all 5 Humanities pillars! Ryder is locked in for tomorrow!'
-                  : finalExamPct >= 80
+                  : match.correctCount * 100 >= 85 * totalTurns
                   ? 'Strong mastery! Review the missed items below to lock down 100% before tomorrow.'
-                  : 'Good warm-up! Review the missed questions below and retake the Mastery Exam to hit 80%+ (+100 XP).'}
+                  : 'Good warm-up! Review the missed questions below and retake the Mastery Exam to hit 85%+ (+100 XP).'}
               </p>
             </div>
 
@@ -538,7 +538,7 @@ export function MatchHUD({ paused = false }) {
 
               {match.isMasteryExam ? (
                 <span className="px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[11px] font-bold uppercase tracking-wider">
-                  Official Exam • 100 XP (80%) / 500 XP (100%)
+                  Official Exam • 100 XP (85%) / 500 XP (100%)
                 </span>
               ) : isQuestionActive ? (
                 <div className="flex items-center gap-1.5">
