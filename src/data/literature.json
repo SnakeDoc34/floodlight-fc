@@ -3,335 +3,238 @@
     "id": "lit-01",
     "subject": "Literature",
     "topic": "The Shakespeare Stealer",
-    "prompt": "Which key virtues does Widge demonstrate in 'The Shakespeare Stealer'?",
+    "skill": "Virtues & characters",
+    "prompt": "How does Widge prove his loyalty, honesty, and courage in 'The Shakespeare Stealer'?",
     "choices": [
-      "Loyalty, honesty, and courage—choosing his friends and theater company over Falconer's scheme",
-      "Greed and secrecy—selling the stolen play to the highest bidder",
-      "Laziness and pride—refusing to practice his lines with the company",
-      "Jealousy—framing his fellow actors to win the lead role"
+      "He chooses loyalty to his friends and the theater company over Falconer's scheme to steal the play",
+      "He secretly sells Shakespeare's play to Falconer and runs away to Spain",
+      "He hides the theater company's scripts so no actors can perform",
+      "He blames another apprentice for Falconer's dishonesty"
     ],
     "answerIndex": 0,
-    "hint": "Remember what Widge decides when Falconer pressures him to betray the actors who welcomed him.",
-    "explanation": "Widge displays loyalty, honesty, and courage by choosing his friends and the theater company over Falconer's scheme.",
-    "difficulty": 1,
-    "skill": "Book characters & virtues"
+    "hint": "Remember the moral crossroads Widge faces between his sinister master Falconer and the welcoming players.",
+    "explanation": "Widge demonstrates loyalty, honesty, and courage by choosing his friends and the theater company over Falconer's scheme.",
+    "difficulty": 1
   },
   {
     "id": "lit-02",
     "subject": "Literature",
     "topic": "Spy for the Night Riders",
-    "prompt": "What virtues does Karl learn and show in 'Spy for the Night Riders'?",
+    "skill": "Virtues & characters",
+    "prompt": "Which three virtues describe Karl's growth in 'Spy for the Night Riders'?",
     "choices": [
       "Discernment, trustworthiness, and courage—learning whom to trust and facing the real consequences of his choices",
-      "Boastfulness and recklessness—ignoring every warning from his family",
-      "Dishonesty—lying to everyone so he never has to take responsibility",
-      "Timidity—hiding away from every difficult choice"
+      "Pride, stubbornness, and greed—boasting about secrets to strangers",
+      "Repentance and humility—after turning into a dragon over a treasure hoard",
+      "Perseverance—teaching navigation to sailors aboard a merchant ship"
     ],
     "answerIndex": 0,
-    "hint": "Think about how Karl had to judge carefully who was truly on the right side and stand firm despite danger.",
-    "explanation": "In 'Spy for the Night Riders,' Karl shows discernment, trustworthiness, and courage as he learns whom to trust and faces the consequences of his choices.",
-    "difficulty": 2,
-    "skill": "Book characters & virtues"
+    "hint": "In a story about spies and secret riders, Karl had to carefully tell truth from deception and act bravely.",
+    "explanation": "Karl grows in discernment, trustworthiness, and courage as he learns whom to trust and faces the real consequences of his choices.",
+    "difficulty": 2
   },
   {
     "id": "lit-03",
     "subject": "Literature",
     "topic": "The Voyage of the Dawn Treader",
-    "prompt": "In 'The Voyage of the Dawn Treader,' what virtues does Eustace Scrubb eventually learn through his transformation?",
+    "skill": "Virtues & characters",
+    "prompt": "Why is Eustace's diary important in understanding his character arc of repentance and humility in 'The Voyage of the Dawn Treader'?",
     "choices": [
-      "Repentance and humility",
-      "Suspicion and pride",
-      "Revenge and anger",
-      "Self-pity and stubbornness"
+      "His biased diary reveals how selfish and complaining he was before Aslan undragoned him and changed his heart",
+      "His diary records Aslan's Four Signs for finding Prince Rilian in the north",
+      "His diary teaches King Caspian how to navigate by the Prime Meridian",
+      "His diary exposes Don John's false report against Hero"
     ],
     "answerIndex": 0,
-    "hint": "His biased diary showed his selfishness at first, until Aslan undragoned him and gave him a new heart.",
-    "explanation": "Eustace learns repentance and humility after his biased diary exposes his selfishness and Aslan undragons him.",
-    "difficulty": 1,
-    "skill": "Book characters & virtues"
+    "hint": "Look at how Eustace described everyone else in his journal before his transformation on Dragon Island.",
+    "explanation": "Eustace's biased diary reveals his selfishness before Aslan undragons him, highlighting his genuine repentance and humility.",
+    "difficulty": 2
   },
   {
     "id": "lit-04",
     "subject": "Literature",
     "topic": "The Voyage of the Dawn Treader",
-    "prompt": "How does King Caspian grow in wisdom near the end of 'The Voyage of the Dawn Treader'?",
+    "skill": "Virtues & characters",
+    "prompt": "What hard lesson does King Caspian learn near the end of 'The Voyage of the Dawn Treader'?",
     "choices": [
-      "He learns that a king's duty to his people comes before personal adventure",
-      "He abandons Narnia forever to hunt sea serpents alone",
-      "He trades the Dawn Treader for a dragon's treasure cave",
-      "He leaves Reepicheep behind as punishment for speaking out"
+      "A king's duty to his people comes before his desire for personal adventure",
+      "A king should abandon Narnia whenever a more exciting voyage appears",
+      "Adventure is always more important than keeping promises to friends",
+      "Only Talking Mice are permitted to obey Aslan's commands"
     ],
     "answerIndex": 0,
-    "hint": "Think of the choice Caspian faces when he wants to sail on to Aslan's Country instead of returning home to rule Narnia.",
-    "explanation": "Caspian learns that a king's duty to his people must come before his desire for personal adventure.",
-    "difficulty": 2,
-    "skill": "Book characters & virtues"
+    "hint": "When Caspian wanted to sail past the World's End into Aslan's Country, what responsibility called him back?",
+    "explanation": "Caspian learns that a king's duty to his people comes before personal adventure.",
+    "difficulty": 1
   },
   {
     "id": "lit-05",
     "subject": "Literature",
     "topic": "The Voyage of the Dawn Treader",
-    "prompt": "Which pair of virtues best describes Reepicheep in 'The Voyage of the Dawn Treader'?",
+    "skill": "Virtues & characters",
+    "prompt": "Which virtues shine brightest in Reepicheep throughout 'The Voyage of the Dawn Treader'?",
     "choices": [
       "Chivalrous courage and steadfast devotion to Aslan",
-      "Quiet fearfulness and love of comfort",
-      "Selfish ambition and secret scheming",
-      "Forgetfulness and impatience with friends"
+      "Cautious selfishness and love of staying indoors",
+      "Secretive plotting against King Caspian",
+      "Forgetting Aslan's signs out of impatience"
     ],
     "answerIndex": 0,
-    "hint": "Remember the gallant Talking Mouse who sails all the way to the Utter East in his coracle.",
-    "explanation": "Reepicheep exemplifies chivalrous courage and steadfast devotion to Aslan.",
-    "difficulty": 1,
-    "skill": "Book characters & virtues"
+    "hint": "Think of the brave Talking Mouse who never backs down and longs to reach Aslan's Country.",
+    "explanation": "Reepicheep embodies chivalrous courage and steadfast devotion to Aslan.",
+    "difficulty": 1
   },
   {
     "id": "lit-06",
     "subject": "Literature",
     "topic": "The Silver Chair",
-    "prompt": "In 'The Silver Chair,' how does Puddleglum demonstrate faithfulness and steadfastness against the Lady of the Green Kirtle?",
+    "skill": "Virtues & characters",
+    "prompt": "In 'The Silver Chair,' how does Puddleglum demonstrate obedience, faithfulness, and steadfastness against the Lady of the Green Kirtle?",
     "choices": [
-      "He stamps out the enchanted fire and refuses to deny Aslan and Narnia even under her spell",
-      "He surrenders Prince Rilian in exchange for warm marsh-wiggle tea",
-      "He tricks Jill and Eustace into forgetting Aslan's signs",
-      "He builds a ship to sail back to England without searching the ruined city"
+      "He refuses to give in to her enchantment and bravely stands loyal to Aslan and Narnia",
+      "He agrees that Narnia is just a dream so they can return to England peacefully",
+      "He ignores Aslan's signs and tells Jill to stay at Cair Paravel",
+      "He abandons Eustace and Jill when the giant city looks dangerous"
     ],
     "answerIndex": 0,
-    "hint": "Even if Narnia were a dream, this Marsh-wiggle insists he will live like a Narnian on Aslan's side.",
-    "explanation": "Puddleglum shows obedience, faithfulness, and steadfastness by stamping out the witch's fire and standing loyal to Aslan and Narnia.",
-    "difficulty": 2,
-    "skill": "Book characters & virtues"
+    "hint": "Even under dark magic underground, Puddleglum declares he is on Aslan's side no matter what.",
+    "explanation": "Puddleglum demonstrates obedience, faithfulness, and steadfastness by standing against the Lady of the Green Kirtle in loyalty to Aslan.",
+    "difficulty": 2
   },
   {
     "id": "lit-07",
     "subject": "Literature",
     "topic": "Aslan's Four Signs",
+    "skill": "Aslan's Four Signs",
     "prompt": "According to Aslan's FIRST sign in 'The Silver Chair,' what must Eustace do the moment he sets foot in Narnia?",
     "choices": [
       "Greet an old and dear friend at once",
-      "Follow a white stag into the western woods",
-      "Climb a mountain to find a stone inscription",
-      "Speak the password 'UNDER ME' to a giant"
+      "Journey north to the ruined city of the ancient giants",
+      "Obey the words 'UNDER ME' carved on a stone",
+      "Wait for a stranger to speak in Aslan's name"
     ],
     "answerIndex": 0,
-    "hint": "Eustace later realizes the aged King Caspian boarding the ship was that friend—whom he missed!",
-    "explanation": "Aslan's first sign is that as soon as Eustace sets foot in Narnia he will meet an old and dear friend and must greet him at once.",
+    "hint": "Think of what happens right at the beginning when Eustace lands in Narnia—before any northward journey begins.",
+    "explanation": "Aslan's first sign is that as soon as Eustace sets foot in Narnia, he will meet an old and dear friend and must greet that friend at once.",
+    "difficulty": 1
+  },
+  {
+    "id": "lit-08",
+    "subject": "Literature",
+    "topic": "Aslan's Four Signs",
+    "skill": "Aslan's Four Signs",
+    "prompt": "In 'The Silver Chair,' which direction must Jill and Eustace travel for Aslan's SECOND sign, and where must they go?",
+    "choices": [
+      "Out of Narnia to the north, till they come to the ruined city of the ancient giants",
+      "Out of Narnia to the east, till they reach the Utter East",
+      "South to Archenland, till they find a hidden castle tower",
+      "West across the sea, till they meet King Caspian's ship"
+    ],
+    "answerIndex": 0,
+    "hint": "Recall the exact compass direction and the massive ancient ruins.",
+    "explanation": "Aslan's second sign commands them to journey out of Narnia to the north until they reach the ruined city of the ancient giants.",
     "difficulty": 1
   },
   {
     "id": "lit-09",
     "subject": "Literature",
     "topic": "Aslan's Four Signs",
-    "prompt": "According to Aslan's FOURTH sign, how will Jill and Eustace recognize the lost prince?",
+    "skill": "Aslan's Four Signs",
+    "prompt": "What does Aslan's THIRD sign command them to do inside the ruined city of the ancient giants?",
     "choices": [
-      "He will be the first person they meet who asks them to do something in Aslan's name",
-      "He will be wearing a silver crown with four rubies",
-      "He will carry a map drawn by King Caspian",
-      "He will challenge them to a duel with wooden swords"
+      "Find writing on a stone and do what the writing tells them ('UNDER ME')",
+      "Carve their own names onto a silver chair",
+      "Greet an old friend waiting beside a green fire",
+      "Sail back south before winter arrives"
     ],
     "answerIndex": 0,
-    "hint": "Think of the exact sacred phrase the prince speaks while bound to the silver chair.",
-    "explanation": "Aslan's fourth sign is that the lost prince will be the first person they meet in their travels who asks them to do something in Aslan's name.",
+    "hint": "Two giant stone words appear right beneath their feet when viewed from above.",
+    "explanation": "Aslan's third sign instructs them to find writing on a stone in the ruined city and obey what it tells them ('UNDER ME').",
     "difficulty": 2
   },
   {
-    "id": "lit-23",
+    "id": "lit-10",
     "subject": "Literature",
-    "topic": "Carry On, Mr. Bowditch",
-    "prompt": "What virtue does young Nat show when he keeps teaching himself navigation in Carry On, Mr. Bowditch?",
+    "topic": "Aslan's Four Signs",
+    "skill": "Aslan's Four Signs",
+    "prompt": "According to Aslan's FOURTH sign, how will they know for sure who the lost prince is?",
     "choices": [
-      "Perseverance",
-      "Forgiveness",
-      "Hospitality",
-      "Patience with a younger student"
+      "He will be the first person they meet in their travels who asks them to do something in Aslan's name",
+      "He will be wearing the golden crown of Cair Paravel on a white horse",
+      "He will hand them a map pointing north to the giant city",
+      "He will challenge Puddleglum to prove Narnia is real"
     ],
     "answerIndex": 0,
-    "hint": "Think about what it takes to keep learning a hard subject on your own.",
-    "explanation": "Nat shows perseverance by continuing to learn even when his circumstances make studying difficult.",
-    "difficulty": 1,
-    "skill": "Book characters & virtues"
+    "hint": "Listen for the exact phrase spoken while bound: 'in the name of Aslan.'",
+    "explanation": "Aslan's fourth sign is that the lost prince will be the first person they meet who asks them to do something in Aslan's name.",
+    "difficulty": 2
   },
   {
     "id": "lit-11",
     "subject": "Literature",
-    "topic": "Much Ado About Nothing",
-    "prompt": "In Shakespeare's 'Much Ado About Nothing,' how does Don John deceive Claudio and harm Hero, and what lesson does it teach?",
+    "topic": "Aslan's Four Signs Order",
+    "skill": "Aslan's Four Signs",
+    "prompt": "Put Aslan's Four Signs in exact sequence: Which sign happens RIGHT BEFORE finding the writing on a stone ('UNDER ME')?",
     "choices": [
-      "Don John uses a false report and staged appearance, warning us of the danger of acting on appearances without testing a claim",
-      "Don John steals Claudio's armor before battle, teaching soldiers to guard their weapons",
-      "Don John writes a false love poem to Beatrice, teaching poets to use regular meter",
-      "Don John sails away with Prince Caspian, teaching sailors to obey the king"
+      "Journeying out of Narnia to the north to the ruined city of the ancient giants (Sign 2)",
+      "Meeting the lost prince who speaks in Aslan's name (Sign 4)",
+      "Eustace greeting an old and dear friend at once upon entering Narnia (Sign 1)",
+      "Puddleglum stamping out the enchanted fire underground"
     ],
     "answerIndex": 0,
-    "hint": "Claudio believed what looked true at Hero's window without checking whether Don John's accusation was honest.",
-    "explanation": "Don John's false report deceives Claudio and harms Hero, illustrating the danger of acting on appearances without testing a claim.",
+    "hint": "Count 1 -> 2 -> 3 -> 4! You have to arrive at the ruined city before you can read the stone inside it.",
+    "explanation": "Sign 2 (traveling north to the ruined city of the ancient giants) comes directly before Sign 3 (reading and obeying the stone writing 'UNDER ME').",
     "difficulty": 2
   },
   {
     "id": "lit-12",
     "subject": "Literature",
-    "topic": "Poetry Terms",
-    "prompt": "How is a stanza in poetry similar to a paragraph in prose?",
+    "topic": "Carry On, Mr. Bowditch",
+    "skill": "Virtues & characters",
+    "prompt": "How does Nat Bowditch demonstrate perseverance, diligence, and generosity in 'Carry On, Mr. Bowditch'?",
     "choices": [
-      "A stanza groups related lines of a poem together, just as a paragraph groups related sentences in prose",
-      "A stanza always contains exactly one word, just like a title",
-      "A stanza removes all rhythm and line breaks from a poem",
-      "A stanza is used only at the end of plays by Shakespeare"
+      "He teaches himself navigation and patiently teaches his crew so everyone on board can learn",
+      "He keeps all his navigation secrets locked in a trunk so sailors depend only on him",
+      "He refuses to study books unless a royal professor tutors him",
+      "He leaves his ship early in order to chase personal treasure"
     ],
     "answerIndex": 0,
-    "hint": "Look for white space separating blocks of lines in a poem.",
-    "explanation": "A stanza is a grouped set of lines in a poem that organizes ideas much like a paragraph organizes sentences in prose.",
-    "difficulty": 1,
-    "skill": "Poetry"
+    "hint": "Think of both how hard Nat worked on his own AND how freely he shared what he knew with ordinary sailors.",
+    "explanation": "Nat Bowditch shows perseverance, diligence, and generosity by teaching himself navigation and patiently teaching his entire crew.",
+    "difficulty": 1
   },
   {
     "id": "lit-13",
     "subject": "Literature",
-    "topic": "Poetry Terms",
-    "prompt": "What is the difference between meter, rhyme, and rhyme scheme in poetry?",
+    "topic": "Comparing Literary Virtues",
+    "skill": "Virtues & characters",
+    "prompt": "Compare Widge ('The Shakespeare Stealer') and Karl ('Spy for the Night Riders'). Which virtue do BOTH young heroes prove under pressure?",
     "choices": [
-      "Meter is the beat of stressed and unstressed syllables; rhyme is matching end sounds; rhyme scheme is the pattern like AABB or ABAB",
-      "Meter is the number of chapters; rhyme is the plot; rhyme scheme is the cover illustration",
-      "Meter is the five senses; rhyme is prose dialogue; rhyme scheme is spatial order",
-      "Meter and rhyme mean the exact same thing, while rhyme scheme means no lines rhyme"
+      "Courage—choosing truth and faithfulness to trusted friends despite real danger",
+      "Selfishness—writing angry diary entries until Aslan corrects them",
+      "Recklessness—acting on false appearances without checking the facts",
+      "Laziness—letting other people do all the difficult work"
     ],
     "answerIndex": 0,
-    "hint": "Tap out the rhythm with your hand for one term, listen to matching ending sounds for the second, and label letters A and B for the third.",
-    "explanation": "Meter is the rhythmic beat of stressed and unstressed syllables, rhyme is matching end sounds, and rhyme scheme is the letter pattern (such as AABB or ABAB).",
-    "difficulty": 2,
-    "skill": "Poetry"
+    "hint": "Check the virtues listed for both Widge and Karl in your study guide.",
+    "explanation": "Both Widge and Karl demonstrate courage—Widge through loyalty and honesty, and Karl through discernment and trustworthiness.",
+    "difficulty": 3
   },
   {
     "id": "lit-14",
     "subject": "Literature",
-    "topic": "Poetry Terms",
-    "prompt": "In “A Psalm of Life,” the lines are grouped in sets of four. What is a four-line stanza called?",
+    "topic": "Comparing Narnia Heroes",
+    "skill": "Virtues & characters",
+    "prompt": "How do King Caspian's choice at the end of 'The Dawn Treader' and Puddleglum's stand in 'The Silver Chair' teach a connected lesson?",
     "choices": [
-      "A quatrain",
-      "A prose block",
-      "A bolus",
-      "A spatial order"
+      "Both put faithful duty and obedience above comfort or personal preference",
+      "Both show that escaping to England is always wiser than serving Narnia",
+      "Both ignore Aslan's instructions so they can have an easier adventure",
+      "Both rely on false reports from Don John to defeat enemies"
     ],
     "answerIndex": 0,
-    "hint": "Notice the root 'quat-' meaning four (like quarter).",
-    "explanation": "A quatrain is a four-line stanza. Look for groups of four lines in “A Psalm of Life.”",
-    "difficulty": 1,
-    "skill": "Poetry"
-  },
-  {
-    "id": "lit-16",
-    "subject": "Literature",
-    "topic": "Poetry vs. Prose",
-    "prompt": "What distinguishes poetry from prose?",
-    "choices": [
-      "Poetry uses verse with deliberate rhythm and line breaks, while prose uses ordinary sentences and paragraphs",
-      "Poetry must always tell a true science lab story, while prose is only for fairy tales",
-      "Poetry never uses imagery, while prose never uses punctuation",
-      "Poetry is always longer than prose and has no stanzas"
-    ],
-    "answerIndex": 0,
-    "hint": "Think about how a Longfellow poem looks and sounds on the page compared to a chapter in a novel.",
-    "explanation": "Poetry is written in verse with intentional rhythm and line breaks, whereas prose uses ordinary sentences and paragraphs.",
-    "difficulty": 1,
-    "skill": "Poetry"
-  },
-  {
-    "id": "lit-17",
-    "subject": "Literature",
-    "topic": "Descriptive Writing",
-    "prompt": "How does a writer create strong 'imagery' in descriptive writing?",
-    "choices": [
-      "By appealing to the five senses—sight, sound, smell, taste, and touch—to build a vivid mood",
-      "By listing only bare dates and dictionary definitions",
-      "By avoiding adjectives and verbs completely",
-      "By drawing pictures in the margins instead of using words"
-    ],
-    "answerIndex": 0,
-    "hint": "Great descriptions help the reader see, hear, smell, taste, and feel the scene.",
-    "explanation": "Imagery uses sensory details across the five senses (sight, sound, smell, taste, and touch) to create a specific mood.",
-    "difficulty": 1,
-    "skill": "Descriptive writing"
-  },
-  {
-    "id": "lit-18",
-    "subject": "Literature",
-    "topic": "Descriptive Writing",
-    "prompt": "What is 'spatial order' in descriptive writing?",
-    "choices": [
-      "Organizing details logically by location (such as floor-to-ceiling or end-to-end) so the reader builds a mental map",
-      "Listing events strictly in alphabetical order by the first letter of each sentence",
-      "Repeating the exact same rhyme scheme in every paragraph",
-      "Jumping randomly between five different cities without transitions"
-    ],
-    "answerIndex": 0,
-    "hint": "Think of the word 'space'—guiding your reader's eyes smoothly across a room or landscape.",
-    "explanation": "Spatial order organizes a description logically by physical space (like floor-to-ceiling or left-to-right) so the reader forms a clear mental map.",
-    "difficulty": 2,
-    "skill": "Descriptive writing"
-  },
-  {
-    "id": "lit-19",
-    "subject": "Literature",
-    "topic": "Writing Process",
-    "prompt": "How does REVISING differ from EDITING when polishing a piece of writing?",
-    "choices": [
-      "Revising improves ideas, organization, and word choice; editing fixes spelling, grammar, and punctuation",
-      "Revising fixes commas and spelling; editing changes the font color only",
-      "Revising happens only after publishing; editing happens before brainstorming",
-      "Revising and editing are identical words for erasing a draft"
-    ],
-    "answerIndex": 0,
-    "hint": "Think big-picture craft (making the story clearer and stronger) versus mechanics (fixing typos and punctuation).",
-    "explanation": "Revising improves big-picture ideas, organization, and word choice, while editing corrects mechanics like spelling, grammar, and punctuation.",
-    "difficulty": 1,
-    "skill": "Descriptive writing"
-  },
-  {
-    "id": "lit-20",
-    "subject": "Literature",
-    "topic": "Aslan's Four Signs",
-    "prompt": "Where does Aslan's second sign tell Jill to go?",
-    "choices": [
-      "North to the ruined city of the ancient giants",
-      "South to Cair Paravel",
-      "East to the end of the world",
-      "West to the lamppost"
-    ],
-    "answerIndex": 0,
-    "hint": "Think about the direction Jill takes when she leaves Narnia.",
-    "explanation": "The second sign sends Jill north out of Narnia until she reaches the ruined city of the ancient giants.",
-    "difficulty": 1
-  },
-  {
-    "id": "lit-21",
-    "subject": "Literature",
-    "topic": "Aslan's Four Signs",
-    "prompt": "In Aslan's third sign, what should Jill do when she finds writing on a stone?",
-    "choices": [
-      "Do what the writing tells her",
-      "Copy it and take it back to the king",
-      "Wait for a giant to read it aloud",
-      "Look for a second message on a tree"
-    ],
-    "answerIndex": 0,
-    "hint": "This sign gives Jill an instruction to follow.",
-    "explanation": "Jill is to do what the writing on the stone says. The words the travelers find are “UNDER ME.”",
-    "difficulty": 1
-  },
-  {
-    "id": "lit-22",
-    "subject": "Literature",
-    "topic": "Poetry Terms",
-    "prompt": "What is a couplet?",
-    "choices": [
-      "A pair of lines in a poem",
-      "A four-line stanza",
-      "A repeated line at the end of a song",
-      "The rhythm of a poem"
-    ],
-    "answerIndex": 0,
-    "hint": "Think of the word “couple.”",
-    "explanation": "A couplet is two lines of poetry paired together. The lines often rhyme.",
-    "difficulty": 1,
-    "skill": "Poetry"
+    "hint": "Caspian chose his duty as king over sailing on; Puddleglum stayed faithful to Aslan even when tempted by comfort and enchantment.",
+    "explanation": "Both Caspian and Puddleglum choose faithful duty and steadfast obedience to Aslan above personal desire or comfort.",
+    "difficulty": 3
   }
 ]

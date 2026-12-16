@@ -18,23 +18,22 @@ Object.defineProperty(globalThis, 'window', {
   },
 });
 const { useGameStore } = await vite.ssrLoadModule('/src/store/useGameStore.js');
-const { ALL_QUESTIONS, FINALS_QUESTIONS, LATIN_OPTIONAL_FOCUS, getQuestionById, pickNextQuestion } = bank;
+const { ALL_QUESTIONS, FINALS_QUESTIONS, SUBJECTS, getQuestionById, pickNextQuestion, buildMasteryExamDeck } = bank;
 const { recordStudyAttempt, restoreStudyProgress, skillKey, summarizeSkills } = progress;
-const example = getQuestionById('sci-24');
+const example = getQuestionById('his-11');
 const empty = { studyTurn: 0, questionStats: {}, missedQueue: [] };
 
-test('bank contains complete, unique, non-math cards and keeps Lesson 12 optional', () => {
+test('Humanities bank contains complete, unique, non-math cards across all 5 Humanities pillars', () => {
+  assert.deepEqual(SUBJECTS, ['History', 'Geography', 'Literature', 'Poetry & Writing', 'Bible']);
   assert.equal(new Set(ALL_QUESTIONS.map((q) => q.id)).size, ALL_QUESTIONS.length);
   for (const q of ALL_QUESTIONS) {
-    assert.ok(bank.SUBJECTS.includes(q.subject), q.id);
+    assert.ok(SUBJECTS.includes(q.subject), q.id);
     assert.ok(q.prompt && q.hint && q.explanation && q.choices[q.answerIndex], q.id);
     assert.equal(new Set(q.choices).size, 4, q.id);
   }
-  assert.equal(getQuestionById('lit-15'), null);
-  assert.equal(getQuestionById('gl-12'), null);
-  assert.equal(FINALS_QUESTIONS.length, 119);
-  assert.equal(bank.questionPool({ focusSubject: 'Latin', focusSkill: LATIN_OPTIONAL_FOCUS }).length, 3);
-  assert.ok(bank.questionPool({ focusSubject: 'Latin' }).every((q) => !q.optional));
+  assert.equal(getQuestionById('sci-01'), null);
+  assert.equal(getQuestionById('gl-01'), null);
+  assert.equal(FINALS_QUESTIONS.length, 78);
 });
 
 test('a miss stays queued until two spaced independent successes', () => {
@@ -54,7 +53,7 @@ test('a miss stays queued until two spaced independent successes', () => {
 test('an overdue miss crosses zones and matches, while subject drills and flags are respected', () => {
   const opts = { zoneId: 'backline', studyTurn: 41, missedQueue: [{ id: example.id, dueAt: 39, reason: 'miss' }] };
   assert.equal(pickNextQuestion(opts).id, example.id);
-  assert.equal(pickNextQuestion({ ...opts, focusSubject: 'Latin' }).subject, 'Latin');
+  assert.equal(pickNextQuestion({ ...opts, focusSubject: 'Bible' }).subject, 'Bible');
   assert.notEqual(pickNextQuestion({ ...opts, askedThisMatch: [example.id] }).id, example.id);
   assert.notEqual(pickNextQuestion({ ...opts, flaggedIds: [example.id] }).id, example.id);
   assert.equal(pickNextQuestion(opts).isSpacedReview, true);
@@ -74,9 +73,9 @@ test('one slow correct answer stays quiet and repeated slow correct answers earn
   assert.equal(summarizeSkills([example], quick.questionStats, [], [])[0].priority, 0);
 });
 
-test('older saves keep valid misses and remove results for retired questions', () => {
+test('older saves keep valid Humanities misses and remove retired/non-Humanities items', () => {
   const restored = restoreStudyProgress({
-    questionStats: { 'gl-12': { attempts: 2 }, [example.id]: { attempts: 1 } },
+    questionStats: { 'sci-01': { attempts: 2 }, [example.id]: { attempts: 1 } },
     missedQueue: [{ id: 'lit-15', dueTurn: 12 }, { id: example.id, clearedCount: 1, dueTurn: 12 }],
     missedLog: [{ id: 'lit-15' }],
   }, ALL_QUESTIONS);
@@ -86,10 +85,46 @@ test('older saves keep valid misses and remove results for retired questions', (
   assert.deepEqual(restored.missedQueue, [{ id: example.id, dueAt: 0, clearedCount: 0, reason: 'miss' }]);
 });
 
+test('Humanities Mastery Exam builds 15 balanced questions and awards 100 XP at 80% and 500 XP at 100%', () => {
+  const deck = buildMasteryExamDeck();
+  assert.equal(deck.length, 15);
+  for (const subj of SUBJECTS) {
+    assert.equal(deck.filter((q) => q.subject === subj).length, 3);
+  }
+
+  const state = () => useGameStore.getState();
+
+  // Test 80% (12/15) -> +100 XP
+  state().resetProgress();
+  state().startMasteryExam();
+  for (let i = 0; i < 15; i += 1) {
+    const q = state().match.currentQuestion;
+    const wrong = q.choices.findIndex((_, idx) => idx !== q.answerIndex);
+    state().answerCurrentQuestion(i < 12 ? q.answerIndex : wrong);
+    state().advanceMatchStep();
+  }
+  assert.equal(state().match.phase, 'fulltime');
+  assert.equal(state().match.xpAwarded, 100);
+  assert.equal(state().xp, 100);
+  assert.equal(state().bestMasteryPct, 80);
+
+  // Test 100% (15/15) -> +500 XP
+  state().startMasteryExam();
+  for (let i = 0; i < 15; i += 1) {
+    const q = state().match.currentQuestion;
+    state().answerCurrentQuestion(q.answerIndex);
+    state().advanceMatchStep();
+  }
+  assert.equal(state().match.phase, 'fulltime');
+  assert.equal(state().match.xpAwarded, 500);
+  assert.equal(state().xp, 600);
+  assert.equal(state().bestMasteryPct, 100);
+});
+
 test('match actions record only the first attempt and persist help and flags', () => {
   const state = () => useGameStore.getState();
   state().resetProgress();
-  state().startMatch('local_derby', 'Science');
+  state().startMatch('local_derby', 'History');
   const q = state().match.currentQuestion;
   state().setQuestionClockRunning(true);
   assert.notEqual(state().match.clockStartedAt, null);

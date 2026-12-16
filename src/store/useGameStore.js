@@ -3,12 +3,13 @@ import { persist } from 'zustand/middleware';
 import {
   ALL_QUESTIONS,
   FINALS_QUESTIONS,
-  LATIN_OPTIONAL_FOCUS,
   SUBJECTS,
   ZONE_CONFIG,
+  buildMasteryExamDeck,
   pickNextQuestion,
   questionPool,
 } from '../data/questionBank';
+import { recordStudyAttempt, restoreStudyProgress } from '../data/studyProgress';
 import {
   BALL_TRAILS,
   BOOT_TIERS,
@@ -20,16 +21,21 @@ import {
   TOURNAMENTS,
 } from '../data/catalog';
 import { soundManager } from '../engine/SoundManager';
-import { recordStudyAttempt, restoreStudyProgress } from '../data/studyProgress';
 
 const INITIAL_MATCH = {
   active: false,
+  isMasteryExam: false,
+  examDeck: [],
+  examBreakdown: {},
+  examMissedItems: [],
+  xpAwarded: 0,
+  masteryTier: null,
   tournamentId: 'local_derby',
   focusSubject: null,
   focusSkill: null,
   half: 1,
   turn: 0,
-  questionsPerHalf: 6,
+  questionsPerHalf: 5,
   homeScore: 0,
   awayScore: 0,
   momentum: 25,
@@ -52,9 +58,24 @@ const INITIAL_MATCH = {
   attemptCount: 0,
 };
 
+function readLegacyExamXp() {
+  if (typeof window === 'undefined' || !window.localStorage) return 0;
+  try {
+    const raw = window.localStorage.getItem('ffc-exam-20261216');
+    if (!raw) return 0;
+    const parsed = JSON.parse(raw);
+    return Number.isFinite(parsed?.xp) ? parsed.xp : 0;
+  } catch {
+    return 0;
+  }
+}
+
 function pickMatchQuestion(state, { zoneId, focusSubject, focusSkill, askedThisMatch }) {
   return pickNextQuestion({
-    zoneId, focusSubject, focusSkill, askedThisMatch,
+    zoneId,
+    focusSubject,
+    focusSkill,
+    askedThisMatch,
     missedQueue: state.missedQueue,
     questionStats: state.questionStats,
     flaggedIds: state.flaggedIds,
@@ -81,6 +102,14 @@ function getSystemReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+export function computeXpRank(xp = 0) {
+  if (xp >= 1500) return { level: 5, title: 'Humanities Legend', nextAt: null };
+  if (xp >= 800) return { level: 4, title: 'Champions Captain', nextAt: 1500 };
+  if (xp >= 400) return { level: 3, title: 'First Team Ace', nextAt: 800 };
+  if (xp >= 100) return { level: 2, title: 'Varsity Striker', nextAt: 400 };
+  return { level: 1, title: 'Academy Scholar', nextAt: 100 };
+}
+
 export function computeSubjectMastery(questionStats) {
   const bySubject = {};
   SUBJECTS.forEach((subj) => {
@@ -98,12 +127,11 @@ export function computeSubjectMastery(questionStats) {
     });
     const accuracy = attempts > 0 ? Math.round((correct / attempts) * 100) : 0;
     const coverage = subjQuestions.length > 0 ? mastered / subjQuestions.length : 0;
-    // Stars 1-5 based on accuracy + coverage
     let stars = 0;
     if (attempts > 0) {
-      if (accuracy >= 90 && coverage >= 0.65) stars = 5;
-      else if (accuracy >= 80 && coverage >= 0.4) stars = 4;
-      else if (accuracy >= 70 && coverage >= 0.2) stars = 3;
+      if (accuracy >= 90 && coverage >= 0.55) stars = 5;
+      else if (accuracy >= 80 && coverage >= 0.35) stars = 4;
+      else if (accuracy >= 70 && coverage >= 0.15) stars = 3;
       else if (accuracy >= 55) stars = 2;
       else stars = 1;
     }
@@ -120,16 +148,17 @@ export function computeSubjectMastery(questionStats) {
   return bySubject;
 }
 
-export function computeClubOvr({ unlockedSquad, bootLevel, questionStats }) {
+export function computeClubOvr({ unlockedSquad, bootLevel, questionStats, xp = 0 }) {
   const squadBoost = unlockedSquad.reduce((sum, id) => {
     const card = SQUAD_CARDS.find((c) => c.id === id);
     return sum + (card ? card.ovrBoost : 0);
   }, 0);
   const bootBoost = BOOT_TIERS[bootLevel]?.ovrBoost || 0;
   const mastery = computeSubjectMastery(questionStats);
-  const totalStars = Object.values(mastery).reduce((s, m) => s + m.stars, 0); // max 35
-  const starBoost = Math.floor(totalStars / 4); // up to +8
-  const raw = 70 + Math.min(15, Math.round(squadBoost * 0.65)) + bootBoost + starBoost;
+  const totalStars = Object.values(mastery).reduce((s, m) => s + m.stars, 0); // max 25
+  const starBoost = Math.floor(totalStars / 3); // up to +8
+  const xpBoost = Math.min(4, Math.floor(xp / 250));
+  const raw = 70 + Math.min(13, Math.round(squadBoost * 0.6)) + bootBoost + starBoost + xpBoost;
   return Math.min(99, Math.max(70, raw));
 }
 
@@ -144,9 +173,12 @@ export const useGameStore = create(
       ballMode: 'idle', // 'idle' | 'pass' | 'power_shot' | 'goal' | 'save'
       goalEventId: 0,
       crossbarEventId: 0,
-      activeMinigame: null, // { id, source: 'training' | 'halftime' | 'power_shot' }
+      activeMinigame: null,
 
       // Persistent Progression
+      xp: readLegacyExamXp(),
+      bestMasteryPct: 0,
+      masteryExamHistory: [],
       coins: 180,
       bootLevel: 0,
       unlockedSquad: ['sq_ryder_10'],
@@ -169,7 +201,7 @@ export const useGameStore = create(
       studyTurn: 0,
       flaggedIds: [],
       missedQueue: [],
-      missedLog: [], // [{ id, subject, topic, prompt, wrongAnswer, correctAnswer, explanation, timestamp }]
+      missedLog: [],
       matchHistory: [],
 
       // Active Match
@@ -216,6 +248,46 @@ export const useGameStore = create(
 
       setReducedMotion: (val) => set({ reducedMotion: val }),
 
+      // Start Official 15-Question Humanities Mastery Exam
+      startMasteryExam: () => {
+        const state = get();
+        const deck = buildMasteryExamDeck(state.questionStats, state.missedQueue, state.flaggedIds);
+        if (!deck.length) return;
+        const firstQ = deck[0];
+        const initialBreakdown = {};
+        SUBJECTS.forEach((s) => {
+          initialBreakdown[s] = { correct: 0, total: 0 };
+        });
+
+        soundManager.playWhistle(true);
+        soundManager.playCrowdSwell(1.1);
+
+        set({
+          screen: 'match',
+          cameraState: 'sideline',
+          ballPos: [0, 0.32, 0],
+          ballTarget: [0, 0.32, 0],
+          ballMode: 'idle',
+          activeMinigame: null,
+          match: {
+            ...INITIAL_MATCH,
+            active: true,
+            isMasteryExam: true,
+            examDeck: deck,
+            examBreakdown: initialBreakdown,
+            examMissedItems: [],
+            tournamentId: 'world_championship',
+            focusSubject: null,
+            focusSkill: null,
+            half: 1,
+            turn: 0,
+            questionsPerHalf: deck.length,
+            zoneId: 'mastery_exam',
+            ...showQuestion(firstQ, []),
+          },
+        });
+      },
+
       // Start Match
       startMatch: (tournamentId = 'local_derby', focusSubject = null, focusSkill = null) => {
         const tournament = TOURNAMENTS.find((t) => t.id === tournamentId) || TOURNAMENTS[0];
@@ -237,6 +309,7 @@ export const useGameStore = create(
           match: {
             ...INITIAL_MATCH,
             active: true,
+            isMasteryExam: false,
             tournamentId: tournament.id,
             focusSubject,
             focusSkill,
@@ -264,10 +337,9 @@ export const useGameStore = create(
       flagCurrentQuestion: () => {
         const state = get();
         const m = state.match;
-        if (state.screen !== 'match' || m.phase !== 'question' || !m.currentQuestion) return;
+        if (state.screen !== 'match' || m.isMasteryExam || m.phase !== 'question' || !m.currentQuestion) return;
         const flaggedIds = [...state.flaggedIds, m.currentQuestion.id];
-        const scope = m.currentQuestion.optional ? LATIN_OPTIONAL_FOCUS : null;
-        if (!questionPool({ focusSubject: m.currentQuestion.subject, focusSkill: scope, flaggedIds }).length) return;
+        if (!questionPool({ focusSubject: m.currentQuestion.subject, flaggedIds }).length) return;
         const nextQ = pickMatchQuestion({ ...state, flaggedIds }, m);
         if (!nextQ) return;
         set({
@@ -286,34 +358,58 @@ export const useGameStore = create(
         const state = get();
         const m = state.match;
         const q = m.currentQuestion;
-        if (state.screen !== 'match' || !q || (m.phase !== 'question' && m.phase !== 'recovery')
-          || !Number.isInteger(choiceIndex) || !q.choices[choiceIndex] || m.eliminatedChoices.includes(choiceIndex)) return;
+        if (
+          state.screen !== 'match' ||
+          !q ||
+          (m.phase !== 'question' && m.phase !== 'recovery') ||
+          !Number.isInteger(choiceIndex) ||
+          !q.choices[choiceIndex] ||
+          m.eliminatedChoices.includes(choiceIndex)
+        ) {
+          return;
+        }
 
         const isCorrect = choiceIndex === q.answerIndex;
         const isRecovery = m.phase === 'recovery';
-        const assisted = m.usedHelp || superSub || isRecovery;
+        const assisted = !m.isMasteryExam && (m.usedHelp || superSub || isRecovery);
         const finishedClock = { elapsedMs: m.elapsedMs, clockStartedAt: null, usedHelp: assisted };
         const studyUpdate = {};
-        globalThis.recordFamilyAnswer?.(q.subject, (q.topic ? q.topic+' · ': '')+q.prompt,isCorrect, assisted,isRecovery, m.clockStartedAt===null?null:m.elapsedMs+performance.now()-m.clockStartedAt);
+
+        const liveElapsed =
+          m.clockStartedAt === null ? null : m.elapsedMs + performance.now() - m.clockStartedAt;
+        globalThis.recordFamilyAnswer?.(
+          q.subject,
+          (m.isMasteryExam ? 'Mastery · ' : '') + (q.topic ? `${q.topic} · ` : '') + q.prompt,
+          isCorrect,
+          assisted,
+          isRecovery,
+          liveElapsed
+        );
+
         if (!isRecovery) {
-          const elapsedMs = m.clockStartedAt === null
-            ? null : m.elapsedMs + performance.now() - m.clockStartedAt;
-          const { ms, ...progress } = recordStudyAttempt(state, q, { isCorrect, assisted, elapsedMs });
+          const { ms, ...progress } = recordStudyAttempt(state, q, {
+            isCorrect,
+            assisted,
+            elapsedMs: liveElapsed,
+          });
           Object.assign(studyUpdate, progress);
           finishedClock.elapsedMs = ms ?? 0;
 
           if (!isCorrect) {
-            studyUpdate.missedLog = [{
-              id: q.id,
-              subject: q.subject,
-              topic: q.topic,
-              prompt: q.prompt,
-              wrongAnswer: q.choices[choiceIndex],
-              correctAnswer: q.choices[q.answerIndex],
-              explanation: q.explanation,
-              elapsedMs: ms,
-              timestamp: Date.now(),
-            }, ...state.missedLog.filter((entry) => entry.id !== q.id)].slice(0, 60);
+            studyUpdate.missedLog = [
+              {
+                id: q.id,
+                subject: q.subject,
+                topic: q.topic,
+                prompt: q.prompt,
+                wrongAnswer: q.choices[choiceIndex],
+                correctAnswer: q.choices[q.answerIndex],
+                explanation: q.explanation,
+                elapsedMs: ms,
+                timestamp: Date.now(),
+              },
+              ...state.missedLog.filter((entry) => entry.id !== q.id),
+            ].slice(0, 60);
           }
         }
 
@@ -322,6 +418,93 @@ export const useGameStore = create(
           attemptCount: m.attemptCount + Number(!isRecovery && (!assisted || !isCorrect)),
         };
 
+        // DEDICATED HUMANITIES MASTERY EXAM BRANCH
+        if (m.isMasteryExam) {
+          const prevSubj = m.examBreakdown[q.subject] || { correct: 0, total: 0 };
+          const nextBreakdown = {
+            ...m.examBreakdown,
+            [q.subject]: {
+              correct: prevSubj.correct + (isCorrect ? 1 : 0),
+              total: prevSubj.total + 1,
+            },
+          };
+          const nextExamMissed = isCorrect
+            ? m.examMissedItems
+            : [
+                ...m.examMissedItems,
+                {
+                  id: q.id,
+                  subject: q.subject,
+                  topic: q.topic,
+                  prompt: q.prompt,
+                  wrongAnswer: q.choices[choiceIndex],
+                  correctAnswer: q.choices[q.answerIndex],
+                  explanation: q.explanation,
+                },
+              ];
+
+          const newStreak = isCorrect ? m.streak + 1 : 0;
+          const newMomentum = isCorrect
+            ? Math.min(100, m.momentum + 15)
+            : Math.max(10, m.momentum - 15);
+
+          if (isCorrect) {
+            soundManager.playKick(1.1);
+            soundManager.playStreakChime(newStreak);
+            const scoredGoal = newStreak >= 3 && newStreak % 3 === 0;
+            if (scoredGoal) setTimeout(() => soundManager.playGoalFanfare(), 350);
+
+            set({
+              coins: state.coins + 15,
+              ...studyUpdate,
+              cameraState: scoredGoal ? 'bullet_time' : 'whip_pan',
+              ballPos: scoredGoal ? [0, 0.32, -12] : state.ballTarget,
+              ballTarget: scoredGoal
+                ? [2.1, 1.85, -24.8]
+                : [(Math.random() - 0.5) * 10, 0.32, -10 + (m.turn % 3) * -3],
+              ballMode: scoredGoal ? 'power_shot' : 'pass',
+              goalEventId: scoredGoal ? state.goalEventId + 1 : state.goalEventId,
+              match: {
+                ...m,
+                phase: 'feedback',
+                selectedChoice: choiceIndex,
+                lastWasCorrect: true,
+                streak: newStreak,
+                momentum: newMomentum,
+                homeScore: m.homeScore + (scoredGoal ? 1 : 0),
+                coinsEarned: m.coinsEarned + 15,
+                ...finishedClock,
+                ...matchAccuracy,
+                examBreakdown: nextBreakdown,
+                examMissedItems: nextExamMissed,
+              },
+            });
+          } else {
+            soundManager.playWrongTackle();
+            set({
+              ...studyUpdate,
+              cameraState: 'sideline',
+              ballTarget: [(Math.random() - 0.5) * 8, 0.32, 12],
+              ballMode: 'pass',
+              match: {
+                ...m,
+                phase: 'feedback',
+                selectedChoice: choiceIndex,
+                lastWasCorrect: false,
+                streak: 0,
+                momentum: newMomentum,
+                awayScore: m.awayScore + 1,
+                ...finishedClock,
+                ...matchAccuracy,
+                examBreakdown: nextBreakdown,
+                examMissedItems: nextExamMissed,
+              },
+            });
+          }
+          return;
+        }
+
+        // REGULAR FIXTURE BRANCH
         const tournament = TOURNAMENTS.find((t) => t.id === m.tournamentId) || TOURNAMENTS[0];
         const coinMult = tournament.coinMultiplier * (m.doubleCoinsActive ? 2 : 1);
 
@@ -330,7 +513,6 @@ export const useGameStore = create(
           const newMomentum = Math.min(100, m.momentum + (isRecovery ? 14 : 25));
           const earned = Math.round((isRecovery ? 12 : 18 + newStreak * 4) * coinMult);
 
-          // Advance pitch zone on clean correct answer
           let nextZone = m.zoneId;
           if (!tournament.isCupFinal && !isRecovery) {
             if (m.zoneId === 'backline') nextZone = 'midfield';
@@ -388,10 +570,8 @@ export const useGameStore = create(
             });
           }
         } else {
-          // Wrong answer!
           soundManager.playWrongTackle();
           if (!isRecovery) {
-            // Smart Recovery: trigger counter-attack + reveal hint + eliminate wrong choice
             const nextEliminated = [...m.eliminatedChoices, choiceIndex];
             const counterZ = Math.min(16, (ZONE_CONFIG[m.zoneId]?.pitchZ ?? 0) + 6);
             set({
@@ -412,7 +592,6 @@ export const useGameStore = create(
               },
             });
           } else {
-            // Missed recovery tackle -> opponent scores a counter goal or wins possession, still teaches explanation!
             const opponentScored = m.momentum <= 20;
             if (opponentScored) soundManager.playWhistle(false);
             set({
@@ -434,7 +613,6 @@ export const useGameStore = create(
         }
       },
 
-      // Execute Bullet-Time Auto Power Shot OR Launch Free Kick Minigame
       triggerBulletTimeGoal: (scored = true, bonusCoins = 45) => {
         const state = get();
         const m = state.match;
@@ -484,15 +662,79 @@ export const useGameStore = create(
         });
       },
 
-      // Advance to next question, halftime arcade break, or full time
       advanceMatchStep: () => {
         const state = get();
         const m = state.match;
-        if (state.screen !== 'match' || m.phase !== 'feedback') return;
-        const tournament = TOURNAMENTS.find((t) => t.id === m.tournamentId) || TOURNAMENTS[0];
         const nextTurn = m.turn + 1;
 
-        // Check Half 1 -> Halftime Arcade Break
+        if (m.isMasteryExam) {
+          const totalQ = m.examDeck.length || 15;
+          if (nextTurn >= totalQ) {
+            const scorePct = Math.round((m.correctCount / totalQ) * 100);
+            let xpAwarded = 25;
+            let masteryTier = 'keep_pushing';
+            let bonusCoins = 35;
+
+            if (scorePct === 100) {
+              xpAwarded = 500;
+              masteryTier = 'perfect_100';
+              bonusCoins = 160;
+              soundManager.playGoalFanfare();
+            } else if (scorePct >= 80) {
+              xpAwarded = 100;
+              masteryTier = 'mastery_80';
+              bonusCoins = 90;
+              soundManager.playGoalFanfare();
+            } else {
+              soundManager.playWhistle(true);
+            }
+
+            const examRecord = {
+              id: `exam_${Date.now()}`,
+              correctCount: m.correctCount,
+              totalQuestions: totalQ,
+              scorePct,
+              xpAwarded,
+              coinsEarned: m.coinsEarned + bonusCoins,
+              breakdown: m.examBreakdown,
+              timestamp: Date.now(),
+            };
+
+            set({
+              xp: state.xp + xpAwarded,
+              coins: state.coins + bonusCoins,
+              bestMasteryPct: Math.max(state.bestMasteryPct || 0, scorePct),
+              masteryExamHistory: [examRecord, ...(state.masteryExamHistory || [])].slice(0, 20),
+              cameraState: 'orbit',
+              ballMode: 'idle',
+              match: {
+                ...m,
+                turn: nextTurn,
+                phase: 'fulltime',
+                xpAwarded,
+                masteryTier,
+                coinsEarned: m.coinsEarned + bonusCoins,
+              },
+            });
+            return;
+          }
+
+          const nextQ = m.examDeck[nextTurn];
+          set({
+            cameraState: 'sideline',
+            ballPos: state.ballTarget,
+            ballMode: 'idle',
+            match: {
+              ...m,
+              turn: nextTurn,
+              ...showQuestion(nextQ, m.askedThisMatch),
+            },
+          });
+          return;
+        }
+
+        const tournament = TOURNAMENTS.find((t) => t.id === m.tournamentId) || TOURNAMENTS[0];
+
         if (m.half === 1 && nextTurn >= m.questionsPerHalf) {
           const games = ['free_kick', 'penalty_keeper', 'crossbar_rhythm', 'counter_blitz'];
           const chosen = games[Math.floor(Math.random() * games.length)];
@@ -513,14 +755,17 @@ export const useGameStore = create(
           return;
         }
 
-        // Check Half 2 -> Full Time
         if (m.half === 2 && nextTurn >= m.questionsPerHalf * 2) {
           soundManager.playWhistle(true);
           soundManager.playCrowdSwell(1.4);
-          const winBonus = m.homeScore > m.awayScore ? Math.round(75 * tournament.coinMultiplier) : Math.round(30 * tournament.coinMultiplier);
+          const won = m.homeScore > m.awayScore;
+          const winBonus = won
+            ? Math.round(75 * tournament.coinMultiplier)
+            : Math.round(30 * tournament.coinMultiplier);
+          const matchXp = won ? 25 : 15;
           const historyEntry = {
             id: `match_${Date.now()}`,
-            tournamentName: tournament.name,
+            tournamentName: m.focusSubject ? `${m.focusSubject} Drill` : tournament.name,
             homeScore: m.homeScore,
             awayScore: m.awayScore,
             accuracy: m.attemptCount > 0 ? Math.round((m.correctCount / m.attemptCount) * 100) : null,
@@ -528,6 +773,7 @@ export const useGameStore = create(
             timestamp: Date.now(),
           };
           set({
+            xp: state.xp + matchXp,
             coins: state.coins + winBonus,
             cameraState: 'orbit',
             ballMode: 'idle',
@@ -536,15 +782,14 @@ export const useGameStore = create(
               ...m,
               turn: nextTurn,
               phase: 'fulltime',
+              xpAwarded: matchXp,
               coinsEarned: m.coinsEarned + winBonus,
             },
           });
           return;
         }
 
-        // Otherwise load next question
         const nextQ = pickMatchQuestion(state, m);
-
         set({
           cameraState: 'sideline',
           ballPos: state.ballTarget,
@@ -583,11 +828,10 @@ export const useGameStore = create(
         });
       },
 
-      // Tactical Perks
       useVarReview: () => {
         const state = get();
         const m = state.match;
-        if (state.perks.varReview <= 0 || m.usedHelp || !m.currentQuestion || m.phase !== 'question') return;
+        if (m.isMasteryExam || state.perks.varReview <= 0 || m.usedHelp || !m.currentQuestion || m.phase !== 'question') return;
         const wrongIndices = [0, 1, 2, 3].filter(
           (i) => i !== m.currentQuestion.answerIndex && !m.eliminatedChoices.includes(i)
         );
@@ -607,7 +851,7 @@ export const useGameStore = create(
       useSuperSub: () => {
         const state = get();
         const m = state.match;
-        if (state.perks.superSub <= 0 || !m.currentQuestion || (m.phase !== 'question' && m.phase !== 'recovery')) return;
+        if (m.isMasteryExam || state.perks.superSub <= 0 || !m.currentQuestion || (m.phase !== 'question' && m.phase !== 'recovery')) return;
         soundManager.playWhistle(false);
         set({
           perks: { ...state.perks, superSub: state.perks.superSub - 1 },
@@ -618,7 +862,7 @@ export const useGameStore = create(
       useDoubleCoins: () => {
         const state = get();
         const m = state.match;
-        if (state.perks.doubleCoins <= 0 || m.doubleCoinsActive) return;
+        if (m.isMasteryExam || state.perks.doubleCoins <= 0 || m.doubleCoinsActive) return;
         soundManager.playStreakChime(4);
         set({
           perks: { ...state.perks, doubleCoins: state.perks.doubleCoins - 1 },
@@ -643,7 +887,6 @@ export const useGameStore = create(
         return true;
       },
 
-      // Standalone Training Ground minigames
       openTrainingMinigame: (minigameId) => {
         soundManager.playWhistle(false);
         set({
@@ -657,7 +900,6 @@ export const useGameStore = create(
         set((s) => ({ coins: s.coins + amount }));
       },
 
-      // Pack Opening with Tunnel Walkout
       openPack: (packId) => {
         const state = get();
         const pack = PACK_TIERS.find((p) => p.id === packId);
@@ -665,7 +907,6 @@ export const useGameStore = create(
 
         soundManager.playPackBassDrop();
 
-        // Determine reward category cleanly
         const roll = Math.random();
         let reward = null;
 
@@ -736,7 +977,6 @@ export const useGameStore = create(
             quote: 'Precision touch and extra curl on Power Shots.',
           };
         } else {
-          // Tactical Perks + Bonus Coins Bundle
           const bonusCoins = Math.round(pack.cost * 0.45);
           nextUpdates.coins += bonusCoins;
           nextUpdates.perks = {
@@ -750,7 +990,7 @@ export const useGameStore = create(
             subtitle: `+${bonusCoins} Bonus Coins & Perks`,
             rarity: 'Silver',
             accent: '#38bdf8',
-            quote: 'Ready for the toughest Cup Final questions!',
+            quote: 'Ready for the toughest Humanities Finals questions!',
           };
         }
 
@@ -773,11 +1013,13 @@ export const useGameStore = create(
         }));
       },
 
-      // Save Code Export / Import
       exportSaveJSON: () => {
         const s = get();
         const payload = {
-          version: 2,
+          version: 3,
+          xp: s.xp,
+          bestMasteryPct: s.bestMasteryPct,
+          masteryExamHistory: s.masteryExamHistory,
           coins: s.coins,
           bootLevel: s.bootLevel,
           unlockedSquad: s.unlockedSquad,
@@ -807,6 +1049,9 @@ export const useGameStore = create(
             return { ok: false, error: 'Invalid Floodlight FC save format.' };
           }
           set({
+            xp: Number.isFinite(data.xp) ? data.xp : readLegacyExamXp(),
+            bestMasteryPct: Number.isFinite(data.bestMasteryPct) ? data.bestMasteryPct : 0,
+            masteryExamHistory: Array.isArray(data.masteryExamHistory) ? data.masteryExamHistory : [],
             coins: data.coins ?? 180,
             bootLevel: data.bootLevel ?? 0,
             unlockedSquad: Array.isArray(data.unlockedSquad) ? data.unlockedSquad : ['sq_ryder_10'],
@@ -834,6 +1079,9 @@ export const useGameStore = create(
 
       resetProgress: () => {
         set({
+          xp: 0,
+          bestMasteryPct: 0,
+          masteryExamHistory: [],
           coins: 180,
           bootLevel: 0,
           unlockedSquad: ['sq_ryder_10'],
@@ -860,10 +1108,20 @@ export const useGameStore = create(
     }),
     {
       name: 'floodlight-fc-save-v1',
-      merge: (saved, current) => saved
-        ? { ...current, ...saved, ...restoreStudyProgress(saved, ALL_QUESTIONS) }
-        : current,
+      merge: (saved, current) => {
+        if (!saved) return current;
+        const legacyXp = readLegacyExamXp();
+        return {
+          ...current,
+          ...saved,
+          xp: Number.isFinite(saved.xp) ? Math.max(saved.xp, legacyXp) : legacyXp,
+          ...restoreStudyProgress(saved, ALL_QUESTIONS),
+        };
+      },
       partialize: (state) => ({
+        xp: state.xp,
+        bestMasteryPct: state.bestMasteryPct,
+        masteryExamHistory: state.masteryExamHistory,
         coins: state.coins,
         bootLevel: state.bootLevel,
         unlockedSquad: state.unlockedSquad,

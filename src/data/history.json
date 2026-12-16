@@ -3,174 +3,178 @@
     "id": "his-01",
     "subject": "History",
     "topic": "High Renaissance",
-    "prompt": "Why is Leonardo da Vinci called a 'Renaissance Man'?",
+    "skill": "High Renaissance",
+    "prompt": "Why do historians call Leonardo da Vinci a 'Renaissance Man' rather than only a famous painter?",
     "choices": [
-      "He worked across many fields including painting, anatomy, engineering, and invention, recording observations in notebooks",
-      "He was the first king to unite Europe under a single empire",
-      "He painted only church ceilings and refused to study science or nature",
-      "He sailed around the tip of Africa to reach India in 1498"
+      "He worked across painting, anatomy, engineering, and invention, preserving careful observations in his notebooks",
+      "He painted the Sistine Chapel ceiling and refused to study science or machines",
+      "He led the Protestant Reformation in Zürich while translating the Bible",
+      "He sponsored Magellan's ships to sail around the world"
     ],
     "answerIndex": 0,
-    "hint": "Think about someone skilled in both art and scientific/engineering curiosity, kept in famous notebooks.",
-    "explanation": "Leonardo da Vinci is called a Renaissance Man because he excelled across painting, anatomy, engineering, and invention while preserving careful observations in his notebooks.",
+    "hint": "Think of someone curious about many fields—art, the human body, and machines—who wrote down what he observed.",
+    "explanation": "Leonardo da Vinci is called a Renaissance Man because he worked across painting, anatomy, engineering, and invention while recording observations in his notebooks.",
     "difficulty": 1
   },
   {
     "id": "his-02",
     "subject": "History",
     "topic": "High Renaissance",
-    "prompt": "Which masterpiece did Michelangelo create on a ceiling using the fresco technique?",
+    "skill": "High Renaissance",
+    "prompt": "Which statement correctly matches BOTH Michelangelo and Raphael with their famous Renaissance works?",
     "choices": [
-      "The Sistine Chapel ceiling",
-      "The School of Athens",
-      "The Mona Lisa",
-      "The Ninety-Five Theses"
+      "Michelangelo painted the Sistine Chapel ceiling (fresco), and Raphael painted 'The School of Athens'",
+      "Michelangelo painted 'The School of Athens,' and Raphael painted the Sistine Chapel ceiling",
+      "Michelangelo wrote the Ninety-Five Theses, and Raphael carved notebooks on anatomy",
+      "Both artists sailed with Vasco da Gama to paint maps of India"
     ],
     "answerIndex": 0,
-    "hint": "This famous chapel in Rome features biblical scenes painted high overhead on wet plaster.",
-    "explanation": "Michelangelo painted the Sistine Chapel ceiling using the fresco technique.",
+    "hint": "Raphael's masterpiece honors ancient Greek thinkers like Plato and Aristotle, while Michelangelo worked high overhead on a chapel ceiling.",
+    "explanation": "Michelangelo painted the Sistine Chapel ceiling in fresco, and Raphael painted 'The School of Athens.'",
     "difficulty": 1
   },
   {
     "id": "his-03",
     "subject": "History",
     "topic": "High Renaissance",
-    "prompt": "How did Raphael's painting 'The School of Athens' reflect Renaissance ideals?",
+    "skill": "High Renaissance",
+    "prompt": "What artistic technique and cultural ideals are showcased together in Raphael's 'The School of Athens'?",
     "choices": [
-      "It used linear perspective to create depth and celebrated classical Greek and Roman thinkers",
-      "It showed medieval knights fighting sea monsters with flat, two-dimensional figures",
-      "It was drawn strictly in charcoal to teach anatomy to sailors",
-      "It banned all ancient Greek and Roman philosophy from European universities"
+      "Linear perspective creating 3D depth alongside classical Greek and Roman ideals",
+      "Abstract flat shapes rejecting all ancient Greek and Roman learning",
+      "Military battle plans from the Fall of Constantinople in 1453",
+      "Printed woodcuts showing the seven continents in order"
     ],
     "answerIndex": 0,
-    "hint": "Look at the painting's vanishing-point hallways and its gathering of ancient philosophers like Plato and Aristotle.",
-    "explanation": "Raphael painted 'The School of Athens' using linear perspective and classical Greek and Roman ideals.",
+    "hint": "Notice how the arched hallway draws your eyes toward the center and gathers classical philosophers.",
+    "explanation": "Raphael used linear perspective and celebrated classical Greek and Roman ideals in 'The School of Athens.'",
     "difficulty": 2
   },
   {
     "id": "his-04",
     "subject": "History",
     "topic": "Protestant Reformation",
-    "prompt": "What practice did Martin Luther challenge in 1517 with his Ninety-Five Theses?",
+    "skill": "Reformation",
+    "prompt": "What specific church abuse did Martin Luther challenge in 1517, and what document sparked the debate?",
     "choices": [
-      "The sale of indulgences",
-      "The use of linear perspective in paintings",
-      "The exploration of the Pacific Ocean",
-      "The translation of Latin grammars"
+      "He challenged the sale of indulgences by posting the Ninety-Five Theses",
+      "He challenged the printing press by writing 'The School of Athens'",
+      "He challenged English translations of Scripture at the debate of Valladolid",
+      "He challenged Magellan's voyage by defending overland Silk Road trade"
     ],
     "answerIndex": 0,
-    "hint": "People were paying money for certificates claimed to reduce punishment for sins.",
-    "explanation": "Luther’s Ninety-Five Theses challenged the preaching and sale of indulgences in 1517.",
-    "difficulty": 1,
-    "skill": "Reformation"
+    "hint": "People were buying certificates claimed to pay off punishment for sin, and Luther wrote 95 points against the practice.",
+    "explanation": "In 1517, Martin Luther challenged the sale of indulgences with his Ninety-Five Theses.",
+    "difficulty": 1
   },
   {
     "id": "his-05",
     "subject": "History",
     "topic": "Protestant Reformation",
-    "prompt": "Which invention caused Martin Luther's ideas to spread rapidly across Europe?",
+    "skill": "Reformation",
+    "prompt": "Why did Martin Luther's ideas spread across Europe far faster than earlier reform movements?",
     "choices": [
-      "The printing press",
-      "The magnetic compass",
-      "The steam locomotive",
-      "The reflecting telescope"
+      "The printing press reproduced his writings rapidly and widely",
+      "Explorers carried hand-carved stones across the Arctic Ocean",
+      "King Henry VIII ordered every painter to copy Luther's books by hand",
+      "The Fall of Constantinople closed every library in Germany"
     ],
     "answerIndex": 0,
-    "hint": "This movable-type machine could reproduce pamphlets and books in days instead of months of hand-copying.",
-    "explanation": "The printing press allowed Luther's Ninety-Five Theses and Reformation writings to spread rapidly across Europe.",
-    "difficulty": 1,
-    "skill": "Reformation"
+    "hint": "Think of the movable-type invention that turned one manuscript into thousands of pamphlets.",
+    "explanation": "The printing press allowed Martin Luther's ideas to spread rapidly across Europe.",
+    "difficulty": 1
   },
   {
     "id": "his-06",
     "subject": "History",
     "topic": "Protestant Reformation",
-    "prompt": "At the Diet of Worms, what did Martin Luther stand on despite facing a papal bull and excommunication?",
+    "skill": "Reformation",
+    "prompt": "At the Diet of Worms (1521), what pressure did Martin Luther face, and what did he refuse to abandon?",
     "choices": [
-      "Scripture and his conscience",
-      "His royal inheritance from Ferdinand and Isabella",
-      "The military protection of the city of Constantinople",
-      "His agreement to stop writing in German and Latin"
+      "Facing a papal bull and excommunication, he stood firmly on Scripture and conscience",
+      "Facing Spanish explorers, he agreed to sail around the tip of Africa",
+      "Facing the radicals of Münster, he agreed to stop preaching peace",
+      "Facing King Ferdinand, he promised to translate the Bible only into Latin"
     ],
     "answerIndex": 0,
-    "hint": "When told to take back his books, Luther declared his conscience was captive to the Word of God.",
-    "explanation": "At the Diet of Worms, Luther stood firmly on Scripture and conscience despite the papal bull and excommunication.",
-    "difficulty": 2,
-    "skill": "Reformation"
+    "hint": "Even when threatened with being cast out of the church, Luther refused to violate God's Word or his own conscience.",
+    "explanation": "Despite the papal bull and excommunication, Martin Luther stood on Scripture and conscience at the Diet of Worms in 1521.",
+    "difficulty": 2
   },
   {
     "id": "his-07",
     "subject": "History",
-    "topic": "Protestant Reformation",
-    "prompt": "Which city's Reformation was led by Ulrich Zwingli?",
+    "topic": "Swiss Reformation",
+    "skill": "Reformation",
+    "prompt": "Which Reformation leader guided the reform movement in the city of Zürich?",
     "choices": [
-      "Zürich",
-      "Lisbon",
-      "Venice",
-      "Madrid"
+      "Ulrich Zwingli",
+      "William Tyndale",
+      "Bartolomeu Dias",
+      "Menno Simons"
     ],
     "answerIndex": 0,
-    "hint": "This Swiss city shares the first letter 'Z' with Zwingli's last name.",
-    "explanation": "Ulrich Zwingli led the Protestant Reformation in Zürich, Switzerland.",
-    "difficulty": 2,
-    "skill": "Reformation"
+    "hint": "His last name starts with 'Z', matching the Swiss city of Zürich.",
+    "explanation": "Ulrich Zwingli led the Protestant Reformation in Zürich.",
+    "difficulty": 1
   },
   {
     "id": "his-08",
     "subject": "History",
     "topic": "Anabaptists",
-    "prompt": "How did Menno Simons differ from the violent radicals at Münster among the Anabaptists?",
+    "skill": "Reformation",
+    "prompt": "On what issue did Anabaptists disagree with Reformed churches, and why is it unfair to judge all Anabaptists by the violent radicals at Münster?",
     "choices": [
-      "Münster radicals used violence and coercion and do not represent all Anabaptists; Menno Simons preached peaceful Christian discipleship",
-      "Menno Simons led an army at Münster while the radicals stayed quiet in libraries",
-      "Münster radicals agreed completely with Rome while Menno Simons banned baptism",
-      "Both groups sailed with Magellan to claim territories in the Americas"
+      "They disagreed over baptism; Münster used coercion and does not represent all Anabaptists, whereas Menno Simons preached peaceful Christian discipleship",
+      "They disagreed over linear perspective; Münster only painted frescoes while Menno Simons painted portraits",
+      "They disagreed over ocean routes; Münster sailed with Magellan while Menno Simons stayed in Zürich",
+      "They disagreed over indulgences; Münster sold indulgences while Menno Simons led the Diet of Worms"
     ],
     "answerIndex": 0,
-    "hint": "Think of the peaceful Christian tradition named after Menno (Mennonites) versus the armed takeover at Münster.",
-    "explanation": "The violent radicals at Münster used coercion and do not fairly represent all Anabaptists, whereas Menno Simons preached peaceful Christian discipleship.",
-    "difficulty": 3,
-    "skill": "Reformation"
+    "hint": "One group seized a city by force, while a faithful Dutch leader taught peaceful following of Jesus.",
+    "explanation": "Anabaptists disagreed with Reformed churches over baptism; the violent radicals at Münster used coercion and do not fairly represent all Anabaptists, while Menno Simons preached peaceful Christian discipleship.",
+    "difficulty": 3
   },
   {
     "id": "his-09",
     "subject": "History",
-    "topic": "English & Reformed Reformation",
-    "prompt": "How are Henry VIII, William Tyndale, and John Calvin each remembered in the Reformation?",
+    "topic": "English Reformation Nuance",
+    "skill": "Reformation",
+    "prompt": "Why do careful historians warn that King Henry VIII's break from Rome is NOT the whole story of the English Reformation?",
     "choices": [
-      "Henry VIII broke from Rome for political/dynastic reasons; Tyndale translated the Bible into English; Calvin systematically taught Reformed theology",
-      "Henry VIII translated the Greek Bible; Tyndale painted the Sistine Chapel; Calvin sailed around Africa",
-      "Henry VIII led Zürich; Tyndale wrote the Ninety-Five Theses; Calvin discovered Jupiter's moons",
-      "All three were Spanish explorers sponsored by Ferdinand and Isabella"
+      "Henry VIII broke away mainly for political and dynastic reasons, while men like William Tyndale translated the Bible into English for true spiritual renewal",
+      "Because Henry VIII actually moved England's capital to Zürich in 1517",
+      "Because William Tyndale opposed translating the Bible out of Latin",
+      "Because Henry VIII never wanted a political break from Rome at all"
     ],
     "answerIndex": 0,
-    "hint": "Remember which one was a king wanting a dynastic heir, which one gave English speakers the Bible, and which one systematized theology.",
-    "explanation": "Henry VIII broke from Rome for political and dynastic reasons, William Tyndale translated the Bible into English, and John Calvin systematically taught Reformed theology.",
-    "difficulty": 2,
-    "skill": "Reformation"
+    "hint": "Separate a king's political/family motives from the deeper spiritual work of giving ordinary people God's Word in English.",
+    "explanation": "Henry VIII broke from Rome for political and dynastic reasons, whereas the fuller English Reformation also involved spiritual hunger for Scripture such as William Tyndale's English Bible translation.",
+    "difficulty": 3
   },
   {
     "id": "his-10",
     "subject": "History",
-    "topic": "Reformation Nuance",
-    "prompt": "Why is it incomplete to say that King Henry VIII's break from Rome is the whole story of the English Reformation?",
+    "topic": "Reformed Theology & English Bible",
+    "skill": "Reformation",
+    "prompt": "Which pair accurately summarizes the distinct contributions of John Calvin and William Tyndale?",
     "choices": [
-      "Deep spiritual hunger for Scripture in English (like Tyndale's translation) and Reformed teaching also shaped England's Reformation",
-      "Because Henry VIII actually moved England to South America in 1534",
-      "Because England never read the Bible in English until the 1900s",
-      "Because Martin Luther served as King of England after Henry VIII"
+      "John Calvin systematically taught Reformed theology; William Tyndale translated the Bible into English",
+      "John Calvin led Spanish ships to India; William Tyndale painted the Sistine Chapel",
+      "John Calvin defended the sale of indulgences; William Tyndale led the radicals at Münster",
+      "John Calvin discovered North America; William Tyndale drafted the Ninety-Five Theses"
     ],
     "answerIndex": 0,
-    "hint": "Politics started the split with Rome, but faithful Bible translators and teachers brought true gospel transformation.",
-    "explanation": "Henry VIII's break from Rome was driven by political and dynastic reasons and was not the whole story of the English Reformation, which was shaped deeply by English Scripture and Reformed teaching.",
-    "difficulty": 3,
-    "skill": "Reformation"
+    "hint": "One organized biblical teaching into systematic theology, and the other gave English speakers Scripture in their own tongue.",
+    "explanation": "John Calvin systematically taught Reformed theology, while William Tyndale translated the Bible into English.",
+    "difficulty": 2
   },
   {
     "id": "his-11",
     "subject": "History",
     "topic": "Age of Exploration Causes",
-    "prompt": "What happened in 1453 that became a contributing cause (though not the sole explanation) of the Age of Exploration?",
+    "skill": "Exploration & timeline",
+    "prompt": "What happened in 1453 that helped set the context (though not as the sole explanation) for European rulers seeking sea routes to Asia?",
     "choices": [
       "The Fall of Constantinople",
       "The posting of the Ninety-Five Theses in Wittenberg",
@@ -178,100 +182,100 @@
       "The signing of the peace treaty at Valladolid"
     ],
     "answerIndex": 0,
-    "hint": "A great eastern crossroads city fell in 1453, making land routes to Asian spices harder and costlier.",
-    "explanation": "Constantinople fell in 1453. This is one event that helps set the context for European voyages. Trade with Asia continued, and European rulers sought sea routes for several reasons.",
-    "difficulty": 2,
-    "skill": "Exploration & timeline"
+    "hint": "A great eastern crossroads city fell in 1453, though overland trade continued and rulers had multiple reasons to explore sea routes.",
+    "explanation": "Constantinople fell in 1453. While overland trade with Asia continued, this event is one contributing context alongside other reasons European rulers sought sea routes.",
+    "difficulty": 2
   },
   {
     "id": "his-12",
     "subject": "History",
-    "topic": "Age of Exploration",
+    "topic": "Sponsorship of Exploration",
+    "skill": "Exploration & timeline",
     "prompt": "Which royal pair sponsored major Spanish voyages of exploration starting in 1492?",
     "choices": [
       "Ferdinand and Isabella",
-      "Henry VIII and Anne Boleyn",
-      "Caspian and Jill",
-      "Luther and Zwingli"
+      "Henry VIII and Ulrich Zwingli",
+      "Leonardo and Michelangelo",
+      "Dias and Magellan"
     ],
     "answerIndex": 0,
-    "hint": "They were the king and queen of Spain.",
+    "hint": "They were the king and queen of Spain who funded expeditions starting in 1492.",
     "explanation": "King Ferdinand and Queen Isabella of Spain sponsored major voyages of exploration.",
-    "difficulty": 1,
-    "skill": "Exploration & timeline"
+    "difficulty": 1
   },
   {
     "id": "his-13",
     "subject": "History",
-    "topic": "Portuguese Explorers",
-    "prompt": "How did Bartolomeu Dias prepare the way for Vasco da Gama?",
+    "topic": "Sea Route to India",
+    "skill": "Exploration & timeline",
+    "prompt": "How did Bartolomeu Dias's voyage make Vasco da Gama's later achievement possible?",
     "choices": [
-      "Dias rounded the southern tip of Africa, opening the sea route da Gama later used to reach India",
-      "Dias built a canal across Egypt so da Gama could sail into the Pacific",
-      "Dias crossed the Andes Mountains to map South America for da Gama",
-      "Dias invented the printing press so da Gama could print ocean charts"
+      "Dias rounded the southern tip of Africa, proving ships could reach the Indian Ocean so da Gama could sail to India",
+      "Dias crossed the North American desert, allowing da Gama to map the Mississippi River",
+      "Dias sailed around the whole globe first, leaving nothing new for da Gama to explore",
+      "Dias painted world maps in Raphael's studio to guide da Gama across land"
     ],
     "answerIndex": 0,
-    "hint": "First someone had to prove you could sail past the stormy cape at the bottom of Africa.",
-    "explanation": "Bartolomeu Dias rounded the southern tip of Africa, preparing the sea route for Vasco da Gama to sail all the way to India.",
-    "difficulty": 2,
-    "skill": "Exploration & timeline"
+    "hint": "First Dias proved there was a way around Africa's southern cape; then da Gama pushed all the way to India.",
+    "explanation": "Bartolomeu Dias rounded the southern tip of Africa, preparing the way for Vasco da Gama to reach India by sea.",
+    "difficulty": 2
   },
   {
     "id": "his-14",
     "subject": "History",
-    "topic": "Age of Exploration",
-    "prompt": "What historic milestone is Ferdinand Magellan's expedition famous for achieving?",
+    "topic": "Circumnavigation",
+    "skill": "Exploration & timeline",
+    "prompt": "What historic feat did Ferdinand Magellan's expedition (begun in 1519) accomplish?",
     "choices": [
-      "The first expedition to circumnavigate (sail all the way around) the globe",
-      "Discovering the Northwest Passage across northern Canada",
-      "Translating the New Testament into English",
-      "Painting the frescoes of the School of Athens"
+      "It was the first expedition to circumnavigate (sail all the way around) the globe",
+      "It discovered an overland Silk Road straight through Antarctica",
+      "It printed the first English Bible on board a Spanish galleon",
+      "It halted all European voyages to the Americas"
     ],
     "answerIndex": 0,
-    "hint": "'Circum-' means around and 'navigate' means sail.",
-    "explanation": "Magellan's expedition achieved the first circumnavigation around the globe.",
-    "difficulty": 1,
-    "skill": "Exploration & timeline"
+    "hint": "Break apart 'circum-' (around) + 'navigate' (sail).",
+    "explanation": "Magellan's expedition, which set sail in 1519, was the first to circumnavigate the globe.",
+    "difficulty": 1
+  },
+  {
+    "id": "his-15",
+    "subject": "History",
+    "topic": "Explorers of the Americas",
+    "skill": "Exploration & timeline",
+    "prompt": "Which list names four explorers associated with expeditions into North America?",
+    "choices": [
+      "Ponce de León, Cartier, de Soto, and Coronado",
+      "Luther, Calvin, Zwingli, and Tyndale",
+      "Leonardo, Michelangelo, Raphael, and Las Casas",
+      "Abraham, Paul, Adam, and Reepicheep"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of the explorers who traveled through Florida, Canada's St. Lawrence, the Southeast, and the American Southwest.",
+    "explanation": "Ponce de León, Cartier, de Soto, and Coronado were key explorers in North America.",
+    "difficulty": 2
   },
   {
     "id": "his-16",
     "subject": "History",
-    "topic": "Moral Courage in History",
-    "prompt": "For what courageous action is Bartolomé de Las Casas remembered at the debate of Valladolid?",
+    "topic": "Moral Courage: Valladolid",
+    "skill": "Exploration & timeline",
+    "prompt": "Why is Bartolomé de Las Casas honored for moral courage at the debate of Valladolid?",
     "choices": [
-      "He spoke up with moral courage to defend the dignity and rights of the native peoples of the Americas",
-      "He argued that explorers should conquer every island without mercy",
-      "He sailed with Vasco da Gama to conquer ports in India",
-      "He debated Martin Luther at the Diet of Worms"
+      "He spoke up courageously to defend the native peoples of the Americas against mistreatment",
+      "He argued that indigenous peoples had no rights and should be conquered by force",
+      "He abandoned exploration to lead violent radicals in Münster",
+      "He discovered the Prime Meridian while sailing past Australia"
     ],
     "answerIndex": 0,
-    "hint": "He was a Spanish friar who protested the mistreatment of indigenous people.",
-    "explanation": "Bartolomé de Las Casas showed moral courage at the debate of Valladolid by defending the native peoples of the Americas.",
-    "difficulty": 2,
-    "skill": "Exploration & timeline"
-  },
-  {
-    "id": "his-18",
-    "subject": "History",
-    "topic": "Reformation Leaders",
-    "prompt": "Which statement correctly pairs a Protestant leader with what he stood for?",
-    "choices": [
-      "Martin Luther: justification by faith and standing on Scripture; Menno Simons: peaceful Christian discipleship",
-      "Ulrich Zwingli: defending indulgences; William Tyndale: forbidding English Bibles",
-      "John Calvin: leading the violent takeover of Münster; Henry VIII: rounding Africa",
-      "Bartolomé de Las Casas: painting The School of Athens; Raphael: writing the Ninety-Five Theses"
-    ],
-    "answerIndex": 0,
-    "hint": "Check both halves carefully: Luther stood on Scripture in Germany, and Menno Simons taught peace among Anabaptists.",
-    "explanation": "Luther championed Scripture and faith, while Menno Simons preached peaceful Christian discipleship.",
-    "difficulty": 2,
-    "skill": "Reformation"
+    "hint": "Instead of excusing cruelty for gold or empire, he stood up for the dignity of native peoples.",
+    "explanation": "Bartolomé de Las Casas spoke up with moral courage at the debate of Valladolid to defend the native peoples of the Americas.",
+    "difficulty": 2
   },
   {
     "id": "his-19",
     "subject": "History",
     "topic": "Timeline Dates",
+    "skill": "Exploration & timeline",
     "prompt": "In what year did Martin Luther write the Ninety-Five Theses?",
     "choices": [
       "1517",
@@ -280,26 +284,25 @@
       "1521"
     ],
     "answerIndex": 0,
-    "hint": "It came after Columbus’s first Atlantic voyage and before the Diet of Worms.",
-    "explanation": "The Ninety-Five Theses date to 1517. The Diet of Worms came later, in 1521.",
-    "difficulty": 1,
-    "skill": "Exploration & timeline"
+    "hint": "It came after Columbus's first Atlantic voyage (1492) and before the Diet of Worms (1521).",
+    "explanation": "The Ninety-Five Theses date to 1517; the Diet of Worms followed in 1521.",
+    "difficulty": 1
   },
   {
     "id": "his-20",
     "subject": "History",
     "topic": "Timeline Dates",
-    "prompt": "Which happened first?",
+    "skill": "Exploration & timeline",
+    "prompt": "Which of these major historical events happened FIRST?",
     "choices": [
-      "The Fall of Constantinople",
-      "Columbus’s first Atlantic voyage",
-      "Luther’s Ninety-Five Theses",
-      "The first voyage to circle the globe"
+      "The Fall of Constantinople (1453)",
+      "Columbus's first Atlantic voyage (1492)",
+      "Luther's Ninety-Five Theses (1517)",
+      "Magellan's circumnavigation voyage (1519)"
     ],
     "answerIndex": 0,
-    "hint": "Think about which event occurred before 1492.",
-    "explanation": "Constantinople fell in 1453. Columbus’s first voyage was in 1492, the Theses in 1517, and the circumnavigation began in 1519.",
-    "difficulty": 2,
-    "skill": "Exploration & timeline"
+    "hint": "Check the century timeline—only one happened in the mid-1400s.",
+    "explanation": "Constantinople fell in 1453, followed by Columbus's voyage (1492), Luther's Theses (1517), and Magellan's voyage (1519).",
+    "difficulty": 2
   }
 ]

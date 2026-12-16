@@ -1,0 +1,240 @@
+[
+  {
+    "id": "pw-01",
+    "subject": "Poetry & Writing",
+    "topic": "Much Ado About Nothing",
+    "skill": "Shakespeare",
+    "prompt": "In Shakespeare's 'Much Ado About Nothing,' how does Don John deceive Claudio and harm Hero?",
+    "choices": [
+      "Through a false report that looks convincing on the surface, deceiving Claudio because he acts without testing the claim",
+      "By stealing Hero's diary and publishing it across the theater",
+      "By sending Claudio north to a ruined city of giants without a map",
+      "By replacing Shakespeare's lines with faulty rhyme schemes"
+    ],
+    "answerIndex": 0,
+    "hint": "Think about what happens when someone believes a rumor and staged appearance instead of checking the truth.",
+    "explanation": "Don John's false report deceives Claudio and harms Hero, demonstrating the danger of acting on appearances without testing a claim.",
+    "difficulty": 1
+  },
+  {
+    "id": "pw-02",
+    "subject": "Poetry & Writing",
+    "topic": "Much Ado About Nothing Theme",
+    "skill": "Shakespeare",
+    "prompt": "If a friend hears an alarming rumor about a teammate and immediately gets angry without checking whether it is true, which lesson from 'Much Ado About Nothing' applies?",
+    "choices": [
+      "The danger of acting on appearances and false reports without testing a claim first",
+      "The rule that a four-line stanza is always called a quatrain",
+      "The practice of organizing a room description from floor to ceiling",
+      "The difference between revising ideas and editing punctuation"
+    ],
+    "answerIndex": 0,
+    "hint": "Connect Claudio's mistake with Hero to real-life discernment.",
+    "explanation": "'Much Ado About Nothing' warns against acting hastily on appearances or false reports without testing the claim.",
+    "difficulty": 2
+  },
+  {
+    "id": "pw-03",
+    "subject": "Poetry & Writing",
+    "topic": "Poetry vs. Prose",
+    "skill": "Poetry",
+    "prompt": "What is the essential difference between poetry and prose?",
+    "choices": [
+      "Poetry uses verse with deliberate rhythm and line breaks, while prose uses ordinary sentences and paragraphs",
+      "Poetry must rhyme in every single line, while prose can never use sensory imagery",
+      "Poetry is always written by Longfellow, while prose is only written by Shakespeare",
+      "Poetry has no stanzas, while prose is always divided into quatrains"
+    ],
+    "answerIndex": 0,
+    "hint": "Compare how a poem looks and sounds on the page with how a chapter in a storybook is written.",
+    "explanation": "Poetry is written in verse with intentional rhythm and line breaks, whereas prose consists of ordinary sentences and paragraphs.",
+    "difficulty": 1
+  },
+  {
+    "id": "pw-04",
+    "subject": "Poetry & Writing",
+    "topic": "Stanza & Quatrain",
+    "skill": "Poetry",
+    "prompt": "How are a 'stanza' and a 'quatrain' related in poetry?",
+    "choices": [
+      "A stanza is a group of lines in a poem (like a paragraph in prose), and a quatrain is specifically a four-line stanza",
+      "A stanza is one single stressed syllable, and a quatrain is a whole novel in prose",
+      "A stanza means matching end sounds, and a quatrain means spatial order",
+      "A stanza is always 10 lines long, while a quatrain has no line breaks"
+    ],
+    "answerIndex": 0,
+    "hint": "Remember 'quat-' means four, just like quarter.",
+    "explanation": "A stanza groups lines in a poem like a paragraph in prose, and a quatrain is a four-line stanza.",
+    "difficulty": 1
+  },
+  {
+    "id": "pw-05",
+    "subject": "Poetry & Writing",
+    "topic": "Meter vs. Rhyme vs. Rhyme Scheme",
+    "skill": "Poetry",
+    "prompt": "Read these lines: 'The floodlights glow above the field (A) / Our tired defenders will not yield (A) / Across the turf the passes fly (B) / Beneath the cool December sky (B)'. What is the rhyme scheme and stanza type?",
+    "choices": [
+      "An AABB rhyme scheme in a four-line quatrain",
+      "An ABAB rhyme scheme in ordinary prose",
+      "An ABBA meter with no matching end sounds",
+      "An AAAA spatial order paragraph"
+    ],
+    "answerIndex": 0,
+    "hint": "Notice 'field/yield' match first (AA), followed by 'fly/sky' (BB), across four lines!",
+    "explanation": "Because lines 1–2 rhyme (AA) and lines 3–4 rhyme (BB) across four lines, this stanza is a quatrain with an AABB rhyme scheme.",
+    "difficulty": 2
+  },
+  {
+    "id": "pw-06",
+    "subject": "Poetry & Writing",
+    "topic": "Meter vs. Rhyme",
+    "skill": "Poetry",
+    "prompt": "How is 'meter' different from 'rhyme' in a poem?",
+    "choices": [
+      "Meter is the beat or rhythm of stressed and unstressed syllables, while rhyme is matching end sounds",
+      "Meter is matching end sounds, while rhyme is the number of stanzas",
+      "Meter is used only in prose, while rhyme is used only in essays",
+      "Meter means fixing spelling errors, while rhyme means improving word choice"
+    ],
+    "answerIndex": 0,
+    "hint": "You can clap out one of these like a drumbeat even if no words sound alike at the ends of lines.",
+    "explanation": "Meter is the rhythmic pattern of stressed and unstressed syllables, whereas rhyme refers to matching end sounds.",
+    "difficulty": 2
+  },
+  {
+    "id": "pw-07",
+    "subject": "Poetry & Writing",
+    "topic": "Recognizing ABAB Rhyme Scheme",
+    "skill": "Poetry",
+    "prompt": "In a quatrain whose ending words are 'night / star / light / far', what is the rhyme scheme?",
+    "choices": [
+      "ABAB",
+      "AABB",
+      "ABBA",
+      "ABCD"
+    ],
+    "answerIndex": 0,
+    "hint": "Label 'night' = A, 'star' = B, then check whether 'light' matches A and 'far' matches B!",
+    "explanation": "Because line 1 rhymes with line 3 (night/light = A) and line 2 rhymes with line 4 (star/far = B), the rhyme scheme is ABAB.",
+    "difficulty": 2
+  },
+  {
+    "id": "pw-08",
+    "subject": "Poetry & Writing",
+    "topic": "Couplets & Longfellow",
+    "skill": "Poetry",
+    "prompt": "What is a 'couplet' (studied in Longfellow's 'There Was a Little Girl'), and how does it differ from a quatrain (studied in 'A Psalm of Life')?",
+    "choices": [
+      "A couplet is a pair of lines (2 lines), whereas a quatrain is a four-line stanza",
+      "A couplet is a paragraph of prose, whereas a quatrain is a title",
+      "A couplet has four lines, whereas a quatrain has two lines",
+      "A couplet never rhymes, whereas a quatrain has no rhythm"
+    ],
+    "answerIndex": 0,
+    "hint": "Think of the word 'couple' (two) versus 'quat-' (four).",
+    "explanation": "A couplet is a pair of lines in a poem (often rhyming), whereas a quatrain is a four-line stanza.",
+    "difficulty": 1
+  },
+  {
+    "id": "pw-09",
+    "subject": "Poetry & Writing",
+    "topic": "Descriptive Imagery",
+    "skill": "Descriptive writing",
+    "prompt": "Which sentence BEST demonstrates descriptive 'imagery' as taught in your study guide?",
+    "choices": [
+      "Crisp autumn air stung our cheeks as roasted cinnamon drifted past the crackling bonfire",
+      "There was a fire outside in the yard during October",
+      "A quatrain has four lines and sometimes follows an ABAB pattern",
+      "The explorers sailed west across the Atlantic Ocean in 1492"
+    ],
+    "answerIndex": 0,
+    "hint": "Look for concrete details appealing to the five senses—touch, smell, and sound—to create a vivid mood.",
+    "explanation": "Imagery uses the five senses (sight, sound, smell, taste, touch) to create a vivid mood, as in feeling crisp air, smelling cinnamon, and hearing crackling.",
+    "difficulty": 2
+  },
+  {
+    "id": "pw-10",
+    "subject": "Poetry & Writing",
+    "topic": "Spatial Order",
+    "skill": "Descriptive writing",
+    "prompt": "A student describes a cathedral starting at the cool stone floor, moving up the tall stained-glass walls, and ending at the glowing ceiling frescoes. What organizational method is this?",
+    "choices": [
+      "Spatial order—organizing logically by physical location so the reader builds a mental map",
+      "Rhyme scheme—matching end sounds at the close of each sentence",
+      "Editing—correcting misspelled proper nouns and missing commas",
+      "Chronological listing of the seven continents"
+    ],
+    "answerIndex": 0,
+    "hint": "Notice the floor-to-ceiling movement guiding the reader's eyes through space.",
+    "explanation": "Moving logically from floor to ceiling uses spatial order so the reader can picture the scene like a mental map.",
+    "difficulty": 2
+  },
+  {
+    "id": "pw-11",
+    "subject": "Poetry & Writing",
+    "topic": "Revising vs. Editing",
+    "skill": "Descriptive writing",
+    "prompt": "Ryder rewrote two paragraphs of his story to sharpen his sensory imagery and arrange the room description in clear spatial order. Which stage of writing is he doing?",
+    "choices": [
+      "Revising—because he is improving ideas, organization, and word choice",
+      "Editing—because he is only fixing spelling and punctuation",
+      "Meter scanning—because he is counting stressed syllables",
+      "Reciting—because he is memorizing Aslan's signs"
+    ],
+    "answerIndex": 0,
+    "hint": "Ask: is he improving the big-picture craft (ideas, order, words) or fixing tiny surface typos?",
+    "explanation": "Improving ideas, organization, and word choice is revising, whereas fixing spelling, grammar, and punctuation is editing.",
+    "difficulty": 2
+  },
+  {
+    "id": "pw-12",
+    "subject": "Poetry & Writing",
+    "topic": "Revising vs. Editing",
+    "skill": "Descriptive writing",
+    "prompt": "After finishing his best ideas and word choices, Ryder checks his essay for missing periods, misspelled names, and capital letters. What is this step called?",
+    "choices": [
+      "Editing",
+      "Revising",
+      "Spatial ordering",
+      "Metering"
+    ],
+    "answerIndex": 0,
+    "hint": "Fixing mechanics—spelling, grammar, and punctuation—belongs to the final polish step.",
+    "explanation": "Editing fixes spelling, grammar, and punctuation, while revising improves ideas, organization, and word choice.",
+    "difficulty": 1
+  },
+  {
+    "id": "pw-13",
+    "subject": "Poetry & Writing",
+    "topic": "Poetry & Prose Connection",
+    "skill": "Poetry",
+    "prompt": "Why would a descriptive paragraph about a stormy beach NOT count as a quatrain even if it paints vivid imagery?",
+    "choices": [
+      "Because it is written in prose (ordinary sentences and paragraphs) rather than a four-line stanza of verse",
+      "Because prose can never appeal to the five senses",
+      "Because only poems about Narnia can be quatrains",
+      "Because spatial order is forbidden in prose"
+    ],
+    "answerIndex": 0,
+    "hint": "Think about the structural difference between prose paragraphs and poetic stanzas.",
+    "explanation": "A quatrain is specifically a four-line stanza in poetry (verse with line breaks), not a paragraph of prose.",
+    "difficulty": 3
+  },
+  {
+    "id": "pw-14",
+    "subject": "Poetry & Writing",
+    "topic": "Applying Five Senses",
+    "skill": "Descriptive writing",
+    "prompt": "Which sense is MISSING if a writer describes a bakery using only 'warm golden loaves, loud oven chimes, sweet vanilla air, and crusty rough edges'?",
+    "choices": [
+      "Taste",
+      "Sight",
+      "Sound",
+      "Smell"
+    ],
+    "answerIndex": 0,
+    "hint": "Check all five senses: golden (sight), loud chimes (sound), vanilla air (smell), rough edges (touch)...",
+    "explanation": "The description includes sight, sound, smell, and touch, leaving out taste among the five senses of imagery.",
+    "difficulty": 2
+  }
+]

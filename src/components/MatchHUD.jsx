@@ -2,33 +2,35 @@ import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Award,
+  CheckCircle2,
   Coins,
   Eye,
   Flag,
   Flame,
   Gamepad2,
+  GraduationCap,
   Home,
   Lightbulb,
   RefreshCw,
   ShieldAlert,
   Sparkles,
   Trophy,
+  XCircle,
   Zap,
 } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { TOURNAMENTS } from '../data/catalog';
-import { LATIN_OPTIONAL_FOCUS, questionPool, ZONE_CONFIG } from '../data/questionBank';
+import { SUBJECTS, ZONE_CONFIG, questionPool } from '../data/questionBank';
 import { useGamepad } from '../engine/useGamepad';
 
 const GAMEPAD_LABELS = ['A', 'B', 'X', 'Y'];
 
-export function MatchHUD({ paused }) {
+export function MatchHUD({ paused = false }) {
   const match = useGameStore((s) => s.match);
+  const xp = useGameStore((s) => s.xp);
   const coins = useGameStore((s) => s.coins);
   const perks = useGameStore((s) => s.perks);
   const flaggedIds = useGameStore((s) => s.flaggedIds);
-  const setQuestionClockRunning = useGameStore((s) => s.setQuestionClockRunning);
-  const flagCurrentQuestion = useGameStore((s) => s.flagCurrentQuestion);
   const cameraState = useGameStore((s) => s.cameraState);
   const reducedMotion = useGameStore((s) => s.reducedMotion);
   const activeMinigame = useGameStore((s) => s.activeMinigame);
@@ -41,24 +43,30 @@ export function MatchHUD({ paused }) {
   const useVarReview = useGameStore((s) => s.useVarReview);
   const useSuperSub = useGameStore((s) => s.useSuperSub);
   const useDoubleCoins = useGameStore((s) => s.useDoubleCoins);
+  const setQuestionClockRunning = useGameStore((s) => s.setQuestionClockRunning);
+  const flagCurrentQuestion = useGameStore((s) => s.flagCurrentQuestion);
   const setScreen = useGameStore((s) => s.setScreen);
   const startMatch = useGameStore((s) => s.startMatch);
+  const startMasteryExam = useGameStore((s) => s.startMasteryExam);
 
   const [goalBanner, setGoalBanner] = useState(false);
 
   const tournament = TOURNAMENTS.find((t) => t.id === match.tournamentId) || TOURNAMENTS[0];
   const zone = ZONE_CONFIG[match.zoneId] || ZONE_CONFIG.backline;
   const q = match.currentQuestion;
-  const isQuestionActive = !paused && (match.phase === 'question' || match.phase === 'recovery');
-  const mayFlag = q && questionPool({
-    focusSubject: q.subject,
-    focusSkill: q.optional ? LATIN_OPTIONAL_FOCUS : null,
-    flaggedIds,
-  }).length > 1;
+  const isQuestionActive = match.phase === 'question' || match.phase === 'recovery';
+  const mayFlag =
+    !match.isMasteryExam &&
+    q &&
+    questionPool({ focusSubject: q.subject, flaggedIds: [...flaggedIds, q.id] }).length > 0;
 
   useEffect(() => {
-    if (paused || activeMinigame || match.phase !== 'question' || match.usedHelp) return undefined;
-    const sync = () => setQuestionClockRunning(document.visibilityState === 'visible' && document.hasFocus());
+    if (paused || activeMinigame || !q || match.phase !== 'question' || match.usedHelp) {
+      setQuestionClockRunning(false);
+      return undefined;
+    }
+    const sync = () =>
+      setQuestionClockRunning(document.visibilityState === 'visible' && document.hasFocus());
     const pause = () => setQuestionClockRunning(false);
     sync();
     document.addEventListener('visibilitychange', sync);
@@ -85,7 +93,6 @@ export function MatchHUD({ paused }) {
     return undefined;
   }, [cameraState]);
 
-  // Keyboard shortcuts: 1-4 for choices, Enter/Space to advance
   useEffect(() => {
     if (activeMinigame || paused) return undefined;
     const onKeyDown = (e) => {
@@ -123,7 +130,6 @@ export function MatchHUD({ paused }) {
     launchPowerShotFreeKick,
   ]);
 
-  // Xbox Gamepad A/B/X/Y mapping
   useGamepad({
     enabled: !activeMinigame && !paused,
     onFaceButton: (btnIdx) => {
@@ -142,17 +148,21 @@ export function MatchHUD({ paused }) {
 
   if (activeMinigame) return null;
 
-  const totalTurns = match.questionsPerHalf * 2;
+  const totalTurns = match.isMasteryExam ? match.examDeck.length || 15 : match.questionsPerHalf * 2;
   const progressPct = Math.min(100, Math.round((match.turn / totalTurns) * 100));
+  const examLivePct =
+    match.attemptCount > 0 ? Math.round((match.correctCount / match.attemptCount) * 100) : 100;
+  const finalExamPct =
+    match.isMasteryExam && totalTurns > 0
+      ? Math.round((match.correctCount / totalTurns) * 100)
+      : 0;
 
   return (
     <div className="relative z-10 flex flex-col justify-between h-full p-3 sm:p-5 pointer-events-none">
-      {/* Whip-Pan Speed Lines */}
       {cameraState === 'whip_pan' && !reducedMotion && (
         <div className="fixed inset-0 speed-lines pointer-events-none opacity-65 transition-opacity duration-300" />
       )}
 
-      {/* Bullet-Time Goal Broadcast Banner */}
       {goalBanner && (
         <div className="fixed inset-x-0 top-24 flex justify-center pointer-events-none z-30">
           <div className="hud-panel-cyan px-8 py-3 rounded-2xl border-2 border-amber-400/80 shadow-2xl text-center">
@@ -169,7 +179,6 @@ export function MatchHUD({ paused }) {
       {/* TOP BROADCAST SCOREBUG */}
       <header className="flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
         <div className="hud-panel rounded-xl px-3 py-2 flex items-center gap-3 sm:gap-5">
-          {/* Home vs Away */}
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-6 rounded-sm bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
@@ -180,7 +189,7 @@ export function MatchHUD({ paused }) {
             </div>
             <div className="flex items-center gap-1.5">
               <span className="font-broadcast font-bold text-sm sm:text-base text-rose-200 uppercase">
-                {tournament.opponent.slice(0, 3)}
+                {match.isMasteryExam ? 'EXM' : tournament.opponent.slice(0, 3)}
               </span>
               <span className="w-2.5 h-6 rounded-sm bg-rose-500" />
             </div>
@@ -188,43 +197,65 @@ export function MatchHUD({ paused }) {
 
           <div className="hidden md:block h-7 w-px bg-slate-700/70" />
 
-          {/* Half & Progress */}
           <div className="flex flex-col">
             <div className="flex items-center gap-2 text-xs font-semibold text-cyan-300 uppercase tracking-wider">
-              <span>{match.half === 1 ? '1st Half' : '2nd Half'}</span>
+              <span>
+                {match.isMasteryExam
+                  ? 'Mastery Exam'
+                  : match.half === 1
+                  ? '1st Half'
+                  : '2nd Half'}
+              </span>
               <span className="text-slate-400">•</span>
-              <span>Turn {Math.min(match.turn + 1, totalTurns)}/{totalTurns}</span>
+              <span>
+                Q {Math.min(match.turn + 1, totalTurns)}/{totalTurns}
+              </span>
             </div>
             <div className="w-28 sm:w-36 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
               <div
-                className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300"
+                className={`h-full transition-all duration-300 ${
+                  match.isMasteryExam
+                    ? 'bg-gradient-to-r from-purple-400 to-amber-400'
+                    : 'bg-gradient-to-r from-cyan-400 to-emerald-400'
+                }`}
                 style={{ width: `${progressPct}%` }}
               />
             </div>
           </div>
 
-          {/* Zone & Momentum */}
           <div className="hidden sm:flex items-center gap-3 border-l border-slate-700/70 pl-3">
-            <div>
-              <p className="text-[10px] uppercase tracking-widest text-slate-400">Pitch Zone</p>
-              <p className="text-xs font-bold text-white flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: zone.accent }} />
-                {zone.label}
-              </p>
-            </div>
-            <div>
-              <p className="text-[10px] uppercase tracking-widest text-slate-400">Momentum</p>
-              <div className="w-20 h-2 bg-slate-800 rounded-full overflow-hidden mt-1">
-                <div
-                  className="h-full bg-gradient-to-r from-amber-400 to-cyan-400 transition-all duration-300"
-                  style={{ width: `${match.momentum}%` }}
-                />
+            {match.isMasteryExam ? (
+              <div>
+                <p className="text-[10px] uppercase tracking-widest text-purple-300 font-bold">
+                  Live Mastery
+                </p>
+                <p className="text-xs font-mono font-bold text-white">
+                  {match.correctCount}/{match.attemptCount} ({examLivePct}%) • Goal: 80% / 100%
+                </p>
               </div>
-            </div>
+            ) : (
+              <>
+                <div>
+                  <p className="text-[10px] uppercase tracking-widest text-slate-400">Pitch Zone</p>
+                  <p className="text-xs font-bold text-white flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full" style={{ backgroundColor: zone.accent }} />
+                    {zone.label}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[10px] uppercase tracking-widest text-slate-400">Momentum</p>
+                  <div className="w-20 h-2 bg-slate-800 rounded-full overflow-hidden mt-1">
+                    <div
+                      className="h-full bg-gradient-to-r from-amber-400 to-cyan-400 transition-all duration-300"
+                      style={{ width: `${match.momentum}%` }}
+                    />
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         </div>
 
-        {/* Right HUD Status: Streak, Coins, Exit */}
         <div className="flex items-center gap-2">
           {match.streak > 0 && (
             <div
@@ -246,6 +277,10 @@ export function MatchHUD({ paused }) {
             </div>
           )}
 
+          <div className="hidden sm:flex hud-panel px-2.5 py-1.5 rounded-xl items-center gap-1 text-purple-300 font-mono font-bold text-xs">
+            <span>{xp} XP</span>
+          </div>
+
           <div className="hud-panel px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-amber-300 font-mono font-bold text-sm">
             <Coins className="w-4 h-4" />
             <span>{coins}</span>
@@ -266,14 +301,130 @@ export function MatchHUD({ paused }) {
         </div>
       </header>
 
-      {/* Accessible live region for match telemetry */}
       <div className="sr-only" aria-live="polite">
-        Score Floodlight FC {match.homeScore} to {tournament.opponent} {match.awayScore}. Zone: {zone.label}.
+        Score Floodlight FC {match.homeScore} to {match.awayScore}. Zone: {zone.label}.
       </div>
 
       {/* BOTTOM TACTICAL QUESTION / FEEDBACK / FULLTIME CARD */}
       <main className="flex flex-col items-center w-full min-h-0 max-w-4xl mx-auto pointer-events-auto overflow-y-auto custom-scroll">
-        {match.phase === 'fulltime' ? (
+        {match.phase === 'fulltime' && match.isMasteryExam ? (
+          <section className="hud-panel-cyan w-full rounded-2xl p-5 sm:p-6 space-y-4 border-2 border-purple-400/70">
+            <div className="text-center space-y-2">
+              <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-purple-500/25 border border-purple-400/50 text-purple-200 text-xs font-bold uppercase tracking-widest">
+                <GraduationCap className="w-4 h-4" /> Humanities Mastery Exam Verdict
+              </div>
+              <h1 className="font-broadcast text-3xl sm:text-4xl font-bold text-white">
+                {finalExamPct === 100
+                  ? 'PERFECT 100% MASTERY!'
+                  : finalExamPct >= 80
+                  ? `${finalExamPct}% MASTERY PASSED!`
+                  : `${finalExamPct}% — KEEP TRAINING!`}
+              </h1>
+              <p className="text-sm text-slate-300">
+                {finalExamPct === 100
+                  ? 'Flawless sweep across all 5 Humanities pillars! Ryder is locked in for tomorrow!'
+                  : finalExamPct >= 80
+                  ? 'Strong mastery! Review the missed items below to lock down 100% before tomorrow.'
+                  : 'Good warm-up! Review the missed questions below and retake the Mastery Exam to hit 80%+ (+100 XP).'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3 max-w-xl mx-auto">
+              <div className="bg-slate-900/90 border border-slate-700 rounded-xl p-3 text-center">
+                <p className="text-[11px] uppercase text-slate-400">Exam Score</p>
+                <p className="font-mono text-2xl font-bold text-cyan-300">
+                  {match.correctCount}/{totalTurns} ({finalExamPct}%)
+                </p>
+              </div>
+              <div className="bg-purple-950/70 border border-purple-400/50 rounded-xl p-3 text-center">
+                <p className="text-[11px] uppercase text-purple-300 font-bold">XP Awarded</p>
+                <p className="font-mono text-2xl font-bold text-purple-200">+{match.xpAwarded} XP</p>
+              </div>
+              <div className="bg-slate-900/90 border border-slate-700 rounded-xl p-3 text-center">
+                <p className="text-[11px] uppercase text-slate-400">Coins Won</p>
+                <p className="font-mono text-2xl font-bold text-amber-300">+{match.coinsEarned}</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              {SUBJECTS.map((subj) => {
+                const b = match.examBreakdown[subj] || { correct: 0, total: 3 };
+                const clean = b.correct === b.total && b.total > 0;
+                return (
+                  <div
+                    key={subj}
+                    className={`rounded-xl p-2.5 border text-center ${
+                      clean
+                        ? 'bg-emerald-500/15 border-emerald-400/50'
+                        : 'bg-slate-900/80 border-slate-700'
+                    }`}
+                  >
+                    <p className="text-[11px] font-bold text-slate-200 truncate">{subj}</p>
+                    <p className={`font-mono text-base font-bold mt-0.5 ${clean ? 'text-emerald-300' : 'text-amber-300'}`}>
+                      {b.correct}/{b.total}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {match.examMissedItems.length > 0 ? (
+              <div className="bg-slate-900/85 border border-rose-400/35 rounded-xl p-3.5 space-y-2.5">
+                <h2 className="font-broadcast text-sm font-bold text-rose-200 flex items-center gap-1.5">
+                  <XCircle className="w-4 h-4" /> REVIEW MISSED ITEMS ({match.examMissedItems.length})
+                </h2>
+                <ul className="space-y-2 text-xs">
+                  {match.examMissedItems.map((item) => (
+                    <li key={item.id} className="rounded-lg bg-slate-950/80 border border-slate-800 p-2.5 space-y-1">
+                      <p className="font-bold text-white">
+                        [{item.subject}] {item.prompt}
+                      </p>
+                      <p className="text-emerald-300">
+                        <strong>Correct:</strong> {item.correctAnswer}
+                      </p>
+                      <p className="text-slate-300">{item.explanation}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/40 p-3 flex items-center justify-center gap-2 text-emerald-200 text-sm font-semibold">
+                <CheckCircle2 className="w-5 h-5" /> Zero mistakes! +500 XP Mastery Jackpot Unlocked!
+              </div>
+            )}
+
+            <div className="flex flex-wrap justify-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={startMasteryExam}
+                className="px-5 py-3 rounded-xl bg-gradient-to-r from-purple-400 to-amber-300 text-slate-950 font-bold text-sm flex items-center gap-2"
+              >
+                <RefreshCw className="w-4 h-4" /> Retake Mastery Exam
+              </button>
+              <button
+                type="button"
+                onClick={() => setScreen('report')}
+                className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-sm flex items-center gap-2"
+              >
+                <Award className="w-4 h-4 text-cyan-300" /> Manager&apos;s Report
+              </button>
+              <button
+                type="button"
+                onClick={() => setScreen('packs')}
+                className="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm flex items-center gap-2"
+              >
+                <Sparkles className="w-4 h-4" /> Open Packs
+              </button>
+              <button
+                type="button"
+                onClick={() => setScreen('menu')}
+                className="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm"
+              >
+                Main Menu
+              </button>
+            </div>
+          </section>
+        ) : match.phase === 'fulltime' ? (
           <section className="hud-panel-cyan w-full rounded-2xl p-6 text-center space-y-5">
             <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-widest">
               <Trophy className="w-4 h-4" /> Full Time Whistle
@@ -283,10 +434,8 @@ export function MatchHUD({ paused }) {
             </h1>
             <p className="text-slate-300 text-sm sm:text-base">
               {match.homeScore > match.awayScore
-                ? 'Victory under the floodlights! Your mastery propelled the squad forward.'
-                : match.homeScore === match.awayScore
-                ? 'Hard-fought draw! Every review question sharpened your exam readiness.'
-                : 'Tough fixture—every missed item is queued in your spaced-repetition deck for mastery!'}
+                ? 'Victory under the floodlights! Ready to test yourself in the 15Q Humanities Mastery Exam?'
+                : 'Great Humanities prep! Check any missed items in the Manager\'s Report or try the Mastery Exam.'}
             </p>
             <div className="grid grid-cols-3 gap-3 max-w-lg mx-auto">
               <div className="bg-slate-900/80 border border-slate-700/70 rounded-xl p-3">
@@ -296,8 +445,10 @@ export function MatchHUD({ paused }) {
                 </p>
               </div>
               <div className="bg-slate-900/80 border border-slate-700/70 rounded-xl p-3">
-                <p className="text-[11px] uppercase text-slate-400">Coins Won</p>
-                <p className="font-mono text-2xl font-bold text-amber-300">+{match.coinsEarned}</p>
+                <p className="text-[11px] uppercase text-slate-400">Coins + XP</p>
+                <p className="font-mono text-xl font-bold text-amber-300">
+                  +{match.coinsEarned}c • +{match.xpAwarded}XP
+                </p>
               </div>
               <div className="bg-slate-900/80 border border-slate-700/70 rounded-xl p-3">
                 <p className="text-[11px] uppercase text-slate-400">First-Try Correct</p>
@@ -309,17 +460,17 @@ export function MatchHUD({ paused }) {
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <button
                 type="button"
+                onClick={startMasteryExam}
+                className="px-5 py-3 rounded-xl bg-gradient-to-r from-purple-400 to-amber-300 text-slate-950 font-bold text-sm flex items-center gap-2 transition"
+              >
+                <GraduationCap className="w-4 h-4" /> Take 15Q Mastery Exam
+              </button>
+              <button
+                type="button"
                 onClick={() => startMatch(match.tournamentId, match.focusSubject, match.focusSkill)}
                 className="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition"
               >
                 <RefreshCw className="w-4 h-4" /> Rematch
-              </button>
-              <button
-                type="button"
-                onClick={() => setScreen('packs')}
-                className="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm flex items-center gap-2 transition"
-              >
-                <Sparkles className="w-4 h-4" /> Open Packs
               </button>
               <button
                 type="button"
@@ -367,7 +518,6 @@ export function MatchHUD({ paused }) {
           </section>
         ) : q ? (
           <section className="hud-panel-cyan w-full rounded-2xl p-4 sm:p-5 space-y-3.5">
-            {/* Subject / Topic / Spaced Review / Perks Row */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-bold uppercase tracking-wider">
@@ -379,7 +529,6 @@ export function MatchHUD({ paused }) {
                     Spaced Review
                   </span>
                 )}
-                {q.optional && <span className="text-xs text-amber-200">Optional lesson review</span>}
                 {match.phase === 'recovery' && (
                   <span className="px-2.5 py-0.5 rounded bg-rose-500/25 border border-rose-400/60 text-rose-200 text-xs font-bold flex items-center gap-1">
                     <ShieldAlert className="w-3.5 h-3.5" /> RECOVERY TACKLE
@@ -387,8 +536,11 @@ export function MatchHUD({ paused }) {
                 )}
               </div>
 
-              {/* Tactical Perks */}
-              {isQuestionActive && (
+              {match.isMasteryExam ? (
+                <span className="px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[11px] font-bold uppercase tracking-wider">
+                  Official Exam • 100 XP (80%) / 500 XP (100%)
+                </span>
+              ) : isQuestionActive ? (
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
@@ -421,15 +573,13 @@ export function MatchHUD({ paused }) {
                     <span>2x ({perks.doubleCoins})</span>
                   </button>
                 </div>
-              )}
+              ) : null}
             </div>
 
-            {/* Question Prompt */}
             <h2 className="text-base sm:text-xl font-bold text-white leading-snug">
               {q.prompt}
             </h2>
 
-            {/* Smart Recovery Hint Banner */}
             {match.phase === 'recovery' && (
               <div className="rounded-xl bg-amber-500/15 border border-amber-400/50 px-3.5 py-2.5 flex items-start gap-2.5 text-amber-100 text-xs sm:text-sm">
                 <Lightbulb className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
@@ -440,7 +590,6 @@ export function MatchHUD({ paused }) {
               </div>
             )}
 
-            {/* Answer Choices Grid (2x2 on tablet/desktop, 1-col on narrow mobile) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {q.choices.map((choice, idx) => {
                 const isEliminated = match.eliminatedChoices.includes(idx);
@@ -480,33 +629,37 @@ export function MatchHUD({ paused }) {
             </div>
 
             {isQuestionActive && match.phase === 'question' && mayFlag && (
-              <button type="button" onClick={flagCurrentQuestion}
+              <button
+                type="button"
+                onClick={flagCurrentQuestion}
                 className="inline-flex items-center gap-1.5 py-1 text-xs text-slate-300 hover:text-white"
-                title="Skip this question and save it for a parent to check">
+                title="Skip this question and save it for a parent to check"
+              >
                 <Flag className="w-3.5 h-3.5" /> Skip &amp; flag question
               </button>
             )}
 
-            {/* Post-Answer Explanation & Next Pass Button */}
             {match.phase === 'feedback' && (
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-1 border-t border-slate-700/70">
                 <div className="text-xs sm:text-sm">
                   <span
                     className={`font-bold mr-2 ${
-                      match.lastWasCorrect ? 'text-emerald-300' : 'text-amber-300'
+                      match.lastWasCorrect && !match.usedHelp ? 'text-emerald-300' : 'text-amber-300'
                     }`}
                   >
                     {match.lastWasCorrect && !match.usedHelp ? 'Clean Pass!' : 'Study Takeaway:'}
                   </span>
                   <span className="text-slate-200">{q.explanation}</span>
-                  {match.usedHelp && <p className="mt-1 text-slate-300">You’ll see this again without a hint.</p>}
+                  {match.usedHelp && (
+                    <p className="mt-1 text-slate-300">You&apos;ll see this again without a hint.</p>
+                  )}
                 </div>
                 <button
                   type="button"
                   onClick={advanceMatchStep}
                   className="shrink-0 w-full sm:w-auto px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition"
                 >
-                  <span>Next Play</span>
+                  <span>{match.isMasteryExam && match.turn + 1 >= totalTurns ? 'See Exam Verdict' : 'Next Play'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
