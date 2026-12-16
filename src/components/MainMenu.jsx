@@ -121,7 +121,7 @@ export function MainMenu({ onOpenSettings }) {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
                 <span className="px-2 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200">
-                  80%+ = +100 XP
+                  85%+ = +100 XP
                 </span>
                 <span className="px-2 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200">
                   100% = +500 XP
