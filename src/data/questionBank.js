@@ -172,7 +172,7 @@ export function buildMasteryExamDeck(questionStats = {}, missedQueue = [], flagg
   const deck = [];
 
   SUBJECTS.forEach((subj) => {
-    const subjPool = ALL_QUESTIONS.filter((q) => q.subject === subj && !flagged.has(q.id));
+    const subjPool = FINALS_QUESTIONS.filter((q) => q.subject === subj && !flagged.has(q.id));
     const ranked = subjPool
       .map((q) => {
         const stat = questionStats[q.id];
