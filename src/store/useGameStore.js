@@ -668,10 +668,11 @@ export const useGameStore = create(
         const nextTurn = m.turn + 1;
 
         if (m.isMasteryExam) {
+          if (m.phase === 'fulltime') return;
           const totalQ = m.examDeck.length || 15;
           if (nextTurn >= totalQ) {
             const scorePct = Math.round((m.correctCount / totalQ) * 100);
-            let xpAwarded = 25;
+            let xpAwarded = 0;
             let masteryTier = 'keep_pushing';
             let bonusCoins = 35;
 
@@ -680,9 +681,9 @@ export const useGameStore = create(
               masteryTier = 'perfect_100';
               bonusCoins = 160;
               soundManager.playGoalFanfare();
-            } else if (scorePct >= 80) {
+            } else if (m.correctCount * 100 >= 85 * totalQ) {
               xpAwarded = 100;
-              masteryTier = 'mastery_80';
+              masteryTier = 'mastery_85';
               bonusCoins = 90;
               soundManager.playGoalFanfare();
             } else {
