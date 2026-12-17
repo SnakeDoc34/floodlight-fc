@@ -3,6 +3,7 @@ import geographyQuestions from './geography.json';
 import literatureQuestions from './literature.json';
 import poetryWritingQuestions from './poetry_writing.json';
 import bibleQuestions from './bible.json';
+import masteryQuizQuestions from './mastery_quiz.json';
 import { skillKey, summarizeSkills } from './studyProgress';
 
 export const ALL_QUESTIONS = [
@@ -12,6 +13,9 @@ export const ALL_QUESTIONS = [
   ...poetryWritingQuestions,
   ...bibleQuestions,
 ];
+
+export const MASTERY_QUIZ_QUESTIONS = masteryQuizQuestions;
+export const ALL_KNOWN_QUESTIONS = [...ALL_QUESTIONS, ...MASTERY_QUIZ_QUESTIONS];
 
 export const FINALS_QUESTIONS = ALL_QUESTIONS.filter((q) => !q.optional);
 
@@ -58,8 +62,8 @@ export const ZONE_CONFIG = {
   },
   mastery_exam: {
     id: 'mastery_exam',
-    label: 'Mastery Exam',
-    tacticalRole: '15Q Official Readiness Check (100 XP / 500 XP)',
+    label: 'Final Chance Quiz',
+    tacticalRole: '20 New Questions • One Attempt (100 XP / 500 XP)',
     subjects: ['History', 'Geography', 'Literature', 'Poetry & Writing', 'Bible'],
     pitchZ: 0,
     accent: '#a855f7',
@@ -67,7 +71,7 @@ export const ZONE_CONFIG = {
 };
 
 export function getQuestionById(id) {
-  return ALL_QUESTIONS.find((q) => q.id === id) || null;
+  return ALL_KNOWN_QUESTIONS.find((q) => q.id === id) || null;
 }
 
 export function questionPool({ focusSubject = null, focusSkill = null, flaggedIds = [] } = {}) {
@@ -98,7 +102,7 @@ export function prepareShuffledQuestion(question) {
 }
 
 /**
- * Adaptive Spaced-Repetition Selector for Humanities fixtures & subject drills.
+ * Adaptive Spaced-Repetition Selector for Humanities practice fixtures & subject drills.
  */
 export function pickNextQuestion({
   zoneId,
@@ -161,37 +165,14 @@ export function pickNextQuestion({
 }
 
 /**
- * Builds a balanced 15-question Humanities Mastery Exam deck:
- * 3 questions from each of the 5 Humanities pillars
- * (History, Geography, Literature, Poetry & Writing, Bible),
- * prioritizing comprehension/difficulty 2-3 & missed/unmastered items.
+ * Builds the fresh 20-question One-Chance Humanities Mastery Quiz deck
+ * using the 20 brand-new questions (4 per Humanities pillar) with shuffled choices and order.
  */
-export function buildMasteryExamDeck(questionStats = {}, missedQueue = [], flaggedIds = []) {
-  const flagged = new Set(flaggedIds);
-  const missedSet = new Set(missedQueue.map((m) => m.id));
-  const deck = [];
-
-  SUBJECTS.forEach((subj) => {
-    const subjPool = FINALS_QUESTIONS.filter((q) => q.subject === subj && !flagged.has(q.id));
-    const ranked = subjPool
-      .map((q) => {
-        const stat = questionStats[q.id];
-        const missedBoost = missedSet.has(q.id) ? 4 : 0;
-        const diffBoost = q.difficulty >= 2 ? 2 : 0;
-        const unmasteredBoost = !stat || stat.correctStreak < 2 ? 2 : 0;
-        return {
-          q,
-          score: missedBoost + diffBoost + unmasteredBoost + Math.random() * 2.5,
-        };
-      })
-      .sort((a, b) => b.score - a.score);
-
-    const selected = ranked.slice(0, 3).map((item) => ({
-      ...prepareShuffledQuestion(item.q),
-      isSpacedReview: missedSet.has(item.q.id),
-    }));
-    deck.push(...selected);
-  });
+export function buildFreshMasteryQuizDeck() {
+  const deck = MASTERY_QUIZ_QUESTIONS.map((q) => ({
+    ...prepareShuffledQuestion(q),
+    isSpacedReview: false,
+  }));
 
   for (let i = deck.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));

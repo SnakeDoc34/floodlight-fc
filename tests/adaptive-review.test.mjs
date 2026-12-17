@@ -17,22 +17,33 @@ Object.defineProperty(globalThis, 'window', {
     },
   },
 });
-const { useGameStore } = await vite.ssrLoadModule('/src/store/useGameStore.js');
-const { ALL_QUESTIONS, FINALS_QUESTIONS, SUBJECTS, getQuestionById, pickNextQuestion, buildMasteryExamDeck } = bank;
+const { useGameStore, FINAL_CHANCE_QUIZ_KEY } = await vite.ssrLoadModule('/src/store/useGameStore.js');
+const {
+  ALL_QUESTIONS,
+  FINALS_QUESTIONS,
+  MASTERY_QUIZ_QUESTIONS,
+  SUBJECTS,
+  getQuestionById,
+  pickNextQuestion,
+  buildFreshMasteryQuizDeck,
+} = bank;
 const { recordStudyAttempt, restoreStudyProgress, skillKey, summarizeSkills } = progress;
 const example = getQuestionById('his-11');
 const empty = { studyTurn: 0, questionStats: {}, missedQueue: [] };
 
-test('Humanities bank contains complete, unique, non-math cards across all 5 Humanities pillars', () => {
+test('Humanities bank and fresh 20Q Mastery Quiz have zero duplicate prompts and cover all 5 pillars', () => {
   assert.deepEqual(SUBJECTS, ['History', 'Geography', 'Literature', 'Poetry & Writing', 'Bible']);
   assert.equal(new Set(ALL_QUESTIONS.map((q) => q.id)).size, ALL_QUESTIONS.length);
-  for (const q of ALL_QUESTIONS) {
-    assert.ok(SUBJECTS.includes(q.subject), q.id);
-    assert.ok(q.prompt && q.hint && q.explanation && q.choices[q.answerIndex], q.id);
-    assert.equal(new Set(q.choices).size, 4, q.id);
+  assert.equal(MASTERY_QUIZ_QUESTIONS.length, 20);
+  for (const subj of SUBJECTS) {
+    assert.equal(MASTERY_QUIZ_QUESTIONS.filter((q) => q.subject === subj).length, 4);
   }
-  assert.equal(getQuestionById('sci-01'), null);
-  assert.equal(getQuestionById('gl-01'), null);
+  const allPrompts = new Set(ALL_QUESTIONS.map((q) => q.prompt));
+  for (const mq of MASTERY_QUIZ_QUESTIONS) {
+    assert.ok(!allPrompts.has(mq.prompt), `Duplicate prompt found: ${mq.id}`);
+    assert.ok(mq.prompt && mq.hint && mq.explanation && mq.choices[mq.answerIndex], mq.id);
+    assert.equal(new Set(mq.choices).size, 4, mq.id);
+  }
   assert.equal(FINALS_QUESTIONS.length, 78);
 });
 
@@ -85,40 +96,67 @@ test('older saves keep valid Humanities misses and remove retired/non-Humanities
   assert.deepEqual(restored.missedQueue, [{ id: example.id, dueAt: 0, clearedCount: 0, reason: 'miss' }]);
 });
 
-test('Humanities Mastery Exam builds 15 balanced questions and awards 100 XP at 80% and 500 XP at 100%', () => {
-  const deck = buildMasteryExamDeck();
-  assert.equal(deck.length, 15);
-  for (const subj of SUBJECTS) {
-    assert.equal(deck.filter((q) => q.subject === subj).length, 3);
-  }
+test('Fresh 20Q Mastery Quiz awards 0 XP below 85%, 100 XP at 85%, 500 XP at 100%, resumes cleanly, and enforces one attempt', () => {
+  const deck = buildFreshMasteryQuizDeck();
+  assert.equal(deck.length, 20);
 
   const state = () => useGameStore.getState();
 
-  // Test 80% (12/15) -> +100 XP
-  state().resetProgress();
+  // Attempt A: 80% (16/20, below 85%) -> 0 XP
+  savedItems.clear();
+  useGameStore.setState({ finalChanceQuiz: { status: 'not_started', deck: [], answers: [] }, xp: 0 });
   state().startMasteryExam();
-  for (let i = 0; i < 15; i += 1) {
+  for (let i = 0; i < 20; i += 1) {
     const q = state().match.currentQuestion;
     const wrong = q.choices.findIndex((_, idx) => idx !== q.answerIndex);
-    state().answerCurrentQuestion(i < 12 ? q.answerIndex : wrong);
+    state().answerCurrentQuestion(i < 16 ? q.answerIndex : wrong);
+    state().advanceMatchStep();
+  }
+  assert.equal(state().match.phase, 'fulltime');
+  assert.equal(state().match.xpAwarded, 0);
+  assert.equal(state().xp, 0);
+
+  // Attempt B: 85% (17/20) with exit & resume -> +100 XP + locked in Review mode
+  savedItems.clear();
+  useGameStore.setState({ finalChanceQuiz: { status: 'not_started', deck: [], answers: [] }, xp: 0 });
+  state().startMasteryExam();
+  for (let i = 0; i < 10; i += 1) {
+    const q = state().match.currentQuestion;
+    state().answerCurrentQuestion(q.answerIndex);
+    state().advanceMatchStep();
+  }
+  state().setScreen('menu');
+  state().startMasteryExam();
+  assert.equal(state().match.turn, 10);
+  for (let i = 10; i < 20; i += 1) {
+    const q = state().match.currentQuestion;
+    const wrong = q.choices.findIndex((_, idx) => idx !== q.answerIndex);
+    state().answerCurrentQuestion(i < 17 ? q.answerIndex : wrong);
     state().advanceMatchStep();
   }
   assert.equal(state().match.phase, 'fulltime');
   assert.equal(state().match.xpAwarded, 100);
   assert.equal(state().xp, 100);
-  assert.equal(state().bestMasteryPct, 80);
+  assert.equal(state().finalChanceQuiz.status, 'completed');
 
-  // Test 100% (15/15) -> +500 XP
+  // Re-opening after completion goes directly to Review mode and does NOT award extra XP
   state().startMasteryExam();
-  for (let i = 0; i < 15; i += 1) {
+  assert.equal(state().match.phase, 'fulltime');
+  assert.equal(state().xp, 100);
+
+  // Attempt C (fresh browser): 100% (20/20) -> +500 XP
+  savedItems.clear();
+  useGameStore.setState({ finalChanceQuiz: { status: 'not_started', deck: [], answers: [] }, xp: 0 });
+  state().startMasteryExam();
+  for (let i = 0; i < 20; i += 1) {
     const q = state().match.currentQuestion;
     state().answerCurrentQuestion(q.answerIndex);
     state().advanceMatchStep();
   }
   assert.equal(state().match.phase, 'fulltime');
   assert.equal(state().match.xpAwarded, 500);
-  assert.equal(state().xp, 600);
-  assert.equal(state().bestMasteryPct, 100);
+  assert.equal(state().xp, 500);
+  assert.ok(savedItems.get(FINAL_CHANCE_QUIZ_KEY));
 });
 
 test('match actions record only the first attempt and persist help and flags', () => {

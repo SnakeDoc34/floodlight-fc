@@ -1,11 +1,11 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import {
-  ALL_QUESTIONS,
+  ALL_KNOWN_QUESTIONS,
   FINALS_QUESTIONS,
   SUBJECTS,
   ZONE_CONFIG,
-  buildMasteryExamDeck,
+  buildFreshMasteryQuizDeck,
   pickNextQuestion,
   questionPool,
 } from '../data/questionBank';
@@ -21,6 +21,21 @@ import {
   TOURNAMENTS,
 } from '../data/catalog';
 import { soundManager } from '../engine/SoundManager';
+
+export const FINAL_CHANCE_QUIZ_KEY = 'ffc-humanities-final-quiz-20261217';
+
+const INITIAL_FINAL_CHANCE_QUIZ = {
+  status: 'not_started', // 'not_started' | 'in_progress' | 'completed'
+  deck: [],
+  answers: [], // [{ questionId, subject, topic, prompt, chosenIndex, chosenText, correctText, explanation, isCorrect }]
+  correctCount: 0,
+  scorePct: 0,
+  xpAwarded: 0,
+  coinsEarned: 0,
+  masteryTier: null, // 'perfect_100' | 'mastery_80' | 'below_80'
+  breakdown: {},
+  completedAt: null,
+};
 
 const INITIAL_MATCH = {
   active: false,
@@ -67,6 +82,30 @@ function readLegacyExamXp() {
     return Number.isFinite(parsed?.xp) ? parsed.xp : 0;
   } catch {
     return 0;
+  }
+}
+
+function readPersistedFinalChanceQuiz() {
+  if (typeof window === 'undefined' || !window.localStorage) return null;
+  try {
+    const raw = window.localStorage.getItem(FINAL_CHANCE_QUIZ_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && ['not_started', 'in_progress', 'completed'].includes(parsed.status)) {
+      return parsed;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function writePersistedFinalChanceQuiz(quizState) {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  try {
+    window.localStorage.setItem(FINAL_CHANCE_QUIZ_KEY, JSON.stringify(quizState));
+  } catch {
+    // ignore storage quota errors
   }
 }
 
@@ -155,8 +194,8 @@ export function computeClubOvr({ unlockedSquad, bootLevel, questionStats, xp = 0
   }, 0);
   const bootBoost = BOOT_TIERS[bootLevel]?.ovrBoost || 0;
   const mastery = computeSubjectMastery(questionStats);
-  const totalStars = Object.values(mastery).reduce((s, m) => s + m.stars, 0); // max 25
-  const starBoost = Math.floor(totalStars / 3); // up to +8
+  const totalStars = Object.values(mastery).reduce((s, m) => s + m.stars, 0);
+  const starBoost = Math.floor(totalStars / 3);
   const xpBoost = Math.min(4, Math.floor(xp / 250));
   const raw = 70 + Math.min(13, Math.round(squadBoost * 0.6)) + bootBoost + starBoost + xpBoost;
   return Math.min(99, Math.max(70, raw));
@@ -166,11 +205,11 @@ export const useGameStore = create(
   persist(
     (set, get) => ({
       // Navigation & Camera
-      screen: 'menu', // 'menu' | 'match' | 'training' | 'packs' | 'clubhouse' | 'report'
-      cameraState: 'orbit', // 'orbit' | 'sideline' | 'whip_pan' | 'bullet_time' | 'tunnel'
+      screen: 'menu',
+      cameraState: 'orbit',
       ballPos: [0, 0.32, 0],
       ballTarget: [0, 0.32, 0],
-      ballMode: 'idle', // 'idle' | 'pass' | 'power_shot' | 'goal' | 'save'
+      ballMode: 'idle',
       goalEventId: 0,
       crossbarEventId: 0,
       activeMinigame: null,
@@ -179,6 +218,7 @@ export const useGameStore = create(
       xp: readLegacyExamXp(),
       bestMasteryPct: 0,
       masteryExamHistory: [],
+      finalChanceQuiz: readPersistedFinalChanceQuiz() || { ...INITIAL_FINAL_CHANCE_QUIZ },
       coins: 180,
       bootLevel: 0,
       unlockedSquad: ['sq_ryder_10'],
@@ -248,16 +288,120 @@ export const useGameStore = create(
 
       setReducedMotion: (val) => set({ reducedMotion: val }),
 
-      // Start Official 15-Question Humanities Mastery Exam
+      // Start, Resume, or Review the One-Chance Fresh Humanities Mastery Quiz (20 New Questions)
       startMasteryExam: () => {
         const state = get();
-        const deck = buildMasteryExamDeck(state.questionStats, state.missedQueue, state.flaggedIds);
+        const savedQuiz = readPersistedFinalChanceQuiz() || state.finalChanceQuiz;
+
+        // If already completed, open locked Review Verdict (one attempt only!)
+        if (savedQuiz?.status === 'completed') {
+          const missedItems = (savedQuiz.answers || [])
+            .filter((a) => !a.isCorrect)
+            .map((a) => ({
+              id: a.questionId,
+              subject: a.subject,
+              topic: a.topic,
+              prompt: a.prompt,
+              wrongAnswer: a.chosenText,
+              correctAnswer: a.correctText,
+              explanation: a.explanation,
+            }));
+          soundManager.playUiClick();
+          set({
+            screen: 'match',
+            cameraState: 'orbit',
+            ballMode: 'idle',
+            activeMinigame: null,
+            finalChanceQuiz: savedQuiz,
+            match: {
+              ...INITIAL_MATCH,
+              active: true,
+              isMasteryExam: true,
+              examDeck: savedQuiz.deck || [],
+              examBreakdown: savedQuiz.breakdown || {},
+              examMissedItems: missedItems,
+              xpAwarded: savedQuiz.xpAwarded || 0,
+              masteryTier: savedQuiz.masteryTier || 'below_80',
+              coinsEarned: savedQuiz.coinsEarned || 0,
+              turn: (savedQuiz.deck || []).length,
+              questionsPerHalf: (savedQuiz.deck || []).length || 20,
+              correctCount: savedQuiz.correctCount || 0,
+              attemptCount: (savedQuiz.deck || []).length || 20,
+              phase: 'fulltime',
+            },
+          });
+          return;
+        }
+
+        // If in progress, resume cleanly at exact saved turn & answers
+        if (savedQuiz?.status === 'in_progress' && Array.isArray(savedQuiz.deck) && savedQuiz.deck.length > 0) {
+          const answeredCount = savedQuiz.answers?.length || 0;
+          if (answeredCount < savedQuiz.deck.length) {
+            const currentQ = savedQuiz.deck[answeredCount];
+            const missedItems = (savedQuiz.answers || [])
+              .filter((a) => !a.isCorrect)
+              .map((a) => ({
+                id: a.questionId,
+                subject: a.subject,
+                topic: a.topic,
+                prompt: a.prompt,
+                wrongAnswer: a.chosenText,
+                correctAnswer: a.correctText,
+                explanation: a.explanation,
+              }));
+            const awayCount = (savedQuiz.answers || []).filter((a) => !a.isCorrect).length;
+            const correctCount = (savedQuiz.answers || []).filter((a) => a.isCorrect).length;
+            soundManager.playWhistle(false);
+            set({
+              screen: 'match',
+              cameraState: 'sideline',
+              ballPos: [0, 0.32, 0],
+              ballTarget: [0, 0.32, 0],
+              ballMode: 'idle',
+              activeMinigame: null,
+              finalChanceQuiz: savedQuiz,
+              match: {
+                ...INITIAL_MATCH,
+                active: true,
+                isMasteryExam: true,
+                examDeck: savedQuiz.deck,
+                examBreakdown: savedQuiz.breakdown || {},
+                examMissedItems: missedItems,
+                tournamentId: 'world_championship',
+                turn: answeredCount,
+                questionsPerHalf: savedQuiz.deck.length,
+                zoneId: 'mastery_exam',
+                correctCount,
+                attemptCount: answeredCount,
+                awayScore: awayCount,
+                homeScore: Math.floor(correctCount / 3),
+                coinsEarned: savedQuiz.coinsEarned || 0,
+                ...showQuestion(
+                  currentQ,
+                  savedQuiz.deck.slice(0, answeredCount).map((q) => q.id)
+                ),
+              },
+            });
+            return;
+          }
+        }
+
+        // Start fresh One-Chance attempt
+        const deck = buildFreshMasteryQuizDeck();
         if (!deck.length) return;
         const firstQ = deck[0];
         const initialBreakdown = {};
         SUBJECTS.forEach((s) => {
           initialBreakdown[s] = { correct: 0, total: 0 };
         });
+
+        const freshQuizState = {
+          ...INITIAL_FINAL_CHANCE_QUIZ,
+          status: 'in_progress',
+          deck,
+          breakdown: initialBreakdown,
+        };
+        writePersistedFinalChanceQuiz(freshQuizState);
 
         soundManager.playWhistle(true);
         soundManager.playCrowdSwell(1.1);
@@ -269,6 +413,7 @@ export const useGameStore = create(
           ballTarget: [0, 0.32, 0],
           ballMode: 'idle',
           activeMinigame: null,
+          finalChanceQuiz: freshQuizState,
           match: {
             ...INITIAL_MATCH,
             active: true,
@@ -288,7 +433,7 @@ export const useGameStore = create(
         });
       },
 
-      // Start Match
+      // Start Regular Study Fixture or Focused Drill
       startMatch: (tournamentId = 'local_derby', focusSubject = null, focusSkill = null) => {
         const tournament = TOURNAMENTS.find((t) => t.id === tournamentId) || TOURNAMENTS[0];
         const state = get();
@@ -379,7 +524,7 @@ export const useGameStore = create(
           m.clockStartedAt === null ? null : m.elapsedMs + performance.now() - m.clockStartedAt;
         globalThis.recordFamilyAnswer?.(
           q.subject,
-          (m.isMasteryExam ? 'Mastery · ' : '') + (q.topic ? `${q.topic} · ` : '') + q.prompt,
+          (m.isMasteryExam ? 'Final Chance · ' : '') + (q.topic ? `${q.topic} · ` : '') + q.prompt,
           isCorrect,
           assisted,
           isRecovery,
@@ -418,8 +563,11 @@ export const useGameStore = create(
           attemptCount: m.attemptCount + Number(!isRecovery && (!assisted || !isCorrect)),
         };
 
-        // DEDICATED HUMANITIES MASTERY EXAM BRANCH
+        // ONE-CHANCE HUMANITIES MASTERY QUIZ BRANCH
         if (m.isMasteryExam) {
+          // Guard against duplicate locks on same question index
+          if ((state.finalChanceQuiz.answers?.length || 0) !== m.turn) return;
+
           const prevSubj = m.examBreakdown[q.subject] || { correct: 0, total: 0 };
           const nextBreakdown = {
             ...m.examBreakdown,
@@ -428,6 +576,18 @@ export const useGameStore = create(
               total: prevSubj.total + 1,
             },
           };
+          const answerRecord = {
+            questionId: q.id,
+            subject: q.subject,
+            topic: q.topic,
+            prompt: q.prompt,
+            chosenIndex: choiceIndex,
+            chosenText: q.choices[choiceIndex],
+            correctText: q.choices[q.answerIndex],
+            explanation: q.explanation,
+            isCorrect,
+          };
+          const nextQuizAnswers = [...(state.finalChanceQuiz.answers || []), answerRecord];
           const nextExamMissed = isCorrect
             ? m.examMissedItems
             : [
@@ -447,6 +607,17 @@ export const useGameStore = create(
           const newMomentum = isCorrect
             ? Math.min(100, m.momentum + 15)
             : Math.max(10, m.momentum - 15);
+          const coinsDelta = isCorrect ? 15 : 0;
+
+          const nextQuizState = {
+            ...state.finalChanceQuiz,
+            status: 'in_progress',
+            answers: nextQuizAnswers,
+            correctCount: matchAccuracy.correctCount,
+            coinsEarned: (state.finalChanceQuiz.coinsEarned || 0) + coinsDelta,
+            breakdown: nextBreakdown,
+          };
+          writePersistedFinalChanceQuiz(nextQuizState);
 
           if (isCorrect) {
             soundManager.playKick(1.1);
@@ -455,7 +626,8 @@ export const useGameStore = create(
             if (scoredGoal) setTimeout(() => soundManager.playGoalFanfare(), 350);
 
             set({
-              coins: state.coins + 15,
+              coins: state.coins + coinsDelta,
+              finalChanceQuiz: nextQuizState,
               ...studyUpdate,
               cameraState: scoredGoal ? 'bullet_time' : 'whip_pan',
               ballPos: scoredGoal ? [0, 0.32, -12] : state.ballTarget,
@@ -472,7 +644,7 @@ export const useGameStore = create(
                 streak: newStreak,
                 momentum: newMomentum,
                 homeScore: m.homeScore + (scoredGoal ? 1 : 0),
-                coinsEarned: m.coinsEarned + 15,
+                coinsEarned: m.coinsEarned + coinsDelta,
                 ...finishedClock,
                 ...matchAccuracy,
                 examBreakdown: nextBreakdown,
@@ -482,6 +654,7 @@ export const useGameStore = create(
           } else {
             soundManager.playWrongTackle();
             set({
+              finalChanceQuiz: nextQuizState,
               ...studyUpdate,
               cameraState: 'sideline',
               ballTarget: [(Math.random() - 0.5) * 8, 0.32, 12],
@@ -669,26 +842,49 @@ export const useGameStore = create(
 
         if (m.isMasteryExam) {
           if (m.phase === 'fulltime') return;
-          const totalQ = m.examDeck.length || 15;
+          const totalQ = m.examDeck.length || 20;
           if (nextTurn >= totalQ) {
+            // If already finalized, avoid double-crediting XP
+            if (state.finalChanceQuiz.status === 'completed') {
+              set({
+                cameraState: 'orbit',
+                ballMode: 'idle',
+                match: { ...m, turn: nextTurn, phase: 'fulltime' },
+              });
+              return;
+            }
+
             const scorePct = Math.round((m.correctCount / totalQ) * 100);
             let xpAwarded = 0;
-            let masteryTier = 'keep_pushing';
+            let masteryTier = 'below_85';
             let bonusCoins = 35;
 
             if (scorePct === 100) {
               xpAwarded = 500;
               masteryTier = 'perfect_100';
-              bonusCoins = 160;
+              bonusCoins = 200;
               soundManager.playGoalFanfare();
             } else if (m.correctCount * 100 >= 85 * totalQ) {
               xpAwarded = 100;
               masteryTier = 'mastery_85';
-              bonusCoins = 90;
+              bonusCoins = 100;
               soundManager.playGoalFanfare();
             } else {
               soundManager.playWhistle(true);
             }
+
+            const completedQuizState = {
+              ...state.finalChanceQuiz,
+              status: 'completed',
+              correctCount: m.correctCount,
+              scorePct,
+              xpAwarded,
+              coinsEarned: m.coinsEarned + bonusCoins,
+              masteryTier,
+              breakdown: m.examBreakdown,
+              completedAt: Date.now(),
+            };
+            writePersistedFinalChanceQuiz(completedQuizState);
 
             const examRecord = {
               id: `exam_${Date.now()}`,
@@ -706,6 +902,7 @@ export const useGameStore = create(
               coins: state.coins + bonusCoins,
               bestMasteryPct: Math.max(state.bestMasteryPct || 0, scorePct),
               masteryExamHistory: [examRecord, ...(state.masteryExamHistory || [])].slice(0, 20),
+              finalChanceQuiz: completedQuizState,
               cameraState: 'orbit',
               ballMode: 'idle',
               match: {
@@ -1017,10 +1214,11 @@ export const useGameStore = create(
       exportSaveJSON: () => {
         const s = get();
         const payload = {
-          version: 3,
+          version: 4,
           xp: s.xp,
           bestMasteryPct: s.bestMasteryPct,
           masteryExamHistory: s.masteryExamHistory,
+          finalChanceQuiz: s.finalChanceQuiz,
           coins: s.coins,
           bootLevel: s.bootLevel,
           unlockedSquad: s.unlockedSquad,
@@ -1049,10 +1247,15 @@ export const useGameStore = create(
           if (!data || typeof data.coins !== 'number') {
             return { ok: false, error: 'Invalid Floodlight FC save format.' };
           }
+          const importedQuiz = data.finalChanceQuiz || readPersistedFinalChanceQuiz() || { ...INITIAL_FINAL_CHANCE_QUIZ };
+          if (importedQuiz?.status && importedQuiz.status !== 'not_started') {
+            writePersistedFinalChanceQuiz(importedQuiz);
+          }
           set({
             xp: Number.isFinite(data.xp) ? data.xp : readLegacyExamXp(),
             bestMasteryPct: Number.isFinite(data.bestMasteryPct) ? data.bestMasteryPct : 0,
             masteryExamHistory: Array.isArray(data.masteryExamHistory) ? data.masteryExamHistory : [],
+            finalChanceQuiz: importedQuiz,
             coins: data.coins ?? 180,
             bootLevel: data.bootLevel ?? 0,
             unlockedSquad: Array.isArray(data.unlockedSquad) ? data.unlockedSquad : ['sq_ryder_10'],
@@ -1065,7 +1268,7 @@ export const useGameStore = create(
             equippedTrail: data.equippedTrail || 'classic_white',
             equippedExplosion: data.equippedExplosion || 'confetti',
             perks: data.perks || { varReview: 2, superSub: 1, doubleCoins: 1 },
-            ...restoreStudyProgress(data, ALL_QUESTIONS),
+            ...restoreStudyProgress(data, ALL_KNOWN_QUESTIONS),
             match: { ...INITIAL_MATCH },
             screen: 'menu',
             cameraState: 'orbit',
@@ -1079,10 +1282,12 @@ export const useGameStore = create(
       },
 
       resetProgress: () => {
+        const persistedQuiz = readPersistedFinalChanceQuiz();
         set({
           xp: 0,
           bestMasteryPct: 0,
           masteryExamHistory: [],
+          finalChanceQuiz: persistedQuiz || { ...INITIAL_FINAL_CHANCE_QUIZ },
           coins: 180,
           bootLevel: 0,
           unlockedSquad: ['sq_ryder_10'],
@@ -1112,17 +1317,20 @@ export const useGameStore = create(
       merge: (saved, current) => {
         if (!saved) return current;
         const legacyXp = readLegacyExamXp();
+        const persistedQuiz = readPersistedFinalChanceQuiz();
         return {
           ...current,
           ...saved,
           xp: Number.isFinite(saved.xp) ? Math.max(saved.xp, legacyXp) : legacyXp,
-          ...restoreStudyProgress(saved, ALL_QUESTIONS),
+          finalChanceQuiz: persistedQuiz || saved.finalChanceQuiz || current.finalChanceQuiz,
+          ...restoreStudyProgress(saved, ALL_KNOWN_QUESTIONS),
         };
       },
       partialize: (state) => ({
         xp: state.xp,
         bestMasteryPct: state.bestMasteryPct,
         masteryExamHistory: state.masteryExamHistory,
+        finalChanceQuiz: state.finalChanceQuiz,
         coins: state.coins,
         bootLevel: state.bootLevel,
         unlockedSquad: state.unlockedSquad,

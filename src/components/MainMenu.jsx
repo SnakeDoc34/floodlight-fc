@@ -25,7 +25,7 @@ import { SUBJECTS } from '../data/questionBank';
 
 export function MainMenu({ onOpenSettings }) {
   const xp = useGameStore((s) => s.xp);
-  const bestMasteryPct = useGameStore((s) => s.bestMasteryPct);
+  const finalChanceQuiz = useGameStore((s) => s.finalChanceQuiz);
   const coins = useGameStore((s) => s.coins);
   const bootLevel = useGameStore((s) => s.bootLevel);
   const unlockedSquad = useGameStore((s) => s.unlockedSquad);
@@ -42,6 +42,10 @@ export function MainMenu({ onOpenSettings }) {
   const mastery = computeSubjectMastery(questionStats);
   const totalStars = Object.values(mastery).reduce((sum, m) => sum + m.stars, 0);
   const xpRank = computeXpRank(xp);
+
+  const quizStatus = finalChanceQuiz?.status || 'not_started';
+  const quizAnswered = finalChanceQuiz?.answers?.length || 0;
+  const quizTotal = finalChanceQuiz?.deck?.length || 20;
 
   const currentTournament =
     TOURNAMENTS.find((t) => t.id === selectedTournament) || TOURNAMENTS[0];
@@ -95,25 +99,27 @@ export function MainMenu({ onOpenSettings }) {
 
       {/* Center Content */}
       <main className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 my-auto py-2 min-h-0 overflow-y-auto custom-scroll">
-        {/* Left: Mastery Exam Banner + Matchday Selector */}
+        {/* Left: One-Chance Fresh Mastery Quiz + Matchday Selector */}
         <section className="lg:col-span-7 flex flex-col gap-3">
           <div className="hud-panel-cyan rounded-2xl p-3.5 sm:p-4 border-2 border-purple-400/60 bg-gradient-to-br from-purple-950/60 via-slate-900/90 to-slate-950/90 space-y-2.5">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/25 border border-purple-400/50 text-purple-200 text-[10px] font-bold uppercase tracking-widest mb-1">
-                  <GraduationCap className="w-3.5 h-3.5" /> Tomorrow&apos;s Test Readiness
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 text-[10px] font-bold uppercase tracking-widest mb-1">
+                  <GraduationCap className="w-3.5 h-3.5" /> One More Chance • 20 Brand-New Questions
                 </div>
                 <h2 className="font-broadcast text-lg sm:text-xl font-bold text-white leading-tight">
-                  Humanities Mastery Exam (15 Questions)
+                  Fresh Humanities Mastery Quiz
                 </h2>
                 <p className="text-xs text-slate-300 mt-0.5">
-                  3 questions per pillar: History, Geography, Literature, Poetry &amp; Writing, Bible.
+                  One official attempt (4 new questions per pillar). Locked answers are final—pause &amp; resume anytime.
                 </p>
               </div>
-              {bestMasteryPct > 0 && (
-                <div className="px-3 py-1 rounded-xl bg-slate-950/80 border border-purple-400/40 text-center">
-                  <p className="text-[10px] uppercase text-slate-400">Best</p>
-                  <p className="font-mono font-bold text-sm text-purple-300">{bestMasteryPct}%</p>
+              {quizStatus === 'completed' && (
+                <div className="px-3 py-1 rounded-xl bg-slate-950/80 border border-purple-400/50 text-center">
+                  <p className="text-[10px] uppercase text-slate-400">Final Score</p>
+                  <p className="font-mono font-bold text-sm text-purple-200">
+                    {finalChanceQuiz.scorePct}% (+{finalChanceQuiz.xpAwarded} XP)
+                  </p>
                 </div>
               )}
             </div>
@@ -121,10 +127,10 @@ export function MainMenu({ onOpenSettings }) {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
                 <span className="px-2 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200">
-                  85%+ = +100 XP
+                  85%+ (17/20) = +100 XP
                 </span>
                 <span className="px-2 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200">
-                  100% = +500 XP
+                  100% (20/20) = +500 XP
                 </span>
               </div>
               <button
@@ -133,7 +139,13 @@ export function MainMenu({ onOpenSettings }) {
                 className="w-full sm:w-auto px-4 py-2 rounded-xl bg-gradient-to-r from-purple-400 via-fuchsia-400 to-amber-300 hover:brightness-110 text-slate-950 font-broadcast font-bold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg transition"
               >
                 <GraduationCap className="w-4 h-4" />
-                <span>START MASTERY EXAM</span>
+                <span>
+                  {quizStatus === 'completed'
+                    ? 'REVIEW QUIZ RESULTS'
+                    : quizStatus === 'in_progress'
+                    ? `RESUME QUIZ (${quizAnswered}/${quizTotal})`
+                    : 'START ONE-CHANCE QUIZ'}
+                </span>
               </button>
             </div>
           </div>
@@ -145,7 +157,7 @@ export function MainMenu({ onOpenSettings }) {
                   Study Fixtures &amp; Halftime Arcade
                 </p>
                 <h2 className="font-broadcast text-base sm:text-lg font-bold text-white">
-                  Kick Off Humanities Match
+                  Warm Up: Kick Off Humanities Match
                 </h2>
               </div>
               {missedQueue.length > 0 && (

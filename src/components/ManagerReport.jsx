@@ -168,7 +168,7 @@ export function ManagerReport() {
               onClick={startMasteryExam}
               className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-purple-400 to-amber-300 text-slate-950 font-bold text-xs flex items-center gap-1.5"
             >
-              <GraduationCap className="w-3.5 h-3.5" /> Start 15Q Mastery Exam
+              <GraduationCap className="w-3.5 h-3.5" /> Open Fresh 20Q Mastery Quiz
             </button>
           </div>
           <table className="w-full text-left text-xs sm:text-sm border-collapse">
