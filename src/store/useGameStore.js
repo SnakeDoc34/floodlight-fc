@@ -1360,7 +1360,7 @@ export const useGameStore = create(
 ;(()=>{
  if(typeof window==='undefined'||!window.crypto?.randomUUID)return
  try{
- const game='soccer',base='study-sync-'+game,url='https://atlas-after-hours.drmcnew.chatgpt.site/submit'
+ const game='soccer',base='study-sync-'+game,url='https://mcnew-learning-backend-874241263219.us-east1.run.app/submit'
  const link=location.hash.match(/^#study=([\w-]{24})$/)
  let code=localStorage.getItem(base)
  if(link){code=link[1];history.replaceState(null,'',location.pathname+location.search);localStorage.setItem(base,code)}

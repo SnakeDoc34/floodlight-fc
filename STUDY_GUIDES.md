@@ -1,9 +1,9 @@
-# Floodlight FC — Ryder's Non-Math Finals Study Guide (Fall 2026)
+# Floodlight FC — Primary E Non-Math Study Guide (Fall 2026)
 
 > **Instructions for Game Engine / Question Generator:**
 > - **STRICTLY EXCLUDE ALL MATH.**
-> - Prioritize the **Core Finals Focus** items from Mrs. Corcoran's December 8 review guides (Science Final + Lab Oral, Latin & Grammar Final, and Humanities Final).
-> - Use the **Expanded Pool** details (drawn from Ryder's *Fall 2026 Semester Cumulative Review*) to generate rich, varied multiple-choice questions, hints, and explanations without straying off-topic.
+> - Prioritize the **Core Finals Focus** items from the assigned review guides (Science Final + Lab Oral, Latin & Grammar Final, and Humanities Final).
+> - Use the **Expanded Pool** details (drawn from the *Fall 2026 Semester Cumulative Review*) to generate rich, varied multiple-choice questions, hints, and explanations without straying off-topic.
 > - Preserve the exact classical Protestant Christian framing and scientific definitions below.
 
 ---
