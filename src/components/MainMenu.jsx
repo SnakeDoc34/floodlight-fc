@@ -22,6 +22,7 @@ import {
 } from '../store/useGameStore';
 import { TOURNAMENTS } from '../data/catalog';
 import { SUBJECTS } from '../data/questionBank';
+import { WeeklyPlanModal } from './WeeklyPlanModal';
 
 export function MainMenu({ onOpenSettings }) {
   const xp = useGameStore((s) => s.xp);
@@ -310,6 +311,8 @@ export function MainMenu({ onOpenSettings }) {
             </div>
           </button>
         </section>
+
+        <WeeklyPlanModal />
       </main>
 
       {/* Footer Pitch Zone Legend */}
