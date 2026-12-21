@@ -135,3 +135,36 @@ dialog::backdrop {
   scrollbar-gutter: stable;
   overscroll-behavior: contain;
 }
+
+.book-page {
+  break-after: page;
+  page-break-after: always;
+  min-height: 9.2in;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+  html, body, #root, .companion-root {
+    background: white !important;
+    color: #0f172a !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .no-print, canvas, .hud-panel, .hud-panel-cyan {
+    display: none !important;
+  }
+  .print-sheet {
+    max-width: none !important;
+    padding: 0 !important;
+    background: white !important;
+    color: #0f172a !important;
+  }
+  .book-page {
+    min-height: 9.5in;
+    break-after: page;
+    page-break-after: always;
+  }
+}

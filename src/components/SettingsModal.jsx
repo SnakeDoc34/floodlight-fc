@@ -130,7 +130,7 @@ export function SettingsModal({ open, onClose }) {
             Export / Import JSON Save Code
           </h3>
           <label htmlFor="save-json-area" className="text-xs text-slate-400 block">
-            Copy this save JSON to move Ryder&apos;s progress to another iPad or browser, or paste a saved JSON below and click Import.
+            Copy this save JSON to move Science Cup progress to another browser, or paste a saved JSON below and click Import.
           </label>
           <textarea
             id="save-json-area"

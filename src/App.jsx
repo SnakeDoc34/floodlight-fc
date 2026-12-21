@@ -8,7 +8,8 @@ import { MatchHUD } from './components/MatchHUD';
 import { TrainingGround } from './components/TrainingGround';
 import { PackWalkout } from './components/PackWalkout';
 import { LockerRoom } from './components/LockerRoom';
-import { ManagerReport } from './components/ManagerReport';
+import { ParentReport } from './components/ParentReport';
+import { SpecimenWalkout } from './components/SpecimenWalkout';
 import { SettingsModal } from './components/SettingsModal';
 import { MinigameHost } from './minigames/MinigameHost';
 
@@ -46,7 +47,8 @@ export function App() {
       {screen === 'training' && <TrainingGround />}
       {screen === 'packs' && <PackWalkout />}
       {screen === 'clubhouse' && <LockerRoom />}
-      {screen === 'report' && <ManagerReport />}
+      {screen === 'report' && <ParentReport />}
+      <SpecimenWalkout />
 
       {/* Halftime / Power-Shot / Training Arcade Minigame Overlay */}
       <MinigameHost />

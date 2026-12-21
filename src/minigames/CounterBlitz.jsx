@@ -214,7 +214,7 @@ export function CounterBlitz({ source = 'training', onComplete, onClose }) {
               {source === 'halftime' ? 'Halftime Tactical Blitz' : 'Training Ground'}
             </p>
             <h2 className="font-broadcast text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <Zap className="w-5 h-5 text-cyan-400" /> Counter-Attack Blitz • Goals: {goals}
+              <Zap className="w-5 h-5 text-cyan-400" /> Weather Blitz • Goals: {goals}
             </h2>
           </div>
           <div className="flex items-center gap-3">

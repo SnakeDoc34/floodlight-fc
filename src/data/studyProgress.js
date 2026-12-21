@@ -80,7 +80,13 @@ export function recordStudyAttempt(state, question, { isCorrect, assisted, elaps
   let nextReview = null;
 
   if (outcome === 'miss') {
-    nextReview = { id: question.id, dueAt: studyTurn + 2, clearedCount: 0, reason: 'miss' };
+    nextReview = {
+      id: question.id,
+      concept_id: question.concept_ids?.[0] ?? question.skill ?? null,
+      dueAt: studyTurn + 2,
+      clearedCount: 0,
+      reason: 'miss',
+    };
   } else if (assisted) {
     nextReview = {
       id: question.id, dueAt: studyTurn + 2, clearedCount: existing?.clearedCount ?? 0,
@@ -119,6 +125,7 @@ export function restoreStudyProgress(data, questions) {
     .filter((entry) => valid.has(entry?.id))
     .map((entry) => ({
       id: entry.id,
+      concept_id: entry.concept_id ?? null,
       dueAt: Number.isSafeInteger(entry.dueAt) ? Math.min(entry.dueAt, studyTurn + 4) : studyTurn,
       clearedCount: entry.dueAt != null && entry.clearedCount === 1 ? 1 : 0,
       reason: ['miss', 'pace', 'help'].includes(entry.reason) ? entry.reason : 'miss',

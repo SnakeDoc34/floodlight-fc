@@ -1,6 +1,8 @@
-# Floodlight FC — Champions Study Pitch
+# Floodlight FC — Science Cup v0.1
 
-A 3D floodlit soccer study game built for Ryder to master his non-math semester finals (**Science, History, Geography, Literature, Grammar, Latin, and Bible**), ready for GitHub Pages under `SnakeDoc34/floodlight-fc`.
+A 3D floodlit soccer study game for ages 8–10. Preview branch content covers **Cells, Weather, Simple Machines, and the Water Cycle**.
+
+This branch is a preview only and does not change the production site on `main`.
 
 ## Development
 
@@ -8,13 +10,17 @@ A 3D floodlit soccer study game built for Ryder to master his non-math semester 
 npm install
 npm run dev
 npm run build
+npm test
+npm run validate
 ```
 
-## GitHub Pages Deployment
+## Zones
 
-Configured with `base: '/floodlight-fc/'` in `vite.config.js` and automated deployment via `.github/workflows/deploy.yml` on push to `main`.
+- Backline: Cells
+- Midfield: Weather
+- Final Third: Simple Machines
+- Cup Final: Water Cycle + Mixed Science Exam
 
+Missed concepts stay in spaced review until two spaced independent correct answers. Specimen cards unlock as concepts are mastered. The Parent Report can export local progress and print the Companion Pack.
 
-## Adaptive review
-
-Mixed fixtures favor due reviews across pitch zones and keep space for new cards. Subject drills stay in the chosen subject. The Manager’s Report uses recent unassisted answer times, misses, and assistance to suggest what to practice next. Taking longer never costs coins or points. Later independent answers clear missed cards after two spaced successes. Review progress, timing, and flags are stored in the current browser and included in exported save codes.
+Origins questions are intentionally deferred to each family's own framework.

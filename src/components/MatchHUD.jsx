@@ -230,7 +230,7 @@ export function MatchHUD({ paused = false }) {
             <div className="flex items-center gap-2 text-xs font-semibold text-cyan-300 uppercase tracking-wider">
               <span>
                 {match.isMasteryExam
-                  ? 'Final Chance Quiz'
+                  ? 'Mixed Science Exam'
                   : match.half === 1
                   ? '1st Half'
                   : '2nd Half'}
@@ -340,7 +340,7 @@ export function MatchHUD({ paused = false }) {
           <section className="hud-panel-cyan w-full rounded-2xl p-5 sm:p-6 space-y-4 border-2 border-purple-400/70">
             <div className="text-center space-y-2">
               <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-purple-500/25 border border-purple-400/50 text-purple-200 text-xs font-bold uppercase tracking-widest">
-                <GraduationCap className="w-4 h-4" /> Final Chance Humanities Quiz • Locked Result
+                <GraduationCap className="w-4 h-4" /> Mixed Science Exam • Result
               </div>
               <h1 className="font-broadcast text-3xl sm:text-4xl font-bold text-white">
                 {finalExamPct === 100
@@ -351,10 +351,10 @@ export function MatchHUD({ paused = false }) {
               </h1>
               <p className="text-sm text-slate-300">
                 {finalExamPct === 100
-                  ? '20 out of 20! Flawless mastery across all 5 Humanities pillars—Ryder is ready for tomorrow!'
+                  ? 'A perfect mixed science exam. Review the Parent Report to collect any new specimen cards.'
                   : match.correctCount * 100 >= 85 * totalTurns
-                  ? 'Passed 85%+ mastery and earned +100 XP! Review any missed items below before tomorrow.'
-                  : 'Final attempt recorded (0 Mastery XP below 85%). Review the missed items below orally with a parent tonight!'}
+                  ? 'Strong mastery. Review any missed concepts in the Parent Report.'
+                  : 'Exam recorded. Review missed concepts with a parent, then try the spaced-review queue.'}
               </p>
             </div>
 
@@ -421,7 +421,7 @@ export function MatchHUD({ paused = false }) {
               </div>
             ) : (
               <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/40 p-3 flex items-center justify-center gap-2 text-emerald-200 text-sm font-semibold">
-                <CheckCircle2 className="w-5 h-5" /> 20/20 Perfect Sweep! +500 XP Mastery Jackpot Saved!
+                <CheckCircle2 className="w-5 h-5" /> Perfect mixed science exam! Mastery XP saved.
               </div>
             )}
 
@@ -431,7 +431,7 @@ export function MatchHUD({ paused = false }) {
                 onClick={() => setScreen('report')}
                 className="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm flex items-center gap-2"
               >
-                <Award className="w-4 h-4" /> Manager&apos;s Report &amp; Oral Review
+                <Award className="w-4 h-4" /> Parent Report
               </button>
               <button
                 type="button"
@@ -459,8 +459,8 @@ export function MatchHUD({ paused = false }) {
             </h1>
             <p className="text-slate-300 text-sm sm:text-base">
               {match.homeScore > match.awayScore
-                ? 'Victory under the floodlights! Ready for your One-Chance Fresh Humanities Mastery Quiz?'
-                : 'Great Humanities prep! Check any missed items in the Manager\'s Report before taking your One-Chance Quiz.'}
+                ? 'Victory under the floodlights! Ready for the Mixed Science Exam?'
+                : 'Good Science Cup practice. Check missed concepts in the Parent Report.'}
             </p>
             <div className="grid grid-cols-3 gap-3 max-w-lg mx-auto">
               <div className="bg-slate-900/80 border border-slate-700/70 rounded-xl p-3">
@@ -489,7 +489,7 @@ export function MatchHUD({ paused = false }) {
                 className="px-5 py-3 rounded-xl bg-gradient-to-r from-purple-400 to-amber-300 text-slate-950 font-bold text-sm flex items-center gap-2 transition"
               >
                 <GraduationCap className="w-4 h-4" />
-                <span>{quizCompleted ? 'Review Mastery Quiz' : 'Open One-Chance Quiz (20Q)'}</span>
+                <span>{quizCompleted ? 'Review Mixed Exam' : 'Open Mixed Science Exam'}</span>
               </button>
               <button
                 type="button"
@@ -503,7 +503,7 @@ export function MatchHUD({ paused = false }) {
                 onClick={() => setScreen('report')}
                 className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-sm flex items-center gap-2 transition"
               >
-                <Award className="w-4 h-4 text-cyan-300" /> Manager&apos;s Report
+                <Award className="w-4 h-4 text-cyan-300" /> Parent Report
               </button>
               <button
                 type="button"

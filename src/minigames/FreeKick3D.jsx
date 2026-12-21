@@ -260,7 +260,7 @@ export function FreeKick3D({ source = 'training', onComplete, onClose }) {
               {source === 'power_shot' ? 'Streak Power Shot' : source === 'halftime' ? 'Halftime Set-Piece' : 'Training Ground'}
             </p>
             <h2 className="font-broadcast text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <Crosshair className="w-5 h-5 text-cyan-400" /> Top-Bins Free Kick
+              <Crosshair className="w-5 h-5 text-cyan-400" /> Force & Angle Shot
             </h2>
           </div>
           {source === 'training' && (

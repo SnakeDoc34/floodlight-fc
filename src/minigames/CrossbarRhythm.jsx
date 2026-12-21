@@ -131,7 +131,7 @@ export function CrossbarRhythm({ source = 'training', onComplete, onClose }) {
               {source === 'halftime' ? 'Halftime Skill Challenge' : 'Training Ground'}
             </p>
             <h2 className="font-broadcast text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <Flame className="w-5 h-5 text-amber-400" /> Crossbar Frenzy • Juggles: {juggles}/6
+              <Flame className="w-5 h-5 text-amber-400" /> Rhythm Kick • Juggles: {juggles}/6
             </h2>
           </div>
           {source === 'training' && (
