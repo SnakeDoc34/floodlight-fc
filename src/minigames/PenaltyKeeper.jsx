@@ -214,7 +214,7 @@ export function PenaltyKeeper({ source = 'training', onComplete, onClose }) {
               {source === 'halftime' ? 'Halftime Reflex Challenge' : 'Training Ground'}
             </p>
             <h2 className="font-broadcast text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <Shield className="w-5 h-5 text-emerald-400" /> Keeper Reflexes • Saves: {saves}/{totalRounds}
+              <Shield className="w-5 h-5 text-emerald-400" /> Water Cycle Keeper • Saves: {saves}/{totalRounds}
             </h2>
           </div>
           {source === 'training' && (

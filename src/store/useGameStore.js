@@ -11,6 +11,14 @@ import {
 } from '../data/questionBank';
 import { recordStudyAttempt, restoreStudyProgress } from '../data/studyProgress';
 import {
+  createInitialMasteryMap,
+  isConceptMastered,
+  recordConceptMastery,
+} from '../data/mastery';
+import { SCHEMA_VERSION } from '../data/scienceCup/schema';
+import { SCIENCE_QUESTIONS } from '../data/scienceCup/questions';
+import { SPECIMEN_BY_CONCEPT } from '../data/scienceCup/specimenCards';
+import {
   BALL_TRAILS,
   BOOT_TIERS,
   GOAL_EXPLOSIONS,
@@ -22,7 +30,7 @@ import {
 } from '../data/catalog';
 import { soundManager } from '../engine/SoundManager';
 
-export const FINAL_CHANCE_QUIZ_KEY = 'ffc-humanities-final-quiz-20261217';
+export const FINAL_CHANCE_QUIZ_KEY = 'ffc-science-cup-mixed-exam-v01';
 
 const INITIAL_FINAL_CHANCE_QUIZ = {
   status: 'not_started', // 'not_started' | 'in_progress' | 'completed'
@@ -136,13 +144,70 @@ function showQuestion(question, askedThisMatch) {
   };
 }
 
+function utcNow() {
+  return new Date().toISOString();
+}
+
+function makeId(prefix) {
+  if (typeof crypto !== 'undefined' && crypto.randomUUID) return `${prefix}_${crypto.randomUUID()}`;
+  return `${prefix}_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+}
+
+function recordAttemptAndMastery(state, question, {
+  isCorrect,
+  assisted,
+  isRecovery,
+  elapsedMs,
+  mode,
+}) {
+  const now = utcNow();
+  const sessionId = state.sessionId || makeId('session');
+  const firstAttempt = !isRecovery;
+  const attempt = {
+    schema_version: SCHEMA_VERSION,
+    attempt_id: makeId('attempt'),
+    question_id: question.question_id || question.id,
+    question_version: question.version || '1.0.0',
+    concept_ids: question.concept_ids || [],
+    session_id: sessionId,
+    mode,
+    first_attempt: firstAttempt,
+    correctness: Boolean(isCorrect),
+    retry_index: isRecovery ? 1 : 0,
+    active_ms: Number.isFinite(elapsedMs) ? Math.round(elapsedMs) : null,
+    time: now,
+  };
+  const masteryByConcept = recordConceptMastery(state.masteryByConcept, question.concept_ids || [], {
+    questionId: question.id,
+    firstAttempt,
+    correct: isCorrect,
+    hinted: assisted,
+    now,
+  });
+  const newlyUnlocked = [];
+  const unlockedSpecimens = [...(state.unlockedSpecimens || [])];
+  for (const conceptId of question.concept_ids || []) {
+    if (isConceptMastered(masteryByConcept[conceptId]) && !unlockedSpecimens.includes(conceptId)) {
+      unlockedSpecimens.push(conceptId);
+      newlyUnlocked.push(SPECIMEN_BY_CONCEPT[conceptId]);
+    }
+  }
+  return {
+    sessionId,
+    attemptLog: [attempt, ...(state.attemptLog || [])].slice(0, 400),
+    masteryByConcept,
+    unlockedSpecimens,
+    pendingSpecimen: newlyUnlocked[0] || state.pendingSpecimen || null,
+  };
+}
+
 function getSystemReducedMotion() {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 export function computeXpRank(xp = 0) {
-  if (xp >= 1500) return { level: 5, title: 'Humanities Legend', nextAt: null };
+  if (xp >= 1500) return { level: 5, title: 'Science Cup Legend', nextAt: null };
   if (xp >= 800) return { level: 4, title: 'Champions Captain', nextAt: 1500 };
   if (xp >= 400) return { level: 3, title: 'First Team Ace', nextAt: 800 };
   if (xp >= 100) return { level: 2, title: 'Varsity Striker', nextAt: 400 };
@@ -221,7 +286,7 @@ export const useGameStore = create(
       finalChanceQuiz: readPersistedFinalChanceQuiz() || { ...INITIAL_FINAL_CHANCE_QUIZ },
       coins: 180,
       bootLevel: 0,
-      unlockedSquad: ['sq_ryder_10'],
+      unlockedSquad: ['sq_captain_10'],
       unlockedThemes: ['champions_night'],
       unlockedJerseys: ['cyan_strike'],
       unlockedTrails: ['classic_white'],
@@ -243,6 +308,12 @@ export const useGameStore = create(
       missedQueue: [],
       missedLog: [],
       matchHistory: [],
+      schema_version: SCHEMA_VERSION,
+      sessionId: null,
+      attemptLog: [],
+      masteryByConcept: createInitialMasteryMap(),
+      unlockedSpecimens: [],
+      pendingSpecimen: null,
 
       // Active Match
       match: { ...INITIAL_MATCH },
@@ -288,7 +359,7 @@ export const useGameStore = create(
 
       setReducedMotion: (val) => set({ reducedMotion: val }),
 
-      // Start, Resume, or Review the One-Chance Fresh Humanities Mastery Quiz (20 New Questions)
+      // Start, resume, or review the Mixed Science Exam
       startMasteryExam: () => {
         const state = get();
         const savedQuiz = readPersistedFinalChanceQuiz() || state.finalChanceQuiz;
@@ -446,6 +517,7 @@ export const useGameStore = create(
 
         set({
           screen: 'match',
+          sessionId: makeId('session'),
           cameraState: 'sideline',
           ballPos: [0, 0.32, ZONE_CONFIG[initialZone].pitchZ],
           ballTarget: [0, 0.32, ZONE_CONFIG[initialZone].pitchZ],
@@ -522,13 +594,15 @@ export const useGameStore = create(
 
         const liveElapsed =
           m.clockStartedAt === null ? null : m.elapsedMs + performance.now() - m.clockStartedAt;
-        globalThis.recordFamilyAnswer?.(
-          q.subject,
-          (m.isMasteryExam ? 'Final Chance · ' : '') + (q.topic ? `${q.topic} · ` : '') + q.prompt,
-          isCorrect,
-          assisted,
-          isRecovery,
-          liveElapsed
+        Object.assign(
+          studyUpdate,
+          recordAttemptAndMastery(state, q, {
+            isCorrect,
+            assisted,
+            isRecovery,
+            elapsedMs: liveElapsed,
+            mode: m.isMasteryExam ? 'mixed_exam' : isRecovery ? 'recovery' : 'match',
+          })
         );
 
         if (!isRecovery) {
@@ -547,11 +621,14 @@ export const useGameStore = create(
                 subject: q.subject,
                 topic: q.topic,
                 prompt: q.prompt,
+                concept_id: q.concept_ids?.[0] || q.skill,
+                concept_ids: q.concept_ids || [],
                 wrongAnswer: q.choices[choiceIndex],
                 correctAnswer: q.choices[q.answerIndex],
                 explanation: q.explanation,
                 elapsedMs: ms,
                 timestamp: Date.now(),
+                time: utcNow(),
               },
               ...state.missedLog.filter((entry) => entry.id !== q.id),
             ].slice(0, 60);
@@ -1188,7 +1265,7 @@ export const useGameStore = create(
             subtitle: `+${bonusCoins} Bonus Coins & Perks`,
             rarity: 'Silver',
             accent: '#38bdf8',
-            quote: 'Ready for the toughest Humanities Finals questions!',
+            quote: 'Ready for the next Science Cup question!',
           };
         }
 
@@ -1237,6 +1314,11 @@ export const useGameStore = create(
           missedQueue: s.missedQueue,
           missedLog: s.missedLog,
           matchHistory: s.matchHistory,
+          schema_version: SCHEMA_VERSION,
+          sessionId: s.sessionId,
+          attemptLog: s.attemptLog,
+          masteryByConcept: s.masteryByConcept,
+          unlockedSpecimens: s.unlockedSpecimens,
         };
         return JSON.stringify(payload, null, 2);
       },
@@ -1258,7 +1340,7 @@ export const useGameStore = create(
             finalChanceQuiz: importedQuiz,
             coins: data.coins ?? 180,
             bootLevel: data.bootLevel ?? 0,
-            unlockedSquad: Array.isArray(data.unlockedSquad) ? data.unlockedSquad : ['sq_ryder_10'],
+            unlockedSquad: Array.isArray(data.unlockedSquad) ? data.unlockedSquad : ['sq_captain_10'],
             unlockedThemes: Array.isArray(data.unlockedThemes) ? data.unlockedThemes : ['champions_night'],
             unlockedJerseys: Array.isArray(data.unlockedJerseys) ? data.unlockedJerseys : ['cyan_strike'],
             unlockedTrails: Array.isArray(data.unlockedTrails) ? data.unlockedTrails : ['classic_white'],
@@ -1274,6 +1356,11 @@ export const useGameStore = create(
             cameraState: 'orbit',
             activeMinigame: null,
             matchHistory: Array.isArray(data.matchHistory) ? data.matchHistory : [],
+            attemptLog: Array.isArray(data.attemptLog) ? data.attemptLog : [],
+            masteryByConcept: data.masteryByConcept || createInitialMasteryMap(),
+            unlockedSpecimens: Array.isArray(data.unlockedSpecimens) ? data.unlockedSpecimens : [],
+            pendingSpecimen: null,
+            sessionId: data.sessionId || null,
           });
           return { ok: true };
         } catch (err) {
@@ -1290,7 +1377,7 @@ export const useGameStore = create(
           finalChanceQuiz: persistedQuiz || { ...INITIAL_FINAL_CHANCE_QUIZ },
           coins: 180,
           bootLevel: 0,
-          unlockedSquad: ['sq_ryder_10'],
+          unlockedSquad: ['sq_captain_10'],
           unlockedThemes: ['champions_night'],
           unlockedJerseys: ['cyan_strike'],
           unlockedTrails: ['classic_white'],
@@ -1306,14 +1393,82 @@ export const useGameStore = create(
           missedQueue: [],
           missedLog: [],
           matchHistory: [],
+          attemptLog: [],
+          masteryByConcept: createInitialMasteryMap(),
+          unlockedSpecimens: [],
+          pendingSpecimen: null,
+          sessionId: null,
           match: { ...INITIAL_MATCH },
           screen: 'menu',
           cameraState: 'orbit',
         });
       },
+
+      clearPendingSpecimen: () => set({ pendingSpecimen: null }),
+
+      seedSampleMissedConcepts: () => {
+        const sampleIds = [
+          'sci-q-002',
+          'sci-q-010',
+          'sci-q-021',
+          'sci-q-036',
+        ];
+        const nowTurn = get().studyTurn;
+        const missedQueue = sampleIds.map((id, idx) => {
+          const question = SCIENCE_QUESTIONS.find((q) => q.question_id === id);
+          return {
+            id,
+            concept_id: question.concept_ids[0],
+            dueAt: nowTurn,
+            clearedCount: 0,
+            reason: 'miss',
+            sample: true,
+            seedIndex: idx,
+          };
+        });
+        const missedLog = sampleIds.map((id) => {
+          const question = SCIENCE_QUESTIONS.find((q) => q.question_id === id);
+          const correct = question.options.find((o) => o.id === question.answer_key);
+          const wrong = question.options.find((o) => o.id !== question.answer_key);
+          return {
+            id,
+            subject: question.unit,
+            topic: question.topic,
+            prompt: question.stem,
+            concept_id: question.concept_ids[0],
+            concept_ids: question.concept_ids,
+            wrongAnswer: wrong.text,
+            correctAnswer: correct.text,
+            explanation: question.explanation,
+            elapsedMs: 8000,
+            timestamp: Date.now(),
+            time: utcNow(),
+            sample: true,
+          };
+        });
+        const masteryByConcept = { ...get().masteryByConcept };
+        for (const entry of missedLog) {
+          masteryByConcept[entry.concept_id] = {
+            ...(masteryByConcept[entry.concept_id] || {}),
+            state: 'learning',
+            evidence_count: 1,
+          };
+        }
+        const existingIds = new Set(get().missedLog.map((item) => item.id));
+        const mergedLog = [
+          ...missedLog.filter((item) => !existingIds.has(item.id)),
+          ...get().missedLog,
+        ].slice(0, 60);
+        const existingQueue = new Set(get().missedQueue.map((item) => item.id));
+        const mergedQueue = [
+          ...missedQueue.filter((item) => !existingQueue.has(item.id)),
+          ...get().missedQueue,
+        ];
+        set({ missedQueue: mergedQueue, missedLog: mergedLog, masteryByConcept });
+      },
     }),
     {
-      name: 'floodlight-fc-save-v1',
+      name: 'floodlight-fc-science-cup-v01',
       merge: (saved, current) => {
         if (!saved) return current;
         const legacyXp = readLegacyExamXp();
@@ -1349,6 +1504,11 @@ export const useGameStore = create(
         missedQueue: state.missedQueue,
         missedLog: state.missedLog,
         matchHistory: state.matchHistory,
+        schema_version: state.schema_version,
+        sessionId: state.sessionId,
+        attemptLog: state.attemptLog,
+        masteryByConcept: state.masteryByConcept,
+        unlockedSpecimens: state.unlockedSpecimens,
         muted: state.muted,
         volume: state.volume,
         reducedMotion: state.reducedMotion,
@@ -1357,42 +1517,3 @@ export const useGameStore = create(
   )
 );
 
-;(()=>{
- if(typeof window==='undefined'||!window.crypto?.randomUUID)return
- try{
- const game='soccer',base='study-sync-'+game,url='https://mcnew-learning-backend-874241263219.us-east1.run.app/submit'
- const link=location.hash.match(/^#study=([\w-]{24})$/)
- let code=localStorage.getItem(base)
- if(link){code=link[1];history.replaceState(null,'',location.pathname+location.search);localStorage.setItem(base,code)}
- if(!code)return
- let sending=false
- const pending=()=>Object.keys(localStorage).filter(k=>k.startsWith(base+':'))
- const tag=document.createElement('button')
- tag.type='button';tag.style.cssText='position:fixed;z-index:99999;bottom:4px;left:5px;font:600 12px system-ui;color:white;background:#12484a;border:1px solid #adf9df;border-radius:12px;padding:5px 9px;min-height:0;margin:0;width:auto;height:auto;box-shadow:none'
- tag.onclick=()=>{if(confirm('Family reports are on for this game in this browser. Stop reporting and discard unsent results?')){localStorage.removeItem(base);pending().forEach(k=>localStorage.removeItem(k));location.reload()}}
- function mount(){document.body.append(tag);flush()}
- async function flush(){
- if(sending||localStorage.getItem(base)!==code)return
- sending=true
- try{
- const keys=pending().slice(0,12)
- tag.textContent='Syncing…'
- let r=await fetch(url,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({game,code,rows:keys.map(k=>JSON.parse(localStorage.getItem(k))).filter(Boolean)}),keepalive:true,signal:AbortSignal.timeout(12000)})
- if(!r.ok||await r.text()!=='saved')throw Error()
- for(let k of keys)localStorage.removeItem(k)
- tag.textContent='✓ Family sync'
- if(pending().length)setTimeout(flush,200)
- }catch{tag.textContent='Sync pending'}finally{sending=false}
- }
- window.recordFamilyAnswer=(subject,item,right,help=false,retry=false,ms=null)=>{
- try{
- if(localStorage.getItem(base)!==code)return
- let id=crypto.randomUUID()
- localStorage.setItem(base+':'+id,JSON.stringify({id,at:Date.now(),subject:String(subject).slice(0,48),item:String(item).slice(0,160),result:retry?(right?'Recovered':'Retry miss'):help?'Help':right?'Correct':'Miss',ms:ms>0&&ms<120000?Math.round(ms):null}))
- flush()
- }catch{}
- }
- if(document.body)mount();else addEventListener('DOMContentLoaded',mount,{once:true})
- addEventListener('online',flush);setInterval(()=>{if(pending().length)flush()},30000)
- }catch{}
-})();

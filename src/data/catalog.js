@@ -7,7 +7,7 @@ export const TOURNAMENTS = [
     coinMultiplier: 1.0,
     questionsPerHalf: 5,
     isCupFinal: false,
-    description: 'Humanities opener across Geography, History, Literature, Poetry & Bible.',
+    description: 'Science Cup opener on the backline: plant and animal cells.',
     badgeColor: '#38bdf8',
   },
   {
@@ -18,7 +18,7 @@ export const TOURNAMENTS = [
     coinMultiplier: 1.35,
     questionsPerHalf: 6,
     isCupFinal: false,
-    description: 'Floodlit quarterfinal sharpening Aslan\'s Signs, Reformation, and Coordinates.',
+    description: 'Floodlit quarterfinal through weather fronts, pressure, clouds, and wind.',
     badgeColor: '#34d399',
   },
   {
@@ -29,18 +29,18 @@ export const TOURNAMENTS = [
     coinMultiplier: 1.65,
     questionsPerHalf: 7,
     isCupFinal: false,
-    description: 'Elite European-style showdown testing deep connections across every Humanities unit.',
+    description: 'Elite showdown testing levers, pulleys, ramps, wheels, wedges, and screws.',
     badgeColor: '#fbbf24',
   },
   {
     id: 'world_championship',
-    name: 'Humanities Cup Final',
+    name: 'Science Cup Final',
     opponent: 'Titan Galacticos',
     requiredOvr: 88,
     coinMultiplier: 2.0,
     questionsPerHalf: 8,
     isCupFinal: true,
-    description: 'Boss Match! Mixed cumulative Humanities exam with 2x Match Coin payout.',
+    description: 'Boss Match! Water Cycle plus mixed Science Cup exam with 2x Match Coin payout.',
     badgeColor: '#f43f5e',
   },
 ];
@@ -123,17 +123,17 @@ export const GOAL_EXPLOSIONS = [
 ];
 
 export const SQUAD_CARDS = [
-  { id: 'sq_ryder_10', name: 'Ryder #10', role: 'CAPTAIN CAM', ovrBoost: 0, rarity: 'Starter', accent: '#22d3ee', quote: 'Reads the pitch two passes ahead.' },
-  { id: 'sq_vesalius', name: 'Raphael IX', role: 'PERSPECTIVE CB', ovrBoost: 2, rarity: 'Silver', accent: '#38bdf8', quote: 'Sees every passing lane with linear perspective.' },
-  { id: 'sq_galileo', name: 'Longfellow', role: 'METER CM', ovrBoost: 3, rarity: 'Gold', accent: '#fbbf24', quote: 'Drives the midfield rhythm with steady meter.' },
-  { id: 'sq_puddleglum', name: 'Puddleglum GK', role: 'STEADFAST GK', ovrBoost: 3, rarity: 'Gold', accent: '#10b981', quote: 'Unshaken under pressure on the goal line.' },
-  { id: 'sq_reepicheep', name: 'Sir Reepicheep', role: 'CHIVALROUS RW', ovrBoost: 2, rarity: 'Silver', accent: '#f43f5e', quote: 'Fearless on the wing, eyes on the East.' },
-  { id: 'sq_magellan', name: 'Magellan', role: 'GLOBAL WB', ovrBoost: 2, rarity: 'Silver', accent: '#38bdf8', quote: 'Covers every continent and touchline.' },
-  { id: 'sq_bowditch', name: 'Nat Bowditch', role: 'NAVIGATOR CDM', ovrBoost: 3, rarity: 'Gold', accent: '#fbbf24', quote: 'Steers the midfield with tireless diligence.' },
-  { id: 'sq_da_vinci', name: 'Da Vinci', role: 'RENAISSANCE CF', ovrBoost: 4, rarity: 'Champions', accent: '#e879f9', quote: 'Invents impossible top-bins curlers.' },
-  { id: 'sq_luther', name: 'Wittenberg 95', role: 'ANCHOR CDM', ovrBoost: 3, rarity: 'Gold', accent: '#fbbf24', quote: 'Stands unmovable in front of the back four.' },
-  { id: 'sq_tyndale', name: 'Tyndale', role: 'PLAYMAKER LW', ovrBoost: 3, rarity: 'Champions', accent: '#22d3ee', quote: 'Delivers crystal-clear passes to every teammate.' },
-  { id: 'sq_las_casas', name: 'Las Casas', role: 'DEFENDER LB', ovrBoost: 2, rarity: 'Silver', accent: '#34d399', quote: 'Defends with courage and conviction.' },
+  { id: 'sq_captain_10', name: 'Captain #10', role: 'CAPTAIN CAM', ovrBoost: 0, rarity: 'Starter', accent: '#22d3ee', quote: 'Reads the pitch two passes ahead.' },
+  { id: 'sq_cell_cb', name: 'Cell Wall CB', role: 'STURDY CB', ovrBoost: 2, rarity: 'Silver', accent: '#38bdf8', quote: 'Holds a firm line, like a plant cell wall.' },
+  { id: 'sq_nimbus', name: 'Nimbus CM', role: 'WEATHER CM', ovrBoost: 3, rarity: 'Gold', accent: '#fbbf24', quote: 'Reads fronts and pressure before the pass.' },
+  { id: 'sq_keeper', name: 'Cycle Keeper', role: 'STEADFAST GK', ovrBoost: 3, rarity: 'Gold', accent: '#10b981', quote: 'Collects every shot the way a lake collects rain.' },
+  { id: 'sq_lever', name: 'Fulcrum RW', role: 'LEVER RW', ovrBoost: 2, rarity: 'Silver', accent: '#f43f5e', quote: 'Turns a small push into a bigger result.' },
+  { id: 'sq_ramp', name: 'Ramp WB', role: 'INCLINE WB', ovrBoost: 2, rarity: 'Silver', accent: '#38bdf8', quote: 'Takes the longer path to make the climb easier.' },
+  { id: 'sq_pulley', name: 'Pulley CDM', role: 'PULLEY CDM', ovrBoost: 3, rarity: 'Gold', accent: '#fbbf24', quote: 'Changes the direction of play with one clean pull.' },
+  { id: 'sq_chloroplast', name: 'Chloroplast CF', role: 'SUNLIGHT CF', ovrBoost: 4, rarity: 'Champions', accent: '#e879f9', quote: 'Turns bright chances into goals.' },
+  { id: 'sq_cirrus', name: 'Cirrus CDM', role: 'HIGH-PRESSURE CDM', ovrBoost: 3, rarity: 'Gold', accent: '#fbbf24', quote: 'Keeps the back line calm in fair weather.' },
+  { id: 'sq_condense', name: 'Condenser LW', role: 'PLAYMAKER LW', ovrBoost: 3, rarity: 'Champions', accent: '#22d3ee', quote: 'Gathers loose play into a clear chance.' },
+  { id: 'sq_wedge', name: 'Wedge LB', role: 'WEDGE LB', ovrBoost: 2, rarity: 'Silver', accent: '#34d399', quote: 'Splits a crowded lane with a sharp first touch.' },
 ];
 
 export const BOOT_TIERS = [
