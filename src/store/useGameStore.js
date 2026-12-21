@@ -1454,7 +1454,17 @@ export const useGameStore = create(
             evidence_count: 1,
           };
         }
-        set({ missedQueue, missedLog, masteryByConcept });
+        const existingIds = new Set(get().missedLog.map((item) => item.id));
+        const mergedLog = [
+          ...missedLog.filter((item) => !existingIds.has(item.id)),
+          ...get().missedLog,
+        ].slice(0, 60);
+        const existingQueue = new Set(get().missedQueue.map((item) => item.id));
+        const mergedQueue = [
+          ...missedQueue.filter((item) => !existingQueue.has(item.id)),
+          ...get().missedQueue,
+        ];
+        set({ missedQueue: mergedQueue, missedLog: mergedLog, masteryByConcept });
       },
     }),
     {

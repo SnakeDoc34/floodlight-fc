@@ -151,7 +151,7 @@ export function MainMenu({ onOpenSettings }) {
                 id="focus-subject"
                 value={focusSubject}
                 onChange={(e) => setFocusSubject(e.target.value)}
-                className="bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs font-semibold text-white"
+                className="w-full sm:w-auto max-w-full bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-xs font-semibold text-white"
               >
                 <option value="">All Science Zones (Cells → Weather → Machines)</option>
                 {SUBJECTS.map((subj) => (

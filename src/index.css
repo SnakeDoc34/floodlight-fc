@@ -147,14 +147,20 @@ dialog::backdrop {
     size: letter;
     margin: 0.5in;
   }
-  html, body, #root, .companion-root {
+  html, body, #root, #root > div, .companion-root {
     background: white !important;
     color: #0f172a !important;
     height: auto !important;
+    max-height: none !important;
     overflow: visible !important;
+    position: static !important;
   }
-  .no-print, canvas, .hud-panel, .hud-panel-cyan {
+  .no-print, canvas, dialog, .hud-panel, .hud-panel-cyan {
     display: none !important;
+  }
+  .worksheet-block, .answer-key-block {
+    break-after: page;
+    page-break-after: always;
   }
   .print-sheet {
     max-width: none !important;
@@ -163,8 +169,10 @@ dialog::backdrop {
     color: #0f172a !important;
   }
   .book-page {
-    min-height: 9.5in;
+    min-height: 9.4in;
     break-after: page;
     page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

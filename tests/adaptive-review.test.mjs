@@ -85,6 +85,8 @@ test('match misses roll into the parent report log and seed helper works', () =>
   assert.equal(state().missedLog[0].id, q.id);
   assert.ok(state().attemptLog[0].attempt_id);
   assert.equal(state().attemptLog[0].first_attempt, true);
+  const liveMissId = state().missedLog[0].id;
   state().seedSampleMissedConcepts();
-  assert.equal(state().missedLog.length, 4);
+  assert.ok(state().missedLog.some((item) => item.id === liveMissId));
+  assert.ok(state().missedLog.length >= 4);
 });
